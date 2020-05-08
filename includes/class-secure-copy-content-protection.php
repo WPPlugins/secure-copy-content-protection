@@ -35,7 +35,7 @@ class Secure_Copy_Content_Protection {
 	 *
 	 * @since    1.0.0
 	 * @access   protected
-	 * @var      Secure_Copy_Content_Protection_Loader    $loader    Maintains and registers all hooks for the plugin.
+	 * @var      Secure_Copy_Content_Protection_Loader $loader Maintains and registers all hooks for the plugin.
 	 */
 	protected $loader;
 
@@ -44,7 +44,7 @@ class Secure_Copy_Content_Protection {
 	 *
 	 * @since    1.0.0
 	 * @access   protected
-	 * @var      string    $plugin_name    The string used to uniquely identify this plugin.
+	 * @var      string $plugin_name The string used to uniquely identify this plugin.
 	 */
 	protected $plugin_name;
 
@@ -53,7 +53,7 @@ class Secure_Copy_Content_Protection {
 	 *
 	 * @since    1.0.0
 	 * @access   protected
-	 * @var      string    $version    The current version of the plugin.
+	 * @var      string $version The current version of the plugin.
 	 */
 	protected $version;
 
@@ -67,7 +67,7 @@ class Secure_Copy_Content_Protection {
 	 * @since    1.0.0
 	 */
 	public function __construct() {
-		if ( defined( 'SCCP_NAME_VERSION' ) ) {
+		if (defined('SCCP_NAME_VERSION')) {
 			$this->version = SCCP_NAME_VERSION;
 		} else {
 			$this->version = '1.0.0';
@@ -103,24 +103,26 @@ class Secure_Copy_Content_Protection {
 		 * The class responsible for orchestrating the actions and filters of the
 		 * core plugin.
 		 */
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-secure-copy-content-protection-loader.php';
+		require_once plugin_dir_path(dirname(__FILE__)) . 'includes/class-secure-copy-content-protection-loader.php';
 
 		/**
 		 * The class responsible for defining internationalization functionality
 		 * of the plugin.
 		 */
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-secure-copy-content-protection-i18n.php';
+		require_once plugin_dir_path(dirname(__FILE__)) . 'includes/class-secure-copy-content-protection-i18n.php';
 
 		/**
 		 * The class responsible for defining all actions that occur in the admin area.
 		 */
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-secure-copy-content-protection-admin.php';
+		require_once plugin_dir_path(dirname(__FILE__)) . 'admin/class-secure-copy-content-protection-admin.php';
+		require_once plugin_dir_path(dirname(__FILE__)) . 'admin/class-secure-copy-content-protection-actions.php';
+
 
 		/**
 		 * The class responsible for defining all actions that occur in the public-facing
 		 * side of the site.
 		 */
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'public/class-secure-copy-content-protection-public.php';
+		require_once plugin_dir_path(dirname(__FILE__)) . 'public/class-secure-copy-content-protection-public.php';
 
 		$this->loader = new Secure_Copy_Content_Protection_Loader();
 
@@ -139,7 +141,7 @@ class Secure_Copy_Content_Protection {
 
 		$plugin_i18n = new Secure_Copy_Content_Protection_i18n();
 
-		$this->loader->add_action( 'plugins_loaded', $plugin_i18n, 'load_plugin_textdomain' );
+		$this->loader->add_action('plugins_loaded', $plugin_i18n, 'load_plugin_textdomain');
 
 	}
 
@@ -152,12 +154,26 @@ class Secure_Copy_Content_Protection {
 	 */
 	private function define_admin_hooks() {
 
-		$plugin_admin = new Secure_Copy_Content_Protection_Admin( $this->get_plugin_name(), $this->get_version() );
+		$plugin_admin = new Secure_Copy_Content_Protection_Admin($this->get_plugin_name(), $this->get_version());
 
-		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue_styles' );
-		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue_scripts' );
+		// Add menu item
+		$this->loader->add_action('admin_menu', $plugin_admin, 'add_plugin_admin_menu');
 
+		$this->loader->add_action( 'admin_head', $plugin_admin, 'admin_menu_styles' );
+		$this->loader->add_action('admin_enqueue_scripts', $plugin_admin, 'enqueue_styles');
+		$this->loader->add_action('admin_enqueue_scripts', $plugin_admin, 'enqueue_scripts');
+
+		$this->loader->add_action('wp_ajax_deactivate_sccp_option_sccp', $plugin_admin, 'deactivate_sccp_option');
+		$this->loader->add_action('wp_ajax_nopriv_deactivate_sccp_option_sccp', $plugin_admin, 'deactivate_sccp_option');
+
+		// Add Settings link to the plugin
+		$plugin_basename = plugin_basename(plugin_dir_path(__DIR__) . $this->plugin_name . '.php');
+		$this->loader->add_filter('plugin_action_links_' . $plugin_basename, $plugin_admin, 'add_action_links');
+
+		$this->loader->add_action('admin_enqueue_scripts', $plugin_admin, 'codemirror_enqueue_scripts');
 	}
+
+
 
 	/**
 	 * Register all of the hooks related to the public-facing functionality
@@ -168,10 +184,12 @@ class Secure_Copy_Content_Protection {
 	 */
 	private function define_public_hooks() {
 
-		$plugin_public = new Secure_Copy_Content_Protection_Public( $this->get_plugin_name(), $this->get_version() );
+		$plugin_public = new Secure_Copy_Content_Protection_Public($this->get_plugin_name(), $this->get_version());
 
-		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_styles' );
-		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_scripts' );
+
+		$this->loader->add_action('wp_enqueue_scripts', $plugin_public, 'enqueue_styles');
+		$this->loader->add_action('wp_enqueue_scripts', $plugin_public, 'enqueue_scripts');
+		$this->loader->add_action('wp_footer', $plugin_public, 'ays_get_notification_text');
 
 	}
 
@@ -188,8 +206,8 @@ class Secure_Copy_Content_Protection {
 	 * The name of the plugin used to uniquely identify it within the context of
 	 * WordPress and to define internationalization functionality.
 	 *
-	 * @since     1.0.0
 	 * @return    string    The name of the plugin.
+	 * @since     1.0.0
 	 */
 	public function get_plugin_name() {
 		return $this->plugin_name;
@@ -198,8 +216,8 @@ class Secure_Copy_Content_Protection {
 	/**
 	 * The reference to the class that orchestrates the hooks with the plugin.
 	 *
-	 * @since     1.0.0
 	 * @return    Secure_Copy_Content_Protection_Loader    Orchestrates the hooks of the plugin.
+	 * @since     1.0.0
 	 */
 	public function get_loader() {
 		return $this->loader;
@@ -208,8 +226,8 @@ class Secure_Copy_Content_Protection {
 	/**
 	 * Retrieve the version number of the plugin.
 	 *
-	 * @since     1.0.0
 	 * @return    string    The version number of the plugin.
+	 * @since     1.0.0
 	 */
 	public function get_version() {
 		return $this->version;

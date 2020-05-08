@@ -1,0 +1,744 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Popup box\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2020-05-07 18:11+0400\n"
+"PO-Revision-Date: 2020-05-07 18:11+0400\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: en_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Poedit 2.3\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-KeywordsList: __;_e;_n_noop:1,2;_x\n"
+"X-Poedit-Basepath: .\n"
+"X-Poedit-SearchPath-0: ..\n"
+
+#: ../admin/class-secure-copy-content-protection-actions.php:16
+#: ../admin/class-secure-copy-content-protection-actions.php:87
+#: ../admin/class-secure-copy-content-protection-actions.php:237
+#: ../admin/class-secure-copy-content-protection-actions.php:302
+#: ../includes/class-secure-copy-content-protection-activator.php:69
+#: ../public/class-secure-copy-content-protection-public.php:300
+msgid "You cannot copy content of this page"
+msgstr ""
+
+#: ../admin/class-secure-copy-content-protection-admin.php:164
+msgid "Just a moment..."
+msgstr ""
+
+#: ../admin/class-secure-copy-content-protection-admin.php:204
+#: ../admin/class-secure-copy-content-protection-admin.php:205
+msgid "Featured Plugins"
+msgstr ""
+
+#: ../admin/class-secure-copy-content-protection-admin.php:212
+#: ../admin/class-secure-copy-content-protection-admin.php:213
+msgid "PRO Features"
+msgstr ""
+
+#: ../admin/class-secure-copy-content-protection-admin.php:231
+msgid "Settings"
+msgstr ""
+
+#: ../admin/class-secure-copy-content-protection-admin.php:232
+msgid "BUY NOW"
+msgstr ""
+
+#: ../admin/partials/features/secure-copy-content-protection-featured-display.php:5
+msgid "Please feel free to use our other awesome plugins!"
+msgstr ""
+
+#: ../admin/partials/features/secure-copy-content-protection-pro-features.php:16
+msgid "Personal"
+msgstr ""
+
+#: ../admin/partials/features/secure-copy-content-protection-pro-features.php:21
+msgid "Business"
+msgstr ""
+
+#: ../admin/partials/features/secure-copy-content-protection-pro-features.php:27
+msgid "Developer"
+msgstr ""
+
+#: ../admin/partials/features/secure-copy-content-protection-pro-features.php:35
+msgid "Free"
+msgstr ""
+
+#: ../admin/partials/features/secure-copy-content-protection-pro-features.php:51
+#: ../admin/partials/features/secure-copy-content-protection-pro-features.php:54
+#: ../admin/partials/features/secure-copy-content-protection-pro-features.php:71
+#: ../admin/partials/features/secure-copy-content-protection-pro-features.php:74
+msgid "Support for"
+msgstr ""
+
+#: ../admin/partials/features/secure-copy-content-protection-pro-features.php:55
+msgid "1 site"
+msgstr ""
+
+#: ../admin/partials/features/secure-copy-content-protection-pro-features.php:56
+msgid "5 site"
+msgstr ""
+
+#: ../admin/partials/features/secure-copy-content-protection-pro-features.php:57
+msgid "Unlimited sites"
+msgstr ""
+
+#: ../admin/partials/features/secure-copy-content-protection-pro-features.php:61
+#: ../admin/partials/features/secure-copy-content-protection-pro-features.php:64
+msgid "Upgrade for"
+msgstr ""
+
+#: ../admin/partials/features/secure-copy-content-protection-pro-features.php:65
+#: ../admin/partials/features/secure-copy-content-protection-pro-features.php:75
+msgid "1 months"
+msgstr ""
+
+#: ../admin/partials/features/secure-copy-content-protection-pro-features.php:66
+#: ../admin/partials/features/secure-copy-content-protection-pro-features.php:76
+msgid "12 months"
+msgstr ""
+
+#: ../admin/partials/features/secure-copy-content-protection-pro-features.php:67
+#: ../admin/partials/features/secure-copy-content-protection-pro-features.php:77
+msgid "Lifetime"
+msgstr ""
+
+#: ../admin/partials/features/secure-copy-content-protection-pro-features.php:81
+#: ../admin/partials/features/secure-copy-content-protection-pro-features.php:84
+msgid "Usage for lifetime"
+msgstr ""
+
+#: ../admin/partials/features/secure-copy-content-protection-pro-features.php:91
+#: ../admin/partials/features/secure-copy-content-protection-pro-features.php:94
+msgid "Content Protection"
+msgstr ""
+
+#: ../admin/partials/features/secure-copy-content-protection-pro-features.php:101
+#: ../admin/partials/features/secure-copy-content-protection-pro-features.php:104
+msgid "Disable right-click"
+msgstr ""
+
+#: ../admin/partials/features/secure-copy-content-protection-pro-features.php:111
+#: ../admin/partials/features/secure-copy-content-protection-pro-features.php:114
+msgid "Style settings"
+msgstr ""
+
+#: ../admin/partials/features/secure-copy-content-protection-pro-features.php:121
+#: ../admin/partials/features/secure-copy-content-protection-pro-features.php:124
+msgid "Block by IP"
+msgstr ""
+
+#: ../admin/partials/features/secure-copy-content-protection-pro-features.php:131
+#: ../admin/partials/features/secure-copy-content-protection-pro-features.php:134
+msgid "Block by Country"
+msgstr ""
+
+#: ../admin/partials/features/secure-copy-content-protection-pro-features.php:141
+#: ../admin/partials/features/secure-copy-content-protection-pro-features.php:144
+msgid "Front/back blocker"
+msgstr ""
+
+#: ../admin/partials/features/secure-copy-content-protection-pro-features.php:151
+#: ../admin/partials/features/secure-copy-content-protection-pro-features.php:154
+msgid "Block Rest api"
+msgstr ""
+
+#: ../admin/partials/features/secure-copy-content-protection-pro-features.php:161
+#: ../admin/partials/features/secure-copy-content-protection-pro-features.php:164
+msgid "Protection by user roles"
+msgstr ""
+
+#: ../admin/partials/features/secure-copy-content-protection-pro-features.php:171
+#: ../admin/partials/features/secure-copy-content-protection-pro-features.php:174
+msgid "Protection by post/post type"
+msgstr ""
+
+#: ../admin/partials/features/secure-copy-content-protection-pro-features.php:181
+#: ../admin/partials/features/secure-copy-content-protection-pro-features.php:184
+msgid "Block content with password"
+msgstr ""
+
+#: ../admin/partials/features/secure-copy-content-protection-pro-features.php:191
+#: ../admin/partials/features/secure-copy-content-protection-pro-features.php:194
+msgid "Watermark images"
+msgstr ""
+
+#: ../admin/partials/features/secure-copy-content-protection-pro-features.php:201
+#: ../admin/partials/features/secure-copy-content-protection-pro-features.php:204
+msgid "Paid content via PayPal"
+msgstr ""
+
+#: ../admin/partials/features/secure-copy-content-protection-pro-features.php:216
+msgid "Download"
+msgstr ""
+
+#: ../admin/partials/features/secure-copy-content-protection-pro-features.php:219
+#: ../admin/partials/features/secure-copy-content-protection-pro-features.php:222
+msgid "Buy now"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:40
+msgid "Add Image"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:47
+#: ../public/class-secure-copy-content-protection-public.php:216
+msgid "You need to Enter right password"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:57
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1464
+msgid "Save changes"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:68
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:103
+msgid "General"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:72
+msgid "Options"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:76
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1108
+msgid "Styles"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:80
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:913
+msgid "Block Content"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:84
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1078
+msgid "Block IPs"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:88
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1098
+msgid "Block Country"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:92
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1433
+msgid "Page Blocker"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:96
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1454
+msgid "PayPal"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:108
+msgid "Enable copy protection in all post types"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:110
+msgid "Enable Options category of the plugin"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:124
+msgid "Except this"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:126
+msgid "Disable copy paste option for the website, except selected post types"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:145
+msgid "Enable text selecting"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:147
+msgid ""
+"Enable text selecting. This option will work only on desktop, on mobile "
+"devices text selecting is always disabled."
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:161
+msgid "Notification text"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:163
+msgid "The warning text that appears after copy attempt"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:179
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:186
+msgid "Upload Audio"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:181
+msgid "The audio that plays after copy attempt"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:207
+msgid "Exclude input and textarea"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:209
+msgid "This option will exclude input and textarea"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:222
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:845
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:868
+msgid "This feature will available in PRO version"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:226
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:847
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:870
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1070
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1090
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1425
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1446
+msgid "This feature is available only in "
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:229
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:850
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:873
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1073
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1093
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1428
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1449
+msgid "PRO version!!!"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:243
+msgid "Copy Options"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:246
+msgid "Show Message"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:249
+msgid "Play Audio"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:280
+msgid "Disable right click"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:282
+msgid "Right click is not allowed"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:311
+msgid "Disable Developer Tools Hot-keys"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:313
+msgid ""
+"Not allowed to open developer tools by CTRL+SHIFT+C/CMD+OPT+C, CTRL+SHIFT+J/"
+"CMD+OPT+J, CTRL+SHIFT+I/CMD+OPT+I"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:343
+msgid "Disable Drag Start"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:345
+msgid "Not allowed to move the text"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:375
+msgid "Disable F12"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:377
+msgid "Inspect element is not available to open by F12"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:404
+msgid "Disable CTRL-C/CMD-C"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:406
+msgid "Not allowed to copy the highlighted text"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:433
+msgid "Disable CTRL-V/CMD-V"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:435
+msgid "Not allowed to paste the highlighted text"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:462
+msgid "Disable CTRL-S/CMD-S"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:464
+msgid "Not allowed to save the highlighted text"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:491
+msgid "Disable CTRL-A/CMD-A"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:493
+msgid "Not allowed to select all"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:520
+msgid "Disable CTRL-X/CMD-X"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:522
+msgid "Not allowed to cut the highlighted text"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:549
+msgid "Disable CTRL-U/CMD-U"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:551
+msgid "Not allowed to view source of the page"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:578
+msgid "Disable Find on Page Hot-keys"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:580
+msgid ""
+"Not allowed to find text on the page by CTRL+F/CMD+F, CTRL+G/CMD+G, CTRL"
+"+SHIFT+G/CMD+OPT+G"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:607
+msgid "Disable CTRL-P/CMD-P"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:609
+msgid "Not allowed to print the page"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:636
+msgid "Disable CTRL-H/CMD-H"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:638
+msgid "Does not allow to open history page"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:665
+msgid "Disable CTRL-Լ/CMD-Լ"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:667
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:725
+msgid "Does not allow to select the browser address bar"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:694
+msgid "Disable CTRL-K"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:696
+msgid "Disable CTRL+K hot key option"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:723
+msgid "Disable F6"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:752
+msgid "Disable Print Screen"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:754
+msgid "Not allowed to print screen"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:784
+msgid "Disable left click"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:786
+msgid "Left click is not allowed"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:815
+msgid "Disable Images actions (Mobile)"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:817
+msgid ""
+"Not open images context menu in mobile browsers after taphold. But makes it "
+"impossible to scroll over the images."
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:854
+msgid "Images Watermark"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:856
+msgid "Enable watermark with notification text on all site images"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:877
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:879
+msgid "Disable REST API"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:893
+msgid "Block content header text"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:895
+msgid "The header text for block content"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:917
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1062
+msgid "Add new"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:951
+msgid "Shortcode"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:961
+#: ../public/class-secure-copy-content-protection-public.php:226
+msgid "Password"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:962
+msgid "Shows how many times have used a password"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:968
+msgid "Limit"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:969
+msgid "Choose the maximum amount of the usage of the password"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:987
+msgid "OR"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:990
+msgid "Only for"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:991
+msgid "Shows how many times have used a user role"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1026
+msgid "Schedule"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1027
+msgid "Block content status"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1115
+msgid "Tooltip position"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1117
+msgid "Position of tooltip on window"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1125
+msgid "Mouse current position"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1126
+msgid "Center center"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1127
+msgid "Left top"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1128
+msgid "Left bottom"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1129
+msgid "Right top"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1130
+msgid "Right bottom"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1143
+msgid "Tooltip show time (ms)"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1145
+msgid "Tooltip show time in milliseconds. 1000ms is default value."
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1157
+msgid "Tooltip background color"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1159
+msgid "Filler color of tooltip"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1173
+msgid "Tooltip background image"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1174
+msgid "Background image for of the tooltip"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1197
+msgid "Tooltip opacity"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1198
+msgid "The opacity degree of the tooltip"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1212
+msgid "Tooltip text color"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1214
+msgid "Color of tooltip text"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1226
+msgid "Tooltip Font size"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1228
+msgid "Size of tooltip text"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1240
+msgid "Tooltip padding"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1242
+msgid "Tooltip padding in pixels."
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1254
+msgid "Tooltip box shadow"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1256
+msgid "Box-shadow color for tooltip"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1268
+msgid "Tooltip border color"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1270
+msgid "Color of tooltip border"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1282
+msgid "Tooltip border width"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1284
+msgid "This shows the thickness of the border in pixels"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1296
+msgid "Tooltip border style"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1298
+msgid "This shows if the border is highlighted with style"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1307
+msgid "None"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1308
+msgid "Solid"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1309
+msgid "Double"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1310
+msgid "Dotted"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1311
+msgid "Dashed"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1324
+msgid "Tooltip border radius"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1326
+msgid "This shows if the border has curvature"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1340
+msgid "Custom class for tooltip container"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1341
+msgid ""
+"Custom HTML class for tooltip container. You can use your class for adding "
+"your custom styles for tooltip container."
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1354
+msgid "Custom CSS"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1356
+msgid "Field for entering your own CSS code"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1370
+msgid "Reset styles"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1372
+msgid "Reset tooltip styles to default values"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1379
+msgid "Reset"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1475
+msgid "Blacklist modal"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1483
+msgid "Add IP parts"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1499
+msgid "Close"
+msgstr ""
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1501
+msgid "Add IP"
+msgstr ""
+
+#: ../public/class-secure-copy-content-protection-public.php:227
+msgid "Submit"
+msgstr ""

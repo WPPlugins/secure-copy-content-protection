@@ -37,11 +37,10 @@ class Secure_Copy_Content_Protection_i18n {
 		load_plugin_textdomain(
 			'secure-copy-content-protection',
 			false,
-			dirname( dirname( plugin_basename( __FILE__ ) ) ) . '/languages/'
+			dirname(dirname(plugin_basename(__FILE__))) . '/languages/'
 		);
 
 	}
-
 
 
 }
