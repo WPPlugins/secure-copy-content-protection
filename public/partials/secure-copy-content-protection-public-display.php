@@ -32,6 +32,7 @@ $enable_ctrlh           = (isset($data["ctrlh"]) && ($data["ctrlh"] == "checked"
 $enable_ctrll           = (isset($data["ctrll"]) && ($data["ctrll"] == "checked")) ? true : false;
 $enable_ctrlk           = (isset($data["ctrlk"]) && ($data["ctrlk"] == "checked")) ? true : false;
 $enable_f6              = (isset($data["sccp_f6"]) && ($data["sccp_f6"] == "checked")) ? true : false;
+$enable_altd            = (isset($data["sccp_altd"]) && ($data["sccp_altd"] == "checked")) ? true : false;
 $enable_f12             = ((isset($data["f12"]) && ($data["f12"] == "checked")) || !isset($data["f12"])) ? true : false;
 $enable_printscreen     = ((isset($data["printscreen"]) && ($data["printscreen"] == "checked")) || !isset($data["printscreen"])) ? true : false;
 
@@ -52,6 +53,7 @@ $enable_ctrlh_mess           = (isset($data["ctrlh_mess"]) && ($data["ctrlh_mess
 $enable_ctrll_mess           = (isset($data["ctrll_mess"]) && ($data["ctrll_mess"] == "checked")) ? true : false;
 $enable_ctrlk_mess           = (isset($data["ctrlk_mess"]) && ($data["ctrlk_mess"] == "checked")) ? true : false;
 $enable_f6_mess              = (isset($data["f6_mess"]) && ($data["f6_mess"] == "checked")) ? true : false;
+$enable_altd_mess            = (isset($data["altd_mess"]) && ($data["altd_mess"] == "checked")) ? true : false;
 $enable_f12_mess             = (isset($data["f12_mess"]) && ($data["f12_mess"] == "checked")) ? true : false;
 $enable_printscreen_mess     = (isset($data["printscreen_mess"]) && ($data["printscreen_mess"] == "checked") || (!isset($data["printscreen_mess"]))) ? true : false;
 
@@ -71,7 +73,8 @@ $enable_ctrlp_audio           = (isset($data["ctrlp_audio"]) && ($data["ctrlp_au
 $enable_ctrlh_audio           = (isset($data["ctrlh_audio"]) && ($data["ctrlh_audio"] == "checked")) ? true : false;
 $enable_ctrll_audio           = (isset($data["ctrll_audio"]) && ($data["ctrll_audio"] == "checked")) ? true : false;
 $enable_ctrlk_audio           = (isset($data["ctrlk_audio"]) && ($data["ctrlk_audio"] == "checked")) ? true : false;
-$enable_f6_audio           = (isset($data["f6_audio"]) && ($data["f6_audio"] == "checked")) ? true : false;
+$enable_f6_audio              = (isset($data["f6_audio"]) && ($data["f6_audio"] == "checked")) ? true : false;
+$enable_altd_audio            = (isset($data["altd_audio"]) && ($data["altd_audio"] == "checked")) ? true : false;
 $enable_f12_audio             = (isset($data["f12_audio"]) && ($data["f12_audio"] == "checked")) ? true : false;
 $enable_printscreen_audio     = (isset($data["printscreen_audio"]) && ($data["printscreen_audio"] == "checked")) ? true : false;
 
@@ -247,15 +250,15 @@ if (!isset($_GET['elementor-preview'])): ?>
                         var isSafari = (BrowserDetect.browser === 'Safari');
 
                         var isIE = (BrowserDetect.browser === 'Explorer');
-
                         var isChrome = (BrowserDetect.browser === 'Chrome');
 
                         if (BrowserDetect.OS === 'Windows') {
     						<?php if($enable_developer_tools) : ?>
                             if (isChrome) {
-                                if (((event.ctrlKey && event.shiftKey) && (
+                                if (((event.ctrlKey && event.shiftKey && event.altKey) && (
                                     event.keyCode === 73 ||
                                     event.keyCode === 74 ||
+                                    event.keyCode === 68 ||
                                     event.keyCode === 67))) {
                                     show_tooltip(<?php echo $enable_developer_tools_mess ?>);
                                     audio_play(<?php echo $enable_developer_tools_audio?>);
@@ -429,6 +432,14 @@ if (!isset($_GET['elementor-preview'])): ?>
                             }
                             <?php endif; ?>
 
+                            <?php if($enable_altd) : ?>
+                            if (event.keyCode === 68 || (event.keyCode === 68 && event.altKey)) {
+                                show_tooltip(<?php echo $enable_altd_mess ?> );
+                                audio_play(<?php echo $enable_altd_audio?>);
+                                return false;
+                            }
+                            <?php endif; ?>
+
     						<?php if($enable_f12) : ?>
                             if (event.keyCode === 123 || (event.keyCode === 123 && event.shiftKey)) {
                                 show_tooltip(<?php echo $enable_f12_mess ?>);
@@ -598,6 +609,14 @@ if (!isset($_GET['elementor-preview'])): ?>
                             }
                             <?php endif; ?>
 
+                            <?php if($enable_altd) : ?>
+                            if (event.keyCode === 68 || (event.keyCode === 68 && event.altKey)) {
+                                show_tooltip(<?php echo $enable_altd_mess ?> );
+                                audio_play(<?php echo $enable_altd_audio?>);
+                                return false;
+                            }
+                            <?php endif; ?>
+
     						<?php if($enable_f12) : ?>
                             if (event.keyCode === 123 || (event.keyCode === 123 && event.shiftKey)) {
                                 show_tooltip(<?php echo $enable_f12_mess ?>);
@@ -744,6 +763,14 @@ if (!isset($_GET['elementor-preview'])): ?>
                             if (event.keyCode === 117) {
                                 show_tooltip(<?php echo $enable_f6_mess ?> );
                                 audio_play(<?php echo $enable_f6_audio?>);
+                                return false;
+                            }
+                            <?php endif; ?>
+
+                            <?php if($enable_altd) : ?>
+                            if (event.keyCode === 68) {
+                                show_tooltip(<?php echo $enable_altd_mess ?> );
+                                audio_play(<?php echo $enable_altd_audio?>);
                                 return false;
                             }
                             <?php endif; ?>

@@ -749,6 +749,35 @@ $bc_header_text = isset($data["options"]["bc_header_text"]) && !empty($data["opt
                         <hr>
                         <div class="copy_protection_container form-group row">
                             <div class="col-sm-3">
+                                <label for="sccp_enable_altd"><?= __("Disable ALT-D", $this->plugin_name); ?></label>
+                                <a class="ays_help" data-toggle="tooltip"
+                                   title="<?= __('Does not allow to select the browser address bar', $this->plugin_name) ?>">
+                                    <i class="ays_fa ays_fa_info_circle"></i>
+                                </a>
+                            </div>
+                            <div class="col-sm-2">
+                                <input type="checkbox" class="modern-checkbox-options sccp_altd" id="sccp_enable_altd"
+                                       name="sccp_enable_altd" <?= isset($data["options"]["sccp_altd"]) ? $data["options"]["sccp_altd"] : ''; ?>
+                                       value="true">
+                                <label for="sccp_enable_altd"></label>
+                            </div>
+                            <div class="col-sm-2">
+                                <input type="checkbox" class="modern-checkbox modern_checkbox_mess sccp_altd-mess" id="sccp_enable_altd_mess"
+                                       name="sccp_enable_altd_mess" <?= isset($data["options"]["altd_mess"]) ? $data["options"]["altd_mess"] : ''; ?>
+                                       value="true">
+                                <label for="sccp_enable_altd_mess"></label>
+                            </div>
+                            <div class="col-sm-2">
+                                <input type="checkbox" class="modern-checkbox modern_checkbox_audio sccp_altd-audio" id="sccp_enable_altd_audio"
+                                       name="sccp_enable_altd_audio" <?= isset($data["options"]["altd_audio"]) ? $data["options"]["altd_audio"] : ''; ?>
+                                       value="true">
+                                <label for="sccp_enable_altd_audio"></label>
+                            </div>
+                            <div class="col-sm-3"></div>
+                        </div>
+                        <hr>
+                        <div class="copy_protection_container form-group row">
+                            <div class="col-sm-3">
                                 <label for="sccp_enable_printscreen"><?= __("Disable Print Screen", $this->plugin_name); ?></label>
                                 <a class="ays_help" data-toggle="tooltip"
                                    title="<?= __('Not allowed to print screen', $this->plugin_name) ?>">
