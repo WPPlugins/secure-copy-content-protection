@@ -433,7 +433,7 @@ if (!isset($_GET['elementor-preview'])): ?>
                             <?php endif; ?>
 
                             <?php if($enable_altd) : ?>
-                            if (event.keyCode === 68 || (event.keyCode === 68 && event.altKey)) {
+                            if (event.keyCode === 68 && event.altKey) {
                                 show_tooltip(<?php echo $enable_altd_mess ?> );
                                 audio_play(<?php echo $enable_altd_audio?>);
                                 return false;
@@ -610,7 +610,7 @@ if (!isset($_GET['elementor-preview'])): ?>
                             <?php endif; ?>
 
                             <?php if($enable_altd) : ?>
-                            if (event.keyCode === 68 || (event.keyCode === 68 && event.altKey)) {
+                            if (event.keyCode === 68 && event.altKey) {
                                 show_tooltip(<?php echo $enable_altd_mess ?> );
                                 audio_play(<?php echo $enable_altd_audio?>);
                                 return false;

@@ -125,6 +125,8 @@ class Secure_Copy_Content_Protection_Public {
 					);		
 		$result = (array) $sccp_result;
 
+		$sccp_wpdb_id = isset($result['id']) && $result['id'] != null ? absint( intval($result['id'])) : null;
+		
 		if ( !session_id() ) {
 			session_start();
 		}
@@ -197,10 +199,25 @@ class Secure_Copy_Content_Protection_Public {
 						);
 						$bc_options = json_encode($bc_options);
 						$table = SCCP_BLOCK_CONTENT;
-						$sql   = "INSERT INTO `$table` (id, options) 
-	                              VALUES ($id, '$bc_options') ON DUPLICATE KEY
-	                              UPDATE options = '$bc_options' ";
-						$query = $wpdb->query($sql);
+
+						if ($sccp_wpdb_id != $id) {
+							$wpdb->insert( $table,
+						        array(
+						            'options' 	=> $bc_options
+						        ),
+							    array( '%s' )
+							);
+						}else{
+							$wpdb->update( $table,
+						        array(
+						            'options' 	=> $bc_options
+						        ),
+						        array( 'id' => $id ),
+							    array( '%s' ),
+							    array( '%d' )
+							);
+						}					
+
 						return do_shortcode($content);
 					}
 

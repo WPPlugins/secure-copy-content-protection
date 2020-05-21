@@ -58,7 +58,7 @@ $bc_header_text = isset($data["options"]["bc_header_text"]) && !empty($data["opt
                         ?>
                     </h1>
                     <hr>
-                    <input type="hidden" name="sccp_tab" value="<?= $sccp_tab; ?>">
+                    <input type="hidden" name="sccp_tab" value="<?= htmlentities($sccp_tab); ?>">
                     <?php
                     wp_nonce_field('sccp_action', 'sccp_action');
                     ?>
