@@ -251,11 +251,12 @@ if (!isset($_GET['elementor-preview'])): ?>
 
                         var isIE = (BrowserDetect.browser === 'Explorer');
                         var isChrome = (BrowserDetect.browser === 'Chrome');
+                        var isMozilla = (BrowserDetect.browser === 'Mozilla');
 
                         if (BrowserDetect.OS === 'Windows') {
     						<?php if($enable_developer_tools) : ?>
                             if (isChrome) {
-                                if (((event.ctrlKey && event.shiftKey && event.altKey) && (
+                                if (((event.ctrlKey && event.shiftKey) && (
                                     event.keyCode === 73 ||
                                     event.keyCode === 74 ||
                                     event.keyCode === 68 ||
@@ -296,6 +297,14 @@ if (!isset($_GET['elementor-preview'])): ?>
                             }
                             if (isIE) {
                                 if ((event.keyCode === 123 && event.shiftKey)) {
+                                    show_tooltip(<?php echo $enable_developer_tools_mess ?>);
+                                    audio_play(<?php echo $enable_developer_tools_audio?>);
+                                    return false;
+                                }
+                            }                         
+                            if (isMozilla) {
+                                if ((event.ctrlKey && event.keyCode === 73) || 
+                                    (event.altKey && event.keyCode === 68)) {
                                     show_tooltip(<?php echo $enable_developer_tools_mess ?>);
                                     audio_play(<?php echo $enable_developer_tools_audio?>);
                                     return false;

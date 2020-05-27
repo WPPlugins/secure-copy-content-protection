@@ -79,7 +79,9 @@ class Secure_Copy_Content_Protection_Public {
 		 * class.
 		 */
 
-		wp_enqueue_style($this->plugin_name, plugin_dir_url(__FILE__) . 'css/secure-copy-content-protection-public.css', array(), $this->version, 'all');
+		if ($this->check_enable_sccp()) {
+			wp_enqueue_style($this->plugin_name.'-public', plugin_dir_url(__FILE__) . 'css/secure-copy-content-protection-public.css', array(), $this->version, 'all');
+		}
 	}
 
 	/**
@@ -109,11 +111,10 @@ class Secure_Copy_Content_Protection_Public {
 		wp_enqueue_script('jquery');
 		wp_enqueue_script($this->plugin_name, plugin_dir_url(__FILE__) . 'js/secure-copy-content-protection-public.js', array('jquery'), $this->version, false);
 		wp_enqueue_script('jquery-mobile', plugin_dir_url(__FILE__) . 'js/jquery.mobile.custom.min.js', array('jquery'), '1.4.5');
-//		wp_enqueue_script('watermark-sccp', "https://cdn.jsdelivr.net/npm/watermarkjs@2.0.0/dist/watermark.min.js", array('jquery'), '2.0.0');
-
 	}
 
 	public function sccp_blockcont_generate_shortcode( $atts, $content ) {
+		wp_enqueue_style($this->plugin_name.'-block-content', plugin_dir_url(__FILE__) . 'css/block_content_public.css', array(), $this->version, 'all');
 		global $wpdb;
 		$id = esc_sql($atts['id']);
 		$bc_table = esc_sql(SCCP_BLOCK_CONTENT);
@@ -292,6 +293,36 @@ class Secure_Copy_Content_Protection_Public {
 		}	
 	}
 
+	public function check_enable_sccp() {
+		global $wpdb;
+		$sccp_table = esc_sql(SCCP_TABLE);
+		$sql = "SELECT COUNT(*) FROM ".$sccp_table;
+		$count = $wpdb->get_var($sql);
+		if ($count == 0) {
+			$enable_protection = 0;
+			$except_types      = array();
+		} else {
+			$sccp_table = esc_sql(SCCP_TABLE);
+			$sql = "SELECT * FROM " . $sccp_table . " WHERE id = 1";
+			$data = $wpdb->get_row($sql, ARRAY_A);
+
+			$enable_protection = (isset($data['protection_status']) && $data['protection_status'] == 1) ? 1 : 0;
+			$except_types      = (isset($data['except_post_types']) && !empty($data['except_post_types'])) ? json_decode($data['except_post_types'], true) : array();
+		}
+		
+		if (is_front_page()) {
+			$this_post_type = "page";
+		} else {
+			$this_post_type = get_post_type();
+		}
+
+		if ($enable_protection == 1 && !in_array($this_post_type, $except_types)) {
+			return true;
+		}
+		
+		return false;
+	}
+
 	public function ays_get_notification_text( $text_only = false ) {
 		global $wpdb;
 		$sccp_table = esc_sql(SCCP_TABLE);
@@ -320,9 +351,6 @@ class Secure_Copy_Content_Protection_Public {
 			$sccp_table = esc_sql(SCCP_TABLE);
 			$sql = "SELECT * FROM " . $sccp_table . " WHERE id = 1";
 			$data = $wpdb->get_row($sql, ARRAY_A);
-
-			$enable_protection = (isset($data['protection_status']) && $data['protection_status'] == 1) ? 1 : 0;
-			$except_types      = (isset($data['except_post_types']) && !empty($data['except_post_types'])) ? json_decode($data['except_post_types'], true) : array();
 			$notf_text         = $data['protection_text'];
 			$style             = json_decode($data["styles"], true);
 			$styles            = array(
@@ -344,16 +372,12 @@ class Secure_Copy_Content_Protection_Public {
 			$audio          = $data['audio'];
 			$custom_class 	= isset($style['ays_sccp_custom_class']) && !empty($style['ays_sccp_custom_class']) ? "class='".$style['ays_sccp_custom_class']."'" : "";
 		}
+
 		if ($text_only) {
 			return $notf_text;
 		}
-		if (is_front_page()) {
-			$this_post_type = "page";
-		} else {
-			$this_post_type = get_post_type();
-		}
 
-		if ($enable_protection == 1 && !in_array($this_post_type, $except_types)) {
+		if ($this->check_enable_sccp()) {
 
 			if (!empty($audio)) {
 				echo "<audio id='sccp_public_audio'>
