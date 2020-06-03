@@ -729,3 +729,10 @@ input[id*='sccp_blockcont_limit'] {
 label.sccp_bc_limit {
     margin-right: 10px;
 }
+
+span.sccp_not_rec{
+    margin-left: 10px;
+    font-style: italic;
+    font-size: 14px;
+    letter-spacing: -1px;
+}

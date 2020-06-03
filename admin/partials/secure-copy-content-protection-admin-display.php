@@ -810,7 +810,9 @@ $bc_header_text = isset($data["options"]["bc_header_text"]) && !empty($data["opt
                         <hr>
                         <div class="copy_protection_container form-group row">
                             <div class="col-sm-3">
-                                <label for="sccp_enable_left_click"><?= __("Disable left click", $this->plugin_name); ?></label>
+                                <label for="sccp_enable_left_click"><?= __("Disable left click", $this->plugin_name); ?>
+                                    <span class="sccp_not_rec"><?= __("( not recommended )", $this->plugin_name); ?></span>
+                                </label>
                                 <a class="ays_help" data-toggle="tooltip"
                                    title="<?= __('Left click is not allowed', $this->plugin_name) ?>">
                                     <i class="ays_fa ays_fa_info_circle"></i>

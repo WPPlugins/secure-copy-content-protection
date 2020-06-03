@@ -107,10 +107,11 @@ class Secure_Copy_Content_Protection_Public {
 		 * class.
 		 */
 
-
-		wp_enqueue_script('jquery');
-		wp_enqueue_script($this->plugin_name, plugin_dir_url(__FILE__) . 'js/secure-copy-content-protection-public.js', array('jquery'), $this->version, false);
-		wp_enqueue_script('jquery-mobile', plugin_dir_url(__FILE__) . 'js/jquery.mobile.custom.min.js', array('jquery'), '1.4.5');
+		if ($this->check_enable_sccp()) {
+			wp_enqueue_script('jquery');
+			wp_enqueue_script($this->plugin_name, plugin_dir_url(__FILE__) . 'js/secure-copy-content-protection-public.js', array('jquery'), $this->version, false);
+			wp_enqueue_script('jquery-mobile', plugin_dir_url(__FILE__) . 'js/jquery.mobile.custom.min.js', array('jquery'), '1.4.5');
+		}
 	}
 
 	public function sccp_blockcont_generate_shortcode( $atts, $content ) {
@@ -239,7 +240,9 @@ class Secure_Copy_Content_Protection_Public {
 
 					$con = do_shortcode('<div class="conblock_div">
 								<p>' . $bc_header_text . '</p>
-								<div class="conblock_icon"><i class="ays_sccp_fa ays_sccp_fa-lock" aria-hidden="true"></i></div>
+								<div class="conblock_icon">
+									<img src="'.SCCP_PUBLIC_URL.'/images/lock.png" class="ays_sccp_lock" alt="Lock">
+								</div>
 								<form action="" method="post">
 									<input type="password" required name="pass_form" placeholder="'.__('Password').'">
 									<input type="submit" name="sub_form_'.$id.'" value="'.__('Submit').'">
@@ -267,10 +270,24 @@ class Secure_Copy_Content_Protection_Public {
 							);
 							$bc_options = json_encode($bc_options);
 							$table = SCCP_BLOCK_CONTENT;
-							$sql   = "INSERT INTO `$table` (id, options) 
-		                              VALUES ($id, '$bc_options') ON DUPLICATE KEY
-		                              UPDATE options = '$bc_options' ";
-							$query = $wpdb->query($sql);
+							
+							if ($sccp_wpdb_id != $id) {
+								$wpdb->insert( $table,
+							        array(
+							            'options' 	=> $bc_options
+							        ),
+								    array( '%s' )
+								);
+							}else{
+								$wpdb->update( $table,
+							        array(
+							            'options' 	=> $bc_options
+							        ),
+							        array( 'id' => $id ),
+								    array( '%s' ),
+								    array( '%d' )
+								);
+							}
 
 							$_SESSION['ays_bc_user'][$id] = true;
 						}else{
