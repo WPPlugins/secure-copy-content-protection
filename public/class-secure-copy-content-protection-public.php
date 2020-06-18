@@ -110,7 +110,6 @@ class Secure_Copy_Content_Protection_Public {
 		if ($this->check_enable_sccp()) {
 			wp_enqueue_script('jquery');
 			wp_enqueue_script($this->plugin_name, plugin_dir_url(__FILE__) . 'js/secure-copy-content-protection-public.js', array('jquery'), $this->version, false);
-			wp_enqueue_script('jquery-mobile', plugin_dir_url(__FILE__) . 'js/jquery.mobile.custom.min.js', array('jquery'), '1.4.5');
 		}
 	}
 
