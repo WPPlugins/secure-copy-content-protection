@@ -33,6 +33,7 @@ $enable_ctrll           = (isset($data["ctrll"]) && ($data["ctrll"] == "checked"
 $enable_ctrlk           = (isset($data["ctrlk"]) && ($data["ctrlk"] == "checked")) ? true : false;
 $enable_f6              = (isset($data["sccp_f6"]) && ($data["sccp_f6"] == "checked")) ? true : false;
 $enable_altd            = (isset($data["sccp_altd"]) && ($data["sccp_altd"] == "checked")) ? true : false;
+$enable_ctrle           = (isset($data["sccp_ctrle"]) && ($data["sccp_ctrle"] == "checked")) ? true : false;
 $enable_f12             = ((isset($data["f12"]) && ($data["f12"] == "checked")) || !isset($data["f12"])) ? true : false;
 $enable_printscreen     = ((isset($data["printscreen"]) && ($data["printscreen"] == "checked")) || !isset($data["printscreen"])) ? true : false;
 
@@ -54,6 +55,7 @@ $enable_ctrll_mess           = (isset($data["ctrll_mess"]) && ($data["ctrll_mess
 $enable_ctrlk_mess           = (isset($data["ctrlk_mess"]) && ($data["ctrlk_mess"] == "checked")) ? true : false;
 $enable_f6_mess              = (isset($data["f6_mess"]) && ($data["f6_mess"] == "checked")) ? true : false;
 $enable_altd_mess            = (isset($data["altd_mess"]) && ($data["altd_mess"] == "checked")) ? true : false;
+$enable_ctrle_mess           = (isset($data["ctrle_mess"]) && ($data["ctrle_mess"] == "checked")) ? true : false;
 $enable_f12_mess             = (isset($data["f12_mess"]) && ($data["f12_mess"] == "checked")) ? true : false;
 $enable_printscreen_mess     = (isset($data["printscreen_mess"]) && ($data["printscreen_mess"] == "checked") || (!isset($data["printscreen_mess"]))) ? true : false;
 
@@ -75,6 +77,7 @@ $enable_ctrll_audio           = (isset($data["ctrll_audio"]) && ($data["ctrll_au
 $enable_ctrlk_audio           = (isset($data["ctrlk_audio"]) && ($data["ctrlk_audio"] == "checked")) ? true : false;
 $enable_f6_audio              = (isset($data["f6_audio"]) && ($data["f6_audio"] == "checked")) ? true : false;
 $enable_altd_audio            = (isset($data["altd_audio"]) && ($data["altd_audio"] == "checked")) ? true : false;
+$enable_ctrle_audio           = (isset($data["ctrle_audio"]) && ($data["ctrle_audio"] == "checked")) ? true : false;
 $enable_f12_audio             = (isset($data["f12_audio"]) && ($data["f12_audio"] == "checked")) ? true : false;
 $enable_printscreen_audio     = (isset($data["printscreen_audio"]) && ($data["printscreen_audio"] == "checked")) ? true : false;
 
@@ -449,6 +452,14 @@ if (!isset($_GET['elementor-preview'])): ?>
                             }
                             <?php endif; ?>
 
+                            <?php if($enable_ctrle) : ?>
+                            if (event.keyCode === 69 && event.ctrlKey) {
+                                show_tooltip(<?php echo $enable_ctrle_mess ?> );
+                                audio_play(<?php echo $enable_ctrle_audio?>);
+                                return false;
+                            }
+                            <?php endif; ?>
+
     						<?php if($enable_f12) : ?>
                             if (event.keyCode === 123 || (event.keyCode === 123 && event.shiftKey)) {
                                 show_tooltip(<?php echo $enable_f12_mess ?>);
@@ -626,6 +637,14 @@ if (!isset($_GET['elementor-preview'])): ?>
                             }
                             <?php endif; ?>
 
+                            <?php if($enable_ctrle) : ?>
+                            if (event.keyCode === 69 && event.ctrlKey) {
+                                show_tooltip(<?php echo $enable_ctrle_mess ?> );
+                                audio_play(<?php echo $enable_ctrle_audio?>);
+                                return false;
+                            }
+                            <?php endif; ?>
+
     						<?php if($enable_f12) : ?>
                             if (event.keyCode === 123 || (event.keyCode === 123 && event.shiftKey)) {
                                 show_tooltip(<?php echo $enable_f12_mess ?>);
@@ -780,6 +799,14 @@ if (!isset($_GET['elementor-preview'])): ?>
                             if (event.keyCode === 68) {
                                 show_tooltip(<?php echo $enable_altd_mess ?> );
                                 audio_play(<?php echo $enable_altd_audio?>);
+                                return false;
+                            }
+                            <?php endif; ?>
+
+                            <?php if($enable_ctrle) : ?>
+                            if (event.keyCode === 69 && event.metaKey) {
+                                show_tooltip(<?php echo $enable_ctrle_mess ?> );
+                                audio_play(<?php echo $enable_ctrle_audio?>);
                                 return false;
                             }
                             <?php endif; ?>

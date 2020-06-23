@@ -39,6 +39,7 @@ class Secure_Copy_Content_Protection_Actions {
 				"ctrlk"           => (isset($data["sccp_enable_ctrlk"])) ? "checked" : "",
 				"sccp_f6"         => (isset($data["sccp_enable_f6"])) ? "checked" : "",
 				"sccp_altd"       => (isset($data["sccp_enable_altd"])) ? "checked" : "",
+				"sccp_ctrle"      => (isset($data["sccp_enable_ctrle"])) ? "checked" : "",
 				"f12"             => (isset($data["sccp_enable_f12"])) ? "checked" : "",
 				"printscreen"     => (isset($data["sccp_enable_printscreen"])) ? "checked" : "",
 
@@ -60,6 +61,7 @@ class Secure_Copy_Content_Protection_Actions {
 				"ctrlk_mess"           => (isset($data["sccp_enable_ctrlk_mess"])) ? "checked" : "",
 				"f6_mess"          	   => (isset($data["sccp_enable_f6_mess"])) ? "checked" : "",
 				"altd_mess"            => (isset($data["sccp_enable_altd_mess"])) ? "checked" : "",
+				"ctrle_mess"           => (isset($data["sccp_enable_ctrle_mess"])) ? "checked" : "",
 				"f12_mess"             => (isset($data["sccp_enable_f12_mess"])) ? "checked" : "",
 				"printscreen_mess"     => (isset($data["sccp_enable_printscreen_mess"])) ? "checked" : "",
 
@@ -82,6 +84,7 @@ class Secure_Copy_Content_Protection_Actions {
 				"ctrlk_audio"           => (isset($data["sccp_enable_ctrlk_audio"])) ? "checked" : "",
 				"f6_audio"           	=> (isset($data["sccp_enable_f6_audio"])) ? "checked" : "",
 				"altd_audio"           	=> (isset($data["sccp_enable_altd_audio"])) ? "checked" : "",
+				"ctrle_audio"           => (isset($data["sccp_enable_ctrle_audio"])) ? "checked" : "",
 				"f12_audio"             => (isset($data["sccp_enable_f12_audio"])) ? "checked" : "",
 				"printscreen_audio"     => (isset($data["sccp_enable_printscreen_audio"])) ? "checked" : "",
 
