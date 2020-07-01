@@ -900,7 +900,26 @@ $bc_header_text = isset($data["options"]["bc_header_text"]) && !empty($data["opt
                                 <label for="sccp_enable_mobile_img_audio"></label>
                             </div>
                             <div class="col-sm-3"></div>
-                        </div>                        
+                        </div>
+                        <hr>
+                        <div class="copy_protection_container form-group row">
+                            <div class="col-sm-3">
+                                <label for="sccp_access_disable_js"><?= __("Protect content when Javascript is disabled", $this->plugin_name); ?>
+                                    <a class="ays_help" data-toggle="tooltip"
+                                       title="<?= __('It will block the site content if the user disabled browser Javascript. There will be a white screen with a message.', $this->plugin_name) ?>">
+                                        <i class="ays_fa ays_fa_info_circle"></i>
+                                    </a>
+                                </label>
+                            </div>
+                            <div class="col-sm-2">
+                               <input type="checkbox" class="modern-checkbox-options"
+                                       id="sccp_access_disable_js"
+                                       name="sccp_access_disable_js" <?= isset($data["options"]["disable_js"]) ? $data["options"]["disable_js"] : ''; ?>
+                                       value="true">
+                                <label for="sccp_access_disable_js"></label>
+                            </div>
+                            <div class="col-sm-7"></div>
+                        </div>                       
                         <hr>
                         <div class="sccp_pro" title="<?= __('This feature will available in PRO version', $this->plugin_name); ?>">
                             <div class="sccp_pro_bg d-flex justify-content-end px-2 text-light">
@@ -946,7 +965,7 @@ $bc_header_text = isset($data["options"]["bc_header_text"]) && !empty($data["opt
                                     <label for="sccp_enable_rest_api"></label>
                                 </div>
                             </div>
-                        </div>
+                        </div>                        
                         <hr>
                         <div class="copy_protection_container form-group row">
                             <div class="col-sm-3">

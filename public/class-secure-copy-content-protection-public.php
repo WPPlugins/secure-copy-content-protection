@@ -369,6 +369,7 @@ class Secure_Copy_Content_Protection_Public {
 			$data = $wpdb->get_row($sql, ARRAY_A);
 			$notf_text         = $data['protection_text'];
 			$style             = json_decode($data["styles"], true);
+			$options           = json_decode($data["options"], true);
 			$styles            = array(
 				"bg_color"         		=> isset($style['bg_color']) ? $style['bg_color'] : "#ffffff",
 				"bg_image"         		=> isset($style['bg_image']) ? $style['bg_image'] : "",
@@ -434,6 +435,24 @@ class Secure_Copy_Content_Protection_Public {
             ';
 			include_once('partials/secure-copy-content-protection-public-display.php');
 		}
+
+		if (isset($options['disable_js']) && $options['disable_js'] == 'checked') {
+			echo '<div id="ays_noscript" style="display:none;">
+					<p>Javascript not detected. Javascript required for this site to function. Please enable it in your browser settings and refresh this page.</p>
+			  	  </div>
+			  	  <noscript> 
+			  	 	<style>
+			  	 		#ays_noscript{
+			  	 			display:flex !important;
+		  	 			}
+		  	 			html{
+	 				        pointer-events: none;
+	    					user-select: none;
+		  	 			}
+	  	 			</style>
+	  	 		  </noscript>';			
+		}
+
 	}
 
 	public function hex2rgba( $color, $opacity = false ) {
