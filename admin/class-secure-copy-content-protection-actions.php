@@ -235,7 +235,8 @@ class Secure_Copy_Content_Protection_Actions {
 
 	public function get_data() {
 		global $wpdb;
-		$sql = "SELECT * FROM " . SCCP_TABLE . " WHERE id=1";
+		$sccp_table = esc_sql(SCCP_TABLE);
+		$sql = "SELECT * FROM " . $sccp_table . " WHERE id=1";
 		$data = $wpdb->get_row($sql, ARRAY_A);
 
 		if (!empty($data)) {

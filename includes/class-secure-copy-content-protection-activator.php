@@ -61,10 +61,11 @@ class Secure_Copy_Content_Protection_Activator {
 
 	public static function insert_default_data() {
 		global $wpdb;
-		$count = $wpdb->get_var("SELECT COUNT(*) FROM " . SCCP_TABLE);
+		$sccp_table = esc_sql(SCCP_TABLE);
+		$count = $wpdb->get_var("SELECT COUNT(*) FROM " . $sccp_table);
 		if ($count == 0) {
 			$wpdb->insert(
-				SCCP_TABLE,
+				$sccp_table,
 				array(
 					'protection_text'   => __('You cannot copy content of this page', 'secure-copy-content-protection'),
 					'except_post_types' => '',

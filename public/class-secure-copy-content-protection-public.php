@@ -199,7 +199,7 @@ class Secure_Copy_Content_Protection_Public {
 							'bc_schedule_to'	 =>  $bc_result_options['bc_schedule_to']
 						);
 						$bc_options = json_encode($bc_options);
-						$table = SCCP_BLOCK_CONTENT;
+						$table = esc_sql(SCCP_BLOCK_CONTENT);
 
 						if ($sccp_wpdb_id != $id) {
 							$wpdb->insert( $table,
@@ -228,7 +228,8 @@ class Secure_Copy_Content_Protection_Public {
 					}
 
 					global $wpdb;
-					$sccp_result = $wpdb->get_row("SELECT * FROM " . SCCP_TABLE . " WHERE id = 1", ARRAY_A);
+					$sccp_table = esc_sql(SCCP_TABLE);
+					$sccp_result = $wpdb->get_row("SELECT * FROM " . $sccp_table . " WHERE id = 1", ARRAY_A);
 					$sccp_data   = json_decode($sccp_result["options"], true);
 
 					$bc_header_text = isset($sccp_data["bc_header_text"]) && !empty($sccp_data["bc_header_text"]) ? stripslashes($sccp_data["bc_header_text"]) : __('You need to Enter right password', $this->plugin_name);
@@ -268,7 +269,7 @@ class Secure_Copy_Content_Protection_Public {
 								'bc_schedule_to'	 =>  $bc_result_options['bc_schedule_to']
 							);
 							$bc_options = json_encode($bc_options);
-							$table = SCCP_BLOCK_CONTENT;
+							$table = esc_sql(SCCP_BLOCK_CONTENT);
 							
 							if ($sccp_wpdb_id != $id) {
 								$wpdb->insert( $table,

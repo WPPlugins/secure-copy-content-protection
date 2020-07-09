@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Popup box\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-05-13 16:28+0400\n"
-"PO-Revision-Date: 2020-05-13 16:28+0400\n"
+"POT-Creation-Date: 2020-07-08 11:08+0400\n"
+"PO-Revision-Date: 2020-07-08 11:10+0400\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: ru\n"
@@ -12,18 +12,18 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n"
 "%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
-"X-Generator: Poedit 2.3\n"
+"X-Generator: Poedit 2.3.1\n"
 "X-Poedit-SourceCharset: UTF-8\n"
 "X-Poedit-KeywordsList: __;_e;_n_noop:1,2;_x\n"
 "X-Poedit-Basepath: .\n"
 "X-Poedit-SearchPath-0: ..\n"
 
 #: ../admin/class-secure-copy-content-protection-actions.php:16
-#: ../admin/class-secure-copy-content-protection-actions.php:90
-#: ../admin/class-secure-copy-content-protection-actions.php:240
-#: ../admin/class-secure-copy-content-protection-actions.php:307
-#: ../includes/class-secure-copy-content-protection-activator.php:69
-#: ../public/class-secure-copy-content-protection-public.php:300
+#: ../admin/class-secure-copy-content-protection-actions.php:94
+#: ../admin/class-secure-copy-content-protection-actions.php:245
+#: ../admin/class-secure-copy-content-protection-actions.php:313
+#: ../includes/class-secure-copy-content-protection-activator.php:70
+#: ../public/class-secure-copy-content-protection-public.php:365
 msgid "You cannot copy content of this page"
 msgstr "Вы не можете скопировать содержимое этой страницы"
 
@@ -188,12 +188,12 @@ msgid "Add Image"
 msgstr "Добавить изображение"
 
 #: ../admin/partials/secure-copy-content-protection-admin-display.php:47
-#: ../public/class-secure-copy-content-protection-public.php:216
+#: ../public/class-secure-copy-content-protection-public.php:235
 msgid "You need to Enter right password"
 msgstr "Вам необходимо ввести правильный пароль"
 
 #: ../admin/partials/secure-copy-content-protection-admin-display.php:57
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1493
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1543
 msgid "Save changes"
 msgstr "Сохранить изменения"
 
@@ -207,32 +207,32 @@ msgid "Options"
 msgstr "Опции"
 
 #: ../admin/partials/secure-copy-content-protection-admin-display.php:76
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1137
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1187
 msgid "Styles"
 msgstr "Стили"
 
 #: ../admin/partials/secure-copy-content-protection-admin-display.php:80
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:942
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:992
 msgid "Block Content"
 msgstr "Блокировать контент"
 
 #: ../admin/partials/secure-copy-content-protection-admin-display.php:84
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1107
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1157
 msgid "Block IPs"
 msgstr "Блокировать IP-Адреса"
 
 #: ../admin/partials/secure-copy-content-protection-admin-display.php:88
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1127
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1177
 msgid "Block Country"
 msgstr "Блокировка по странам"
 
 #: ../admin/partials/secure-copy-content-protection-admin-display.php:92
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1462
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1512
 msgid "Page Blocker"
 msgstr "Блокировщик страниц"
 
 #: ../admin/partials/secure-copy-content-protection-admin-display.php:96
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1483
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1533
 msgid "PayPal"
 msgstr "PayPal"
 
@@ -292,28 +292,28 @@ msgid "This option will exclude input and textarea"
 msgstr "Эта опция исключит ввод в текстовую область"
 
 #: ../admin/partials/secure-copy-content-protection-admin-display.php:222
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:874
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:897
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:924
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:947
 msgid "This feature will available in PRO version"
 msgstr "Эта функция доступна только в PRO версии"
 
 #: ../admin/partials/secure-copy-content-protection-admin-display.php:226
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:876
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:899
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1099
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1119
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1454
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1475
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:926
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:949
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1149
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1169
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1504
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1525
 msgid "This feature is available only in "
 msgstr "Эта функция доступна только в "
 
 #: ../admin/partials/secure-copy-content-protection-admin-display.php:229
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:879
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:902
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1102
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1122
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1457
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1478
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:929
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:952
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1152
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1172
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1507
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1528
 msgid "PRO version!!!"
 msgstr "PRO версии!!!"
 
@@ -449,6 +449,7 @@ msgstr "Отключить CTRL- L / CMD- Լ"
 #: ../admin/partials/secure-copy-content-protection-admin-display.php:667
 #: ../admin/partials/secure-copy-content-protection-admin-display.php:725
 #: ../admin/partials/secure-copy-content-protection-admin-display.php:754
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:783
 msgid "Does not allow to select the browser address bar"
 msgstr "Не позволяет выбрать адресную строку браузера"
 
@@ -469,26 +470,34 @@ msgid "Disable ALT-D"
 msgstr "Отключить ALT-D"
 
 #: ../admin/partials/secure-copy-content-protection-admin-display.php:781
+msgid "Disable CTRL-E"
+msgstr "Отключить CTRL-E"
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:810
 msgid "Disable Print Screen"
 msgstr "Отключить Экран Печати"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:783
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:812
 msgid "Not allowed to print screen"
 msgstr "Не разрешается печатать экран"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:813
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:842
 msgid "Disable left click"
 msgstr "Отключить левый клик"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:815
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:843
+msgid "( not recommended )"
+msgstr "( не рекомендуется )"
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:846
 msgid "Left click is not allowed"
 msgstr "Щелчок левой кнопкой мыши запрещен"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:844
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:875
 msgid "Disable Images actions (Mobile)"
 msgstr "Отключить действия с изображениями (для мобильных устройств)"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:846
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:877
 msgid ""
 "Not open images context menu in mobile browsers after taphold. But makes it "
 "impossible to scroll over the images."
@@ -496,228 +505,240 @@ msgstr ""
 "Не позволяет открывать контекстное меню изображений в мобильных браузерах "
 "после нажатия. Но делает невозможным прокрутку изображений."
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:883
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:907
+msgid "Protect content when Javascript is disabled"
+msgstr "Защита контента, когда Javascript отключен"
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:909
+msgid ""
+"It will block the site content if the user disabled browser Javascript. "
+"There will be a white screen with a message."
+msgstr ""
+"Он будет блокировать контент сайта, если пользователь отключил Javascript "
+"браузера. Там будет белый экран с сообщением."
+
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:933
 msgid "Images Watermark"
 msgstr "Водяной знак для изображений"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:885
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:935
 msgid "Enable watermark with notification text on all site images"
 msgstr "Включить водяной знак с текстом уведомления на всех изображениях сайта"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:906
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:908
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:956
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:958
 msgid "Disable REST API"
 msgstr "Блокировать REST API"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:922
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:972
 msgid "Block content header text"
 msgstr "Блокировать текст заголовка контента"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:924
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:974
 msgid "The header text for block content"
 msgstr "Текст заголовка для содержимого блока"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:946
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1091
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:996
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1141
 msgid "Add new"
 msgstr "Добавить новое"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:980
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1030
 msgid "Shortcode"
 msgstr "Шорткод"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:990
-#: ../public/class-secure-copy-content-protection-public.php:226
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1040
+#: ../public/class-secure-copy-content-protection-public.php:247
 msgid "Password"
 msgstr "Пароль"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:991
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1041
 msgid "Shows how many times have used a password"
 msgstr "Показывает, сколько раз использовали пароль"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:997
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1047
 msgid "Limit"
 msgstr "Лимит"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:998
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1048
 msgid "Choose the maximum amount of the usage of the password"
 msgstr "Выберите максимальное количество использования пароля"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1016
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1066
 msgid "OR"
 msgstr "ИЛИ"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1019
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1069
 msgid "Only for"
 msgstr "Только для"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1020
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1070
 msgid "Shows how many times have used a user role"
 msgstr "Показывает, сколько раз использовали роль пользователя"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1055
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1105
 msgid "Schedule"
 msgstr "Расписание"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1056
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1106
 msgid "Block content status"
 msgstr "Состояние содержимого блока"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1144
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1194
 msgid "Tooltip position"
 msgstr "Положение всплывающей подсказки"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1146
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1196
 msgid "Position of tooltip on window"
 msgstr "Положение всплывающей подсказки на окне"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1154
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1204
 msgid "Mouse current position"
 msgstr "Текущая позиция мыши"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1155
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1205
 msgid "Center center"
 msgstr "Центр центр"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1156
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1206
 msgid "Left top"
 msgstr "Левый верхний"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1157
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1207
 msgid "Left bottom"
 msgstr "Слева внизу"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1158
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1208
 msgid "Right top"
 msgstr "Правая верхняя часть"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1159
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1209
 msgid "Right bottom"
 msgstr "Справа внизу"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1172
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1222
 msgid "Tooltip show time (ms)"
 msgstr "Время показа всплывающей подсказки (мс)"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1174
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1224
 msgid "Tooltip show time in milliseconds. 1000ms is default value."
 msgstr ""
 "Подсказка показывает время в миллисекундах. 1000мс является значением по "
 "умолчанию."
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1186
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1236
 msgid "Tooltip background color"
 msgstr "Цвет фона всплывающей подсказки"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1188
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1238
 msgid "Filler color of tooltip"
 msgstr "Цвет заливки всплывающей подсказки"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1202
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1252
 msgid "Tooltip background image"
 msgstr "Фоновое изображение всплывающей подсказки"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1203
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1253
 msgid "Background image for of the tooltip"
 msgstr "Фоновое изображение для всплывающей подсказки"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1226
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1276
 msgid "Tooltip opacity"
 msgstr "Непрозрачность всплывающей подсказки"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1227
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1277
 msgid "The opacity degree of the tooltip"
 msgstr "Степень непрозрачности всплывающей подсказки"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1241
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1291
 msgid "Tooltip text color"
 msgstr "Цвет текста всплывающей подсказки"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1243
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1293
 msgid "Color of tooltip text"
 msgstr "Цвет текста всплывающей подсказки"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1255
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1305
 msgid "Tooltip Font size"
 msgstr "Размер шрифта всплывающей подсказки"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1257
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1307
 msgid "Size of tooltip text"
 msgstr "Размер текста всплывающей подсказки"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1269
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1319
 msgid "Tooltip padding"
 msgstr "Расстояние текста от края всплывающей подсказки"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1271
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1321
 msgid "Tooltip padding in pixels."
 msgstr "Расстояние текста от края всплывающей подсказки в пикселях."
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1283
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1333
 msgid "Tooltip box shadow"
 msgstr "Тень всплывающей подсказки"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1285
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1335
 msgid "Box-shadow color for tooltip"
 msgstr "Цвет тени для всплывающей подсказки"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1297
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1347
 msgid "Tooltip border color"
 msgstr "Цвет рамки всплывающей подсказки"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1299
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1349
 msgid "Color of tooltip border"
 msgstr "Цвет рамки всплывающей подсказки"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1311
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1361
 msgid "Tooltip border width"
 msgstr "Ширина рамки всплывающей подсказки"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1313
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1363
 msgid "This shows the thickness of the border in pixels"
 msgstr "Это показывает толщину границы в пикселях"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1325
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1375
 msgid "Tooltip border style"
 msgstr "Стиль рамки всплывающей подсказки"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1327
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1377
 msgid "This shows if the border is highlighted with style"
 msgstr "Показывает, выделена ли граница стилем"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1336
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1386
 msgid "None"
 msgstr "None"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1337
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1387
 msgid "Solid"
 msgstr "Solid"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1338
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1388
 msgid "Double"
 msgstr "Double"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1339
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1389
 msgid "Dotted"
 msgstr "Dotted"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1340
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1390
 msgid "Dashed"
 msgstr "Dashed"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1353
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1403
 msgid "Tooltip border radius"
 msgstr "Радиус границы всплывающей подсказки"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1355
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1405
 msgid "This shows if the border has curvature"
 msgstr "Это показывает, имеет ли граница кривизну"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1369
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1419
 msgid "Custom class for tooltip container"
 msgstr "Пользовательский class для контейнера всплывающей подсказки"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1370
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1420
 msgid ""
 "Custom HTML class for tooltip container. You can use your class for adding "
 "your custom styles for tooltip container."
@@ -726,43 +747,43 @@ msgstr ""
 "использовать свой class для добавления пользовательских стилей для "
 "контейнера всплывающей подсказки."
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1383
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1433
 msgid "Custom CSS"
 msgstr "Пользовательский CSS"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1385
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1435
 msgid "Field for entering your own CSS code"
 msgstr "Поле для ввода собственного кода CSS"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1399
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1449
 msgid "Reset styles"
 msgstr "Сбросить стили"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1401
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1451
 msgid "Reset tooltip styles to default values"
 msgstr "Сбросить стили всплывающей подсказки к значениям по умолчанию"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1408
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1458
 msgid "Reset"
 msgstr "Сброс"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1504
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1554
 msgid "Blacklist modal"
 msgstr "Blacklist modal"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1512
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1562
 msgid "Add IP parts"
 msgstr "Добавление IP-частей"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1528
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1578
 msgid "Close"
 msgstr "Закрыть"
 
-#: ../admin/partials/secure-copy-content-protection-admin-display.php:1530
+#: ../admin/partials/secure-copy-content-protection-admin-display.php:1580
 msgid "Add IP"
 msgstr "Добавить IP"
 
-#: ../public/class-secure-copy-content-protection-public.php:227
+#: ../public/class-secure-copy-content-protection-public.php:248
 msgid "Submit"
 msgstr "Отправить"
 
