@@ -72,7 +72,7 @@ class Secure_Copy_Content_Protection_Activator {
 					'protection_status' => 1,
 					'blocked_ips'       => '',
 					'styles'            => '{"bg_color":"#ffffff","text_color":"#ff0000","border_color":"#b7b7b7","border_width":"1","border_radius":"3","border_style":"solid","tooltip_position":"mouse"}',
-					'options'           => '{"developer_tools":"checked","context_menu":"checked","drag_start":"checked","mobile_img":"","ctrlc":"checked","ctrlv":"checked","ctrls":"checked","ctrla":"checked","ctrlx":"checked","ctrlu":"checked","ctrlf":"checked","ctrlp":"","f12":"checked","enable_text_selecting":""}',
+					'options'           => '{"developer_tools":"checked","context_menu":"checked","drag_start":"checked","mobile_img":"","ctrlc":"checked","ctrlv":"checked","ctrls":"checked","ctrla":"checked","ctrlx":"checked","ctrlu":"checked","ctrlf":"","ctrlp":"","f12":"checked","enable_text_selecting":""}',
 					'audio'             => ''
 				),
 				array('%s', '%s', '%d', '%s', '%s', '%s')

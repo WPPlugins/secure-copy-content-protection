@@ -583,13 +583,13 @@ $bc_header_text = isset($data["options"]["bc_header_text"]) && !empty($data["opt
                             </div>
                             <div class="col-sm-2">
                                 <input type="checkbox" class="modern-checkbox-options ctrlf" id="sccp_enable_ctrlf"
-                                       name="sccp_enable_ctrlf" <?= isset($data["options"]["ctrlf"]) ? $data["options"]["ctrlf"] : 'checked'; ?>
+                                       name="sccp_enable_ctrlf" <?= isset($data["options"]["ctrlf"]) ? $data["options"]["ctrlf"] : ''; ?>
                                        value="true">
                                 <label for="sccp_enable_ctrlf"></label>
                             </div>
                             <div class="col-sm-2">
                                 <input type="checkbox" class="modern-checkbox modern_checkbox_mess ctrlf-mess" id="sccp_enable_ctrlf_mess"
-                                       name="sccp_enable_ctrlf_mess" <?= isset($data["options"]["ctrlf_mess"]) ? $data["options"]["ctrlf_mess"] : 'checked'; ?>
+                                       name="sccp_enable_ctrlf_mess" <?= isset($data["options"]["ctrlf_mess"]) ? $data["options"]["ctrlf_mess"] : ''; ?>
                                        value="true">
                                 <label for="sccp_enable_ctrlf_mess"></label>
                             </div>
