@@ -520,5 +520,14 @@
             return false;
         }
 
+        //Hide results
+        $('.if-ays-sccp-hide-results').css("display", "flex").hide();
+        if ($('#sccp_access_disable_js').prop('checked')) {
+            $('.if-ays-sccp-hide-results').fadeIn();
+        }
+        $('#sccp_access_disable_js').on('change', function () {
+            $('.if-ays-sccp-hide-results').fadeToggle();
+        });
+
     });
 })(jQuery);

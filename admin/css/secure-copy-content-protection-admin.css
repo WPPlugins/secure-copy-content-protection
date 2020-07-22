@@ -736,3 +736,10 @@ span.sccp_not_rec{
     font-size: 14px;
     letter-spacing: -1px;
 }
+.ays_wp_editor_pos{
+    padding-left: 80px;
+}
+
+label[for='ays_sccp_disabled_js_msg'] {
+    letter-spacing: 0.2px;
+}

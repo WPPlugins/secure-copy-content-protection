@@ -438,8 +438,11 @@ class Secure_Copy_Content_Protection_Public {
 		}
 
 		if (isset($options['disable_js']) && $options['disable_js'] == 'checked') {
+
+			$disable_js_msg = isset($options["disable_js_msg"]) && !empty($options["disable_js_msg"]) ? stripslashes($options["disable_js_msg"]) : __('Javascript not detected. Javascript required for this site to function. Please enable it in your browser settings and refresh this page.', $this->plugin_name);
+
 			echo '<div id="ays_noscript" style="display:none;">
-					<p>Javascript not detected. Javascript required for this site to function. Please enable it in your browser settings and refresh this page.</p>
+					<p>'.$disable_js_msg.'</p>
 			  	  </div>
 			  	  <noscript> 
 			  	 	<style>
@@ -451,7 +454,7 @@ class Secure_Copy_Content_Protection_Public {
 	    					user-select: none;
 		  	 			}
 	  	 			</style>
-	  	 		  </noscript>';			
+	  	 		  </noscript>';
 		}
 
 	}

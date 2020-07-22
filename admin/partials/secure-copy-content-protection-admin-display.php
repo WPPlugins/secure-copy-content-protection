@@ -45,6 +45,9 @@ $custom_class = (isset($data["styles"]['ays_sccp_custom_class']) && $data["style
 $boxshadow_color = (isset($data["styles"]['boxshadow_color']) && $data["styles"]['boxshadow_color'] != "") ? $data["styles"]['boxshadow_color'] : 'rgba(0,0,0,0)';
 
 $bc_header_text = isset($data["options"]["bc_header_text"]) && !empty($data["options"]["bc_header_text"]) ? stripslashes($data["options"]["bc_header_text"]) : __('You need to Enter right password', $this->plugin_name);
+
+$disable_js_msg = isset($data["options"]["disable_js_msg"]) && !empty($data["options"]["disable_js_msg"]) ? stripslashes($data["options"]["disable_js_msg"]) : __('Javascript not detected. Javascript required for this site to function. Please enable it in your browser settings and refresh this page.', $this->plugin_name);
+
 ?>
 <div class="wrap">
     <div class="copy_protection_wrap container-fluid">
@@ -919,8 +922,32 @@ $bc_header_text = isset($data["options"]["bc_header_text"]) && !empty($data["opt
                                 <label for="sccp_access_disable_js"></label>
                             </div>
                             <div class="col-sm-7"></div>
-                        </div>                       
+                        </div>
                         <hr>
+                        <div class="form-group row if-ays-sccp-hide-results">
+                            <div class="col-sm-3">
+                                <label for="ays_sccp_disabled_js_msg"><?= __("Message while Javascript is disabled", $this->plugin_name); ?>
+                                <a class="ays_help" data-toggle="tooltip"
+                                   title="<?= __('Write the message which will be displayed when the Javascript is disabled', $this->plugin_name) ?>">
+                                    <i class="ays_fa ays_fa_info_circle"></i>
+                                </a>
+                                </label>
+                            </div>
+                            <div class="col-sm-9 ays_wp_editor_pos">
+                                <?php
+                                $content   = wpautop(stripslashes($disable_js_msg));;
+                                $editor_id = 'ays_sccp_disabled_js_msg';
+                                $settings  = array(
+                                    'editor_height'  => '4',
+                                    'textarea_name'  => 'ays_disabled_js_msg',
+                                    'editor_class'   => 'ays-textarea',
+                                    'media_elements' => false
+                                );
+                                wp_editor($content, $editor_id, $settings);
+                                ?>
+                            </div>
+                        </div>
+                        <hr class="if-ays-sccp-hide-results">
                         <div class="sccp_pro" title="<?= __('This feature will available in PRO version', $this->plugin_name); ?>">
                             <div class="sccp_pro_bg d-flex justify-content-end px-2 text-light">
                                 <?= __("This feature is available only in ", $this->plugin_name); ?>
@@ -975,7 +1002,7 @@ $bc_header_text = isset($data["options"]["bc_header_text"]) && !empty($data["opt
                                     <i class="ays_fa ays_fa_info_circle"></i>
                                 </a>
                             </div>
-                            <div class="col-sm-6">
+                            <div class="col-sm-9 ays_wp_editor_pos">
                                 <?php
                                 $content   = wpautop(stripslashes($bc_header_text));
                                 $editor_id = 'sccp_bc_header_text';
@@ -983,7 +1010,6 @@ $bc_header_text = isset($data["options"]["bc_header_text"]) && !empty($data["opt
                                 wp_editor($content, $editor_id, $settings);
                                 ?>
                             </div>
-                            <div class="col-sm-3"></div>
                         </div>
                     </div>
                     <div id="tab8"
