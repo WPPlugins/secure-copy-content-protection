@@ -98,7 +98,9 @@ class Secure_Copy_Content_Protection {
 	 * @access   private
 	 */
 	private function load_dependencies() {
-
+		if (!class_exists('WP_List_Table')) {
+            require_once ABSPATH . 'wp-admin/includes/class-wp-list-table.php';
+        }
 		/**
 		 * The class responsible for orchestrating the actions and filters of the
 		 * core plugin.
@@ -111,11 +113,17 @@ class Secure_Copy_Content_Protection {
 		 */
 		require_once plugin_dir_path(dirname(__FILE__)) . 'includes/class-secure-copy-content-protection-i18n.php';
 
+		/*
+         * The class is responsible for showing sccp results in wordpress default WP_LIST_TABLE style
+         */
+        require_once plugin_dir_path(dirname(__FILE__)) . 'includes/lists/class-secure-copy-content-protection-results-list-table.php';
+
 		/**
 		 * The class responsible for defining all actions that occur in the admin area.
 		 */
 		require_once plugin_dir_path(dirname(__FILE__)) . 'admin/class-secure-copy-content-protection-admin.php';
 		require_once plugin_dir_path(dirname(__FILE__)) . 'admin/class-secure-copy-content-protection-actions.php';
+		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/partials/subscribe/actions/secure-copy-content-protection-subscribe-actions.php';
 
 
 		/**

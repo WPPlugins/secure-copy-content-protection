@@ -106,6 +106,12 @@
             });
         });
 
+        var unread_result_parent = $(document).find(".unread-result").parent().parent();
+
+        if (unread_result_parent != undefined) {
+            unread_result_parent.css({"font-weight":"bold"});
+        }
+
         var checkbox = $('.modern-checkbox-options');
         for (var i = 0; i < checkbox.length; i++) {
 
@@ -282,7 +288,6 @@
 
          $("label.ays_actDect").on("click", function () {
             var date_id = $(this).find('input[id*="ays-sccp-date-"]').data('id');
-            console.log(date_id);
             
             $(this).find('#ays-sccp-date-from-' + date_id + ', #ays-sccp-date-to-' + date_id).datetimepicker({
                 controlType: 'select',
@@ -392,7 +397,6 @@
 
             $("label.ays_actDect").on("click", function () {
                 var date_id = $(this).find('input[id*="ays-sccp-date-"]').data('id');
-                console.log(date_id);
                 
                 $(this).find('#ays-sccp-date-from-' + date_id + ', #ays-sccp-date-to-' + date_id).datetimepicker({
                     controlType: 'select',
@@ -408,6 +412,100 @@
                 dateFormat: "yy-mm-dd",
                 timeFormat: "HH:mm:ss"
             });
+            
+        });
+        
+        // AV Block Subscribe
+        $('.sccp_blocksub').on('change', function () {
+            if ($(this).prop('checked')) {
+                $(this).parent().children('.sccp_blocksub_hid').val('on');
+            }else{
+                $(this).parent().children('.sccp_blocksub_hid').val('off');
+            }
+        });
+        let sub_id = $('.all_block_subscribes').data('last-id');
+        $(document).on('click', '.add_new_block_subscribe', function () {
+            var last_sub_id = $('.blockcont_one').last().attr('id');
+            if (last_sub_id == undefined) {
+                last_sub_id = sub_id;
+            } else {
+                last_sub_id = last_sub_id.substring(8);
+            }
+
+            if (sub_id == last_sub_id) {
+                sub_id++;
+            }
+               
+            $('.all_block_subscribes').append(' <div class="blockcont_one" id="blocksub' + sub_id + '">\n' +
+                '    <div class="copy_protection_container form-group row ays_bc_row">\n' +
+                '        <div class="col sccp_block_sub">\n' +
+                '            <div class="sccp_block_sub_label_inp">\n'+
+                '               <div class="sccp_block_sub_label">\n'+
+                '                   <label for="sccp_block_subscribe_shortcode_' + sub_id + '" class="sccp_bc_label">Shortcode</label>\n' +
+                '               </div>\n' +
+                '               <div class="sccp_block_sub_inp">\n'+
+                '                   <input type="text"  name="sccp_block_subscribe_shortcode[]" id="sccp_block_subscribe_shortcode_' + sub_id + '" class="ays-text-input sccp_blockcont_shortcode select2_style" value="[ays_block_subscribe id=\'' + sub_id + '\'] Content [/ays_block_subscribe]" readonly>\n' +
+                '                   <input type="hidden"  name="sccp_blocksub_id[]" value="' + sub_id + '">\n' +
+                '               </div>\n' +
+                '            </div>\n' +
+                '            <div class="sccp_block_sub_inp_row">\n'+
+                '               <div class="sccp_pro" title="This feature will available in PRO version">\n'+
+                '                   <div class="sccp_pro_bg_sub d-flex justify-content-end px-2 text-light">\n'+
+                '                       This feature is available only in \n' +
+                '                       <a href="https://ays-pro.com/index.php/wordpress/secure-copy-content-protection" target="_blank" class="text-danger ml-2" title="PRO feature"> \n' +
+                '                           PRO version!!!\n' +
+                '                       </a>\n' +
+                '                   </div>\n' +                
+                '                   <div class="sccp_block_sub_label">\n'+
+                '                      <label for="sccp_require_verification_' + sub_id + '" class="sccp_bc_label">Require verification</label>\n' +
+                '                   </div>\n' +
+                '                   <div class="sccp_block_sub_inp">\n'+
+                '                       <input type="checkbox"  name="sccp_subscribe_require_verification[]" id="sccp_require_verification_' + sub_id + '" class="ays-text-input sccp_blocksub select2_style" value="on">\n' +
+                '                       <input type="hidden"  name="sub_require_verification[]" class="sccp_blocksub_hid" value="off">\n' +
+                '                   </div>\n' +
+                '               </div>\n' +
+                '            </div>\n' +
+                '        </div>\n' +                
+                '       <div>\n' +
+                '            <br>\n' +
+                '            <p class="blockcont_delete_icon"><i class="ays_fa fa-trash-o" aria-hidden="true"></i></p>\n' +
+                '        </div>' +
+                '    </div>\n' +
+                '</div>');            
+            sub_id++;
+             $('.sccp_blocksub').on('change', function () {
+                if ($(this).prop('checked')) {
+                    $(this).parent().children('.sccp_blocksub_hid').val('on');
+                }else{
+                    $(this).parent().children('.sccp_blocksub_hid').val('off');
+                }
+            }); 
+        });
+       
+        $(document).on('click', '.blocksub_delete_icon', function () {
+            var real_del = confirm('Do you want to delete?');
+            if (real_del == true) {
+                var id = $(this).closest('.blockcont_one').attr('id');
+                if (id == undefined) {
+                    id = 0;
+                } else {
+                    id = id.substring(8); 
+                    var lastval = $('.deleted_ids').val().toString();
+                    var lastval_check = lastval != '' ? lastval.toString() + ',' : '';
+                    var last_val = lastval_check + id.toString();
+                    $('.deleted_ids').val(last_val);
+                }
+                
+                $(this).parent().parent().parent().css({
+                    'animation-name': 'slideOutLeft',
+                    'animation-duration': '.4s', 
+                    'box-shadow': '2px 0px 8px #bfb2b2'
+                });
+                var a = $(this);
+                setTimeout(function(){
+                    a.parent().parent().parent().remove();
+                }, 400);
+            }
             
         });
        
@@ -431,7 +529,7 @@
                 });
                 var a = $(this);
                 setTimeout(function(){
-                     a.parent().parent().parent().remove();
+                    a.parent().parent().parent().remove();
                 }, 400);
             }
             
@@ -459,7 +557,6 @@
         });
 
         $(document).on('click', '.ays-remove-sccp-bg-img', function () {
-            console.log('av');
             $(this).parent().find('img#ays-sccp-bg-img').attr('src', '');
             $(this).parent().parent().find('input#ays_sccp_bg_image').val('');
             $(this).parent().fadeOut();

@@ -54,6 +54,24 @@ class Secure_Copy_Content_Protection_Activator {
                       PRIMARY KEY (`id`)
                     )".SCCP_CHARSET.";";
             dbDelta( $sql );
+			$sql = "CREATE TABLE `" . SCCP_BLOCK_SUBSCRIBE . "` (
+                      `id` INT(16) UNSIGNED NOT NULL AUTO_INCREMENT,
+                      `options` TEXT NOT NULL,
+                      PRIMARY KEY (`id`)
+                    )".SCCP_CHARSET.";";
+            dbDelta( $sql );
+			$sql = "CREATE TABLE `" . SCCP_REPORTS . "` (
+                      `id` INT(16) UNSIGNED NOT NULL AUTO_INCREMENT,
+                      `subscribe_id` INT(11) UNSIGNED NOT NULL,
+                      `subscribe_email` TEXT NULL DEFAULT NULL,
+                      `user_ip` VARCHAR(128) NOT NULL,
+                      `user_id` INT(11) DEFAULT 0,
+                      `vote_date` DATETIME NOT NULL,
+                      `unread` INT(1) DEFAULT 1,
+                      `other_info` TEXT DEFAULT '',
+                      PRIMARY KEY (`id`)
+                    )".SCCP_CHARSET.";";
+            dbDelta( $sql );
 			self::insert_default_data();
 			update_option('sccp_db_version', SCCP_DB_VERSION);
 		}

@@ -35,8 +35,12 @@ if (get_option('sccp_upgrade_plugin') == 'false') {
 
 	$table = $wpdb->prefix . 'ays_sccp';
 	$block_content = $wpdb->prefix . 'ays_sccp_block_content';
+	$block_subscribe = $wpdb->prefix . 'ays_sccp_block_subscribe';
+	$report_table = $wpdb->prefix . 'ays_sccp_reports';
 	$wpdb->query("DROP TABLE IF EXISTS `{$table}`");
 	$wpdb->query("DROP TABLE IF EXISTS `{$block_content}`");
+	$wpdb->query("DROP TABLE IF EXISTS `{$block_subscribe}`");
+	$wpdb->query("DROP TABLE IF EXISTS `{$report_table}`");
 
 	delete_option("sccp_db_version");
 	delete_option("sccp_upgrade_plugin");

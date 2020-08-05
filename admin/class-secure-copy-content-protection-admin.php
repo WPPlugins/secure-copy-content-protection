@@ -39,6 +39,7 @@ class Secure_Copy_Content_Protection_Admin {
 	 * @var      string $version The current version of this plugin.
 	 */
 	private $version;
+	private $results_obj;
 
 	/**
 	 * Initialize the class and set its properties.
@@ -53,6 +54,11 @@ class Secure_Copy_Content_Protection_Admin {
 		$this->plugin_name = $plugin_name;
 		$this->version     = $version;
 
+		add_filter('set-screen-option', array(__CLASS__, 'set_screen'), 10, 3);
+		$option_name = 'sccp_results_per_page';
+
+        add_filter('set_screen_option_'.$option_name, array(__CLASS__, 'set_screen'), 10, 3);
+
 	}
 
 	/**
@@ -63,6 +69,22 @@ class Secure_Copy_Content_Protection_Admin {
 	public function admin_menu_styles() {
 		echo "
         <style>
+        	.ays_menu_badge_new{
+                padding: 2px 2px !important;
+            }
+
+        	.ays_menu_badge{
+                color: #fff;
+                display: inline-block;
+                font-size: 10px;
+                line-height: 14px;
+                text-align: center;
+                background: #ca4a1f;
+                margin-left: 5px;
+                border-radius: 20px;
+                padding: 2px 5px;
+            }            
+
             #adminmenu a.toplevel_page_secure-copy-content-protection div.wp-menu-image img {
                 padding: 0;
                 opacity: .6;
@@ -199,7 +221,28 @@ class Secure_Copy_Content_Protection_Admin {
 		add_menu_page('Copy Protection', 'Copy Protection', 'manage_options', $this->plugin_name, array(
 			$this,
 			'display_plugin_setup_page'
-		), SCCP_ADMIN_URL . '/images/sccp.png', 6);		
+		), SCCP_ADMIN_URL . '/images/sccp.png', 6);
+		add_submenu_page( $this->plugin_name,
+            __('Subscribe to view', $this->plugin_name),
+            __('Subscribe to view', $this->plugin_name). '<sup class="ays_menu_badge ays_menu_badge_new">New</sup>',
+            'manage_options',
+            $this->plugin_name . '-subscribe-to-view',
+            array($this, 'display_plugin_sccp_subscribe_to_view_page') 
+        );
+
+        global $wpdb;
+        $sql = "SELECT COUNT(*) FROM {$wpdb->prefix}ays_sccp_reports WHERE `unread` = 1";
+        $unread_results_count = $wpdb->get_var($sql);
+        $results_text = __('Results', $this->plugin_name);
+        $menu_item = ($unread_results_count == 0) ? $results_text : $results_text . '<span class="ays_menu_badge ays_results_bage">' . $unread_results_count . '</span>';
+		$hook_results = add_submenu_page( $this->plugin_name,
+			$results_text,
+            $menu_item,
+            'manage_options',
+            $this->plugin_name . '-results-to-view',
+            array($this, 'display_plugin_sccp_results_to_view_page') 
+        );
+        add_action("load-$hook_results", array($this, 'screen_option_results'));
 		add_submenu_page( $this->plugin_name,
             __('Featured Plugins', $this->plugin_name),
             __('Featured Plugins', $this->plugin_name),
@@ -248,6 +291,14 @@ class Secure_Copy_Content_Protection_Admin {
 		include_once('partials/features/secure-copy-content-protection-pro-features.php');
 	}
 
+	public function display_plugin_sccp_subscribe_to_view_page() {
+		include_once('partials/subscribe/secure-copy-content-protection-subscribe-display.php');
+    }
+
+	public function display_plugin_sccp_results_to_view_page() {
+		include_once('partials/results/secure-copy-content-protection-results-display.php');
+    }
+
 	public function deactivate_sccp_option() {
 		$request_value  = $_REQUEST['upgrade_plugin'];
 		$upgrade_option = get_option('sccp_upgrade_plugin', '');
@@ -259,5 +310,28 @@ class Secure_Copy_Content_Protection_Admin {
 		echo json_encode(array('option' => get_option('sccp_upgrade_plugin', '')));
 		wp_die();
 	}
+
+	public function screen_option_results() {
+		$option = 'per_page';
+		$args   = array(
+			'label'   => __('Results', $this->plugin_name),
+			'default' => 7,
+			'option'  => 'sccp_results_per_page',
+		);
+
+		add_screen_option($option, $args);
+		$this->results_obj = new Sccp_Results_List_Table($this->plugin_name);
+	}
+
+	/*public function get_sccp_subscribe_reports() {
+		global $wpdb;
+
+		$poll_table = esc_sql($wpdb->prefix."ayspoll_polls");
+		$sql = "SELECT * FROM ".$poll_table;
+
+		$result = $wpdb->get_results($sql, 'ARRAY_A');
+
+		return $result;
+	}*/
 
 }

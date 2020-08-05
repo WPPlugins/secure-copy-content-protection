@@ -1,7 +1,7 @@
 <?php
 global $wpdb;
 if (!defined('SCCP_DB_VERSION')) {
-	define('SCCP_DB_VERSION', '1.6.1');
+	define('SCCP_DB_VERSION', '1.6.2');
 }
 
 if (!defined('SCCP_TABLE')) {
@@ -10,6 +10,14 @@ if (!defined('SCCP_TABLE')) {
 
 if(!defined( 'SCCP_BLOCK_CONTENT')) {
     define( 'SCCP_BLOCK_CONTENT', $wpdb->prefix . 'ays_sccp_block_content' );
+}
+
+if(!defined( 'SCCP_BLOCK_SUBSCRIBE')) {
+    define( 'SCCP_BLOCK_SUBSCRIBE', $wpdb->prefix . 'ays_sccp_block_subscribe' );
+}
+
+if(!defined( 'SCCP_REPORTS')) {
+    define( 'SCCP_REPORTS', $wpdb->prefix . 'ays_sccp_reports' );
 }
 
 if (!defined('SCCP_CHARSET')) {

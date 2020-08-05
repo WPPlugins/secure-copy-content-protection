@@ -12,6 +12,22 @@
   }
 }
 
+.ays_menu_badge_new{
+    padding: 2px 2px !important;
+}
+
+.ays_menu_badge{
+    color: #fff;
+    display: inline-block;
+    font-size: 10px;
+    line-height: 14px;
+    text-align: center;
+    background: #ca4a1f;
+    margin-left: 5px;
+    border-radius: 20px;
+    padding: 2px 5px;
+}
+
 .ays-notice-banner {
     width: calc(100% - 20px);
     background-color: #0093E9;
@@ -338,6 +354,15 @@ a.add-sccp-bg-image {
     position: relative;
 }
 
+.sccp_pro_bg_sub {
+    position: absolute;
+    background-color: #0000001a;
+    height: 100%;
+    z-index: 12;
+    padding: 30px 0;
+    left: -5px;
+}
+
 .sccp_pro_bg {
     position: absolute;
     background-color: #0000001a;
@@ -594,12 +619,12 @@ button:active .color-alpha {
     width: 25px;
 }
 
-.blockcont_delete_icon{
+.blockcont_delete_icon, .blocksub_delete_icon{
     margin-top: 0px;
     font-size: 27px;
     width: 40px;
 }
-.content_delete_icon:hover, .blockcont_delete_icon:hover{
+.content_delete_icon:hover, .blockcont_delete_icon:hover, .blocksub_delete_icon:hover{
     color: #ee1a1a;  
     cursor: pointer;
 }
@@ -742,4 +767,31 @@ span.sccp_not_rec{
 
 label[for='ays_sccp_disabled_js_msg'] {
     letter-spacing: 0.2px;
+}
+
+.sccp_block_sub {
+    display: flex;
+    justify-content: space-between;
+}
+
+.sccp_block_sub_label {
+    width: 500px;
+}
+
+.sccp_block_sub_inp {
+    display: flex;
+    align-items: center;
+    height: 49px;
+}
+
+.unread-result-badge {
+    margin: 5px 30px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #ccc;
+}
+
+.unread-result-badge.unread-result {
+    background-color: #ffc107;
 }

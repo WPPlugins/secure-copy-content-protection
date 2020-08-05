@@ -53,6 +53,7 @@ class Secure_Copy_Content_Protection_Public {
 		$this->plugin_name = $plugin_name;
 		$this->version     = $version;
 		add_shortcode( 'ays_block', array( $this, 'sccp_blockcont_generate_shortcode' ) );
+		add_shortcode( 'ays_block_subscribe', array( $this, 'sccp_blocksubscribe_generate_shortcode' ) );		
 	}
 
 	/**
@@ -111,6 +112,65 @@ class Secure_Copy_Content_Protection_Public {
 			wp_enqueue_script('jquery');
 			wp_enqueue_script($this->plugin_name, plugin_dir_url(__FILE__) . 'js/secure-copy-content-protection-public.js', array('jquery'), $this->version, false);
 		}
+	}
+
+	public function sccp_blocksubscribe_generate_shortcode( $atts, $content ) {
+		wp_enqueue_style($this->plugin_name.'-block-subscribe', plugin_dir_url(__FILE__) . 'css/block_subscribe_public.css', array(), $this->version, 'all');
+		global $wpdb;
+		$id = esc_sql($atts['id']);
+		$report_table = esc_sql($wpdb->prefix."ays_sccp_reports");
+
+		// $bs_result = $wpdb->get_row(
+		// 			    $wpdb->prepare( 'SELECT * FROM '. $bs_table .' WHERE id = %d',
+		// 			        $id
+		// 			    )
+		// 			);
+		// $result = (array) $bs_result;
+		$cookie_sub_val = '';
+		$cookie_sub_name = '';
+		$user_ip = $this->sccp_get_user_ip();
+		$other_info = array();
+		$con ='<div class="consub_div">
+								<p>Subscribe</p>
+								<div class="consub_icon">
+									<img src="'.SCCP_PUBLIC_URL.'/images/email.png" class="ays_sccp_lock_sub" alt="Lock">
+								</div>
+								<form action="" method="post">
+									<div class="subscribe_form">
+										<input type="email" required name="ays_sb_email_form" placeholder="'.__('Type your email address').'">
+										<input type="submit" name="subscribe_sub_'.$id.'" value="'.__('Subscribe').'">
+									</div>
+								</form>
+							</div>';		
+
+		$cookie_sub_name = 'bs_email';
+		if (isset($_POST['subscribe_sub_'.$id.''])) {
+			
+			$cookie_sub_val = $_POST['ays_sb_email_form'];
+			setcookie($cookie_sub_name, $cookie_sub_val, time()+(86400*365),"/");
+			if(isset($_COOKIE[$cookie_sub_name]) || isset($_POST['ays_sb_email_form'])) {
+				$sub_email = esc_sql($_POST['ays_sb_email_form']);
+				$wpdb->insert(
+					$report_table,
+					array(
+						'subscribe_id'  	=> $id,
+						'subscribe_email'  	=> $sub_email,
+						'user_ip'    		=> $user_ip,
+						'user_id'    		=> is_user_logged_in() ? wp_get_current_user()->ID : 0,
+						'vote_date'  		=> date('Y-m-d G:i:s'),
+						'other_info' 		=> json_encode($other_info)
+					),
+					array('%d', '%s', '%s', '%s', '%s', '%s')
+				);
+				return do_shortcode($content);
+			}else{
+				return do_shortcode($con);
+			}
+		}elseif(isset($_COOKIE[$cookie_sub_name])){
+            return do_shortcode($content);
+        }
+
+		return do_shortcode($con);
 	}
 
 	public function sccp_blockcont_generate_shortcode( $atts, $content ) {
@@ -517,5 +577,26 @@ class Secure_Copy_Content_Protection_Public {
 		}
 		//Otherwise return false..
 		return false;
+	}
+
+	private function sccp_get_user_ip() {
+		$ipaddress = '';
+		if (getenv('HTTP_CLIENT_IP')) {
+			$ipaddress = getenv('HTTP_CLIENT_IP');
+		} else if (getenv('HTTP_X_FORWARDED_FOR')) {
+			$ipaddress = getenv('HTTP_X_FORWARDED_FOR');
+		} else if (getenv('HTTP_X_FORWARDED')) {
+			$ipaddress = getenv('HTTP_X_FORWARDED');
+		} else if (getenv('HTTP_FORWARDED_FOR')) {
+			$ipaddress = getenv('HTTP_FORWARDED_FOR');
+		} else if (getenv('HTTP_FORWARDED')) {
+			$ipaddress = getenv('HTTP_FORWARDED');
+		} else if (getenv('REMOTE_ADDR')) {
+			$ipaddress = getenv('REMOTE_ADDR');
+		} else {
+			$ipaddress = 'UNKNOWN';
+		}
+
+		return $ipaddress;
 	}
 }
