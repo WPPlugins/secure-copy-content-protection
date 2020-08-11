@@ -282,11 +282,11 @@
         });
             
         //    AV block content
-         $("input[type='text'].sccp_blockcont_shortcode").on("click", function () {
+        $("input[type='text'].sccp_blockcont_shortcode").on("click", function () {
            $(this).select();
         });
 
-         $("label.ays_actDect").on("click", function () {
+        $("label.ays_actDect").on("click", function () {
             var date_id = $(this).find('input[id*="ays-sccp-date-"]').data('id');
             
             $(this).find('#ays-sccp-date-from-' + date_id + ', #ays-sccp-date-to-' + date_id).datetimepicker({
@@ -473,13 +473,18 @@
                 '    </div>\n' +
                 '</div>');            
             sub_id++;
-             $('.sccp_blocksub').on('change', function () {
+
+            $('.sccp_blocksub').on('change', function () {
                 if ($(this).prop('checked')) {
                     $(this).parent().children('.sccp_blocksub_hid').val('on');
                 }else{
                     $(this).parent().children('.sccp_blocksub_hid').val('off');
                 }
-            }); 
+            });
+
+            $("input[type='text'].sccp_blockcont_shortcode").on("click", function () {
+               $(this).select();
+            });
         });
        
         $(document).on('click', '.blocksub_delete_icon', function () {

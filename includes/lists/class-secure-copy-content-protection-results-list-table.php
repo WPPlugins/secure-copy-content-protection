@@ -32,13 +32,7 @@ class Sccp_Results_List_Table extends WP_List_Table {
 
         $args = array();
 
-		/*if (isset($_REQUEST['orderbysccp']) && $_REQUEST['orderbysccp'] > 0) {
-			$sub_id = absint($_REQUEST['orderbysccp']);
-			$args[] = $sub_id;
-			$sql .= " WHERE ".$reports_table.".answer_id IN (SELECT ".$answ_table.".id FROM ".$answ_table." WHERE ".$answ_table.".poll_id=%s)";
-		}*/
-
-		$gr_orderby = isset($_REQUEST['orderby']) ? $_REQUEST['orderby'] : "id"; 
+		$gr_orderby = isset($_REQUEST['orderby']) ? $_REQUEST['orderby'] : "subscribe_id"; 
 		switch ($gr_orderby) {
 			case 'subscribe_id':
 				$greport_orderby = "subscribe_id";
@@ -50,7 +44,7 @@ class Sccp_Results_List_Table extends WP_List_Table {
 				$greport_orderby = "user_id";
 				break;			
 			case 'subscribe_email':
-				$greport_orderby = "answer";
+				$greport_orderby = "subscribe_email";
 				break;					
 			case 'user_ip':
 				$greport_orderby = "user_ip";
@@ -208,13 +202,14 @@ class Sccp_Results_List_Table extends WP_List_Table {
 	 */
 	function column_subscribe_id( $item ) {
 		global $wpdb;
+		// var_dump($item);
 		$delete_nonce = wp_create_nonce($this->plugin_name . '-delete-result');
-		$sub_id = absint(intval($item['id']));
+		$sub_id = absint(intval($item['subscribe_id']));
 
 		$title = $sub_id;
 
 		$actions = [
-			'delete' => sprintf('<a href="?page=%s&action=%s&result=%s&_wpnonce=%s">Delete</a>', esc_attr($_REQUEST['page']), 'delete', absint($item['id']), $delete_nonce),
+			'delete' => sprintf('<a href="?page=%s&action=%s&result=%s&_wpnonce=%s">Delete</a>', esc_attr($_REQUEST['page']), 'delete', absint($item['subscribe_id']), $delete_nonce),
 		];
 
 		return $title . $this->row_actions($actions);

@@ -55,9 +55,13 @@ class Secure_Copy_Content_Protection_Admin {
 		$this->version     = $version;
 
 		add_filter('set-screen-option', array(__CLASS__, 'set_screen'), 10, 3);
-		$option_name = 'sccp_results_per_page';
 
-        add_filter('set_screen_option_'.$option_name, array(__CLASS__, 'set_screen'), 10, 3);
+        $per_page_array = array(
+            'sccp_results_per_page'
+        );
+        foreach($per_page_array as $option_name){
+            add_filter('set_screen_option_'.$option_name, array(__CLASS__, 'set_screen'), 10, 3);
+        }
 
 	}
 
@@ -260,6 +264,9 @@ class Secure_Copy_Content_Protection_Admin {
 		);
 	}
 
+    public static function set_screen($status, $option, $value){
+        return $value;
+    }
 	/**
 	 * Add settings action link to the plugins page.
 	 *
@@ -322,16 +329,5 @@ class Secure_Copy_Content_Protection_Admin {
 		add_screen_option($option, $args);
 		$this->results_obj = new Sccp_Results_List_Table($this->plugin_name);
 	}
-
-	/*public function get_sccp_subscribe_reports() {
-		global $wpdb;
-
-		$poll_table = esc_sql($wpdb->prefix."ayspoll_polls");
-		$sql = "SELECT * FROM ".$poll_table;
-
-		$result = $wpdb->get_results($sql, 'ARRAY_A');
-
-		return $result;
-	}*/
 
 }

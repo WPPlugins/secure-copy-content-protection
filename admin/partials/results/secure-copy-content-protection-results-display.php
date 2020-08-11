@@ -1,8 +1,8 @@
 <div class="wrap">
     <h1 class="wp-heading-inline">
         <?php
-echo esc_html(get_admin_page_title());
-?>
+            echo esc_html(get_admin_page_title());
+        ?>
     </h1>
     
     <!-- <a href="https://ays-pro.com/wordpress/secure-copy-content-protection/" target="_blank"><button class="disabled-button" style="float: right; margin-right: 5px;" title="<?php // echo __('This property available only in PRO version', $this->plugin_name);?>" ><?php // echo __('Export', $this->plugin_name);?></button></a> -->
