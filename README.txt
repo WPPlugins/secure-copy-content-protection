@@ -3,8 +3,8 @@ Contributors: ays-pro
 Donate link: https://ays-pro.com/index.php/wordpress/secure-copy-content-protection
 Tags: content copy protection, content protection, copy protection, prevent copy, copyright
 Requires at least: 4.0
-Tested up to: 5.4.2
-Stable tag: 2.1.3
+Tested up to: 5.5
+Stable tag: 2.1.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -178,6 +178,9 @@ Yes, it is available in our [PRO](https://ays-pro.com/index.php/wordpress/secure
 
 
 == Changelog ==
+= 2.1.4 = 
+Tested: Compatible up to: 5.5
+
 = 2.1.3 = 
 Fixed: Screen option issue
 Fixed: Results sorting issue

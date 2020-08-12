@@ -175,7 +175,7 @@ class Secure_Copy_Content_Protection_Admin {
 
 		wp_enqueue_script('jquery-ui-datepicker');
 		wp_enqueue_media();
-		wp_enqueue_script('wp-color-picker-alpha', plugin_dir_url(__FILE__) . 'js/wp-color-picker-alpha.min.js', array('wp-color-picker'), '2.1.3', true);
+		// wp_enqueue_script('wp-color-picker-alpha', plugin_dir_url(__FILE__) . 'js/wp-color-picker-alpha.min.js', array('wp-color-picker'), '2.1.3', true);
 //        wp_enqueue_editor();
 		wp_enqueue_script('ays_code_mirror', 'https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.48.4/codemirror.min.js', array('jquery'), $this->version, true);
 		wp_enqueue_script('select2js', '//cdnjs.cloudflare.com/ajax/libs/select2/4.0.0/js/select2.min.js', array('jquery'), $this->version, true);
@@ -184,7 +184,7 @@ class Secure_Copy_Content_Protection_Admin {
 		wp_enqueue_script('cpy_content_protection_popper', plugin_dir_url(__FILE__) . 'js/popper.min.js', array('jquery'), $this->version, true);
 		wp_enqueue_script('cpy_content_protection_bootstrap', plugin_dir_url(__FILE__) . 'js/bootstrap.min.js', array('jquery'), $this->version, true);
 		wp_enqueue_script( $this->plugin_name."-jquery.datetimepicker.js", plugin_dir_url( __FILE__ ) . 'js/jquery-ui-timepicker-addon.js', array( 'jquery' ), $this->version, true );
-		wp_enqueue_script($this->plugin_name, plugin_dir_url(__FILE__) . 'js/secure-copy-content-protection-admin.js', array('jquery'), $this->version, true);
+		wp_enqueue_script($this->plugin_name, plugin_dir_url(__FILE__) . 'js/secure-copy-content-protection-admin.js', array('jquery', 'wp-color-picker'), $this->version, true);
 		wp_localize_script($this->plugin_name, 'sccp', array(
 			'ajax'           	=> admin_url('admin-ajax.  '),
 			'loader_message' 	=> __('Just a moment...', $this->plugin_name),
@@ -205,7 +205,7 @@ class Secure_Copy_Content_Protection_Admin {
 	                )
 	            ));
 	        
-		        wp_localize_script('jquery', 'cm_settings', $cm_settings);
+		        wp_localize_script('wp-theme-plugin-editor', 'cm_settings', $cm_settings);
 		       
 		        wp_enqueue_script('wp-theme-plugin-editor');
 	            wp_enqueue_style('wp-codemirror');
