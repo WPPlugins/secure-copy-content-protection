@@ -69,6 +69,7 @@ class Secure_Copy_Content_Protection_Activator {
                       `vote_date` DATETIME NOT NULL,
                       `unread` INT(1) DEFAULT 1,
                       `other_info` TEXT DEFAULT '',
+                      `user_address` TEXT DEFAULT '',
                       PRIMARY KEY (`id`)
                     )".SCCP_CHARSET.";";
             dbDelta( $sql );

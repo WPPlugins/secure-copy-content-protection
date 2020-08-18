@@ -137,19 +137,25 @@ class Secure_Copy_Content_Protection_Public {
 								</div>
 								<form action="" method="post">
 									<div class="subscribe_form">
-										<input type="email" required name="ays_sb_email_form" placeholder="'.__('Type your email address').'">
+										<input type="email" required name="ays_sb_email_form_'.$id.'" placeholder="'.__('Type your email address').'">
 										<input type="submit" name="subscribe_sub_'.$id.'" value="'.__('Subscribe').'">
 									</div>
 								</form>
 							</div>';		
 
-		$cookie_sub_name = 'bs_email';
-		if (isset($_POST['subscribe_sub_'.$id.''])) {
-			
-			$cookie_sub_val = $_POST['ays_sb_email_form'];
+		$cookie_sub_name = 'bs_email_'.$id;
+		if (isset($_POST['subscribe_sub_'.$id])) {
+			// av get country and city
+			$c_ip = file_get_contents("http://api.db-ip.com/v2/free/".$user_ip);
+            $c_data = json_decode($c_ip,true);
+            $sub_city = isset($c_data["city"]) && !empty($c_data["city"]) ? $c_data["city"].", " : '';
+            $sub_country_name = isset($c_data["countryName"]) && !empty($c_data["countryName"]) ? $c_data["countryName"] : '';
+            $sub_country = $sub_city.$sub_country_name;
+
+			$cookie_sub_val = $_POST['ays_sb_email_form_'.$id];
 			setcookie($cookie_sub_name, $cookie_sub_val, time()+(86400*365),"/");
-			if(isset($_COOKIE[$cookie_sub_name]) || isset($_POST['ays_sb_email_form'])) {
-				$sub_email = esc_sql($_POST['ays_sb_email_form']);
+			if(isset($_COOKIE[$cookie_sub_name]) || isset($_POST['ays_sb_email_form_'.$id])) {
+				$sub_email = esc_sql($_POST['ays_sb_email_form_'.$id]);
 				$wpdb->insert(
 					$report_table,
 					array(
@@ -158,9 +164,10 @@ class Secure_Copy_Content_Protection_Public {
 						'user_ip'    		=> $user_ip,
 						'user_id'    		=> is_user_logged_in() ? wp_get_current_user()->ID : 0,
 						'vote_date'  		=> date('Y-m-d G:i:s'),
-						'other_info' 		=> json_encode($other_info)
+						'other_info' 		=> json_encode($other_info),
+						'user_address' 		=> $sub_country
 					),
-					array('%d', '%s', '%s', '%s', '%s', '%s')
+					array('%d', '%s', '%s', '%s', '%s', '%s', '%s')
 				);
 				return do_shortcode($content);
 			}else{

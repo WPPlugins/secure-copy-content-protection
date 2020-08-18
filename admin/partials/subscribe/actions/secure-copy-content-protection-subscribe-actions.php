@@ -95,7 +95,7 @@ class Secure_Copy_Content_Protection_Subscribe_Actions {
         if ( 'saved' == $status )
             $updated_message = esc_html( __( 'Changes saved.', $this->plugin_name ) );
         elseif ( 'updated' == $status )
-            $updated_message = esc_html( __( 'SCCP subscribe .', $this->plugin_name ) );
+            $updated_message = esc_html( __( 'SCCP subscribe.', $this->plugin_name ) );
         elseif ( 'deleted' == $status )
             $updated_message = esc_html( __( 'SCCP subscribe deleted.', $this->plugin_name ) );
 

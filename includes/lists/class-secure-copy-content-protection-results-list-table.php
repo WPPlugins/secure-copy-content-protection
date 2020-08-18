@@ -51,6 +51,9 @@ class Sccp_Results_List_Table extends WP_List_Table {
 				break;					
 			case 'unread':
 				$greport_orderby = "unread";
+				break;						
+			case 'user_address':
+				$greport_orderby = "user_address";
 				break;			
 			default:
 				$greport_orderby = "subscribe_id";
@@ -170,6 +173,7 @@ class Sccp_Results_List_Table extends WP_List_Table {
 			case 'subscribe_email':
 			case 'vote_date':
 			case 'unread':
+			case 'user_address':
 				return $item[$column_name];
 				break;
 			case 'user_id':
@@ -202,7 +206,7 @@ class Sccp_Results_List_Table extends WP_List_Table {
 	 */
 	function column_subscribe_id( $item ) {
 		global $wpdb;
-		// var_dump($item);
+
 		$delete_nonce = wp_create_nonce($this->plugin_name . '-delete-result');
 		$sub_id = absint(intval($item['subscribe_id']));
 
@@ -239,6 +243,7 @@ class Sccp_Results_List_Table extends WP_List_Table {
 			'user_id'    		=> __('WP User', $this->plugin_name),
 			'vote_date'  		=> __('Datetime', $this->plugin_name),
 			'unread'     		=> __('Read Status', $this->plugin_name),
+			'user_address'     	=> __('City, Country', $this->plugin_name)
 		);
 
 		return $columns;
@@ -257,6 +262,7 @@ class Sccp_Results_List_Table extends WP_List_Table {
 			'user_id'   		=> array('user_id', true),
 			'vote_date' 		=> array('vote_date', true),
 			'unread'			=> array('unread', true),			
+			'user_address'		=> array('user_address', true)			
 		);
 
 		return $sortable_columns;
