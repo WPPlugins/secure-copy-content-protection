@@ -139,7 +139,7 @@ if (!isset($_GET['elementor-preview'])): ?>
                     let all = $('*').not('script, meta, link, style, noscript, title'),
                         tooltip = $('#ays_tooltip'),
                         tooltipClass = "<?=$tooltip_position?>";
-                    if (tooltipClass == "mouse") {
+                    if (tooltipClass == "mouse" || tooltipClass == "mouse_first_pos") {
     	                <?php if($is_mobile):?>
                         let startTime, endTime;
                         all.on('touchstart', function (e) {
@@ -840,10 +840,23 @@ if (!isset($_GET['elementor-preview'])): ?>
 
                     function show_tooltip(mess) {
                         if (mess) {
-                            tooltip.css({'display': 'table'});
-                            setTimeout(function () {
-                                $('#ays_tooltip').fadeOut(<?=$timeout / 2?>);
-                            }, <?=$timeout?>);
+                            if (tooltipClass == 'mouse_first_pos') {
+                                if ($('#ays_tooltip2').length > 0) {
+                                    $('#ays_tooltip2').remove();
+                                }
+                                var tooltip2 = tooltip.clone().prop('id','ays_tooltip2').insertBefore(tooltip);
+                                $('#ays_tooltip2').addClass('ays_tooltip_class');
+                                tooltip2.css({'display': 'table'});
+                                $('#ays_tooltip').fadeOut();
+                                setTimeout(function () {
+                                    tooltip2.remove();
+                                }, <?=$timeout?>);
+                            }else{
+                                tooltip.css({'display': 'table'});
+                                setTimeout(function () {
+                                    $('#ays_tooltip').fadeOut(<?=$timeout / 2?>);
+                                }, <?=$timeout?>);
+                            }
                         }
                     }
 

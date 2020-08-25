@@ -477,7 +477,7 @@ class Secure_Copy_Content_Protection_Public {
 
 			echo '<div id="ays_tooltip" '.$custom_class.'>' . $notf_text . '</div>
                     <style>
-                        #ays_tooltip {
+                        #ays_tooltip,.ays_tooltip_class {
                     		display: none;
                     		position: absolute;
     						z-index: 999999999;
@@ -494,7 +494,7 @@ class Secure_Copy_Content_Protection_Public {
                             font-size: ' . (isset($styles["font_size"]) ? $styles["font_size"] : "12") . 'px;
                         }
                         
-                        #ays_tooltip > * {
+                        #ays_tooltip > *, .ays_tooltip_class > * {
                             color: ' . $styles["text_color"] . ';
                             font-size: ' . (isset($styles["font_size"]) ? $styles["font_size"] : "12") . 'px;
                         }

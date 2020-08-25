@@ -1228,6 +1228,7 @@ $disable_js_msg = isset($data["options"]["disable_js_msg"]) && !empty($data["opt
                                             <?php
                                             $tpositions = array(
                                                 "mouse"         => __("Mouse current position", $this->plugin_name),
+                                                "mouse_first_pos"     => __("Mouse first position", $this->plugin_name),
                                                 "center_center" => __("Center center", $this->plugin_name),
                                                 "left_top"      => __("Left top", $this->plugin_name),
                                                 "left_bottom"   => __("Left bottom", $this->plugin_name),
