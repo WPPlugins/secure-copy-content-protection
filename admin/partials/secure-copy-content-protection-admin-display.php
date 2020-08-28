@@ -34,7 +34,10 @@ $tooltip_padding = isset($data["styles"]["tooltip_padding"]) ? $data["styles"]["
 
 global $wp_roles;
 $ays_users_roles = $wp_roles->roles;
-
+$ays_user_guest = array('guest'=>
+                    array('name'=>'Guest')
+                  );
+$ays_users_roles = array_merge($ays_users_roles,$ays_user_guest);
 $sccp_bg_image = isset($data["styles"]["bg_image"]) || !empty($data["styles"]["bg_image"]) ? $data["styles"]["bg_image"] : '';
 
 $bg_image_text = __('Add Image', $this->plugin_name);
@@ -53,7 +56,7 @@ $disable_js_msg = isset($data["options"]["disable_js_msg"]) && !empty($data["opt
     <div class="copy_protection_wrap container-fluid">
         <div class="row">
             <div class="col-sm-12">
-                <form method="post" enctype="multipart/form-data">
+                <form autocomplete="off" method="post" enctype="multipart/form-data">
                     <h1 class="wp-heading-inline">
                         <?= esc_html(get_admin_page_title()); ?>
                         <?php
@@ -343,7 +346,7 @@ $disable_js_msg = isset($data["options"]["disable_js_msg"]) && !empty($data["opt
                         <hr>
                         <div class="copy_protection_container form-group row">
                             <div class="col-sm-3">
-                                <label for="sccp_enable_drag_start"><?= __("Disable Drag Start", $this->plugin_name); ?></label>
+                                <label for="sccp_enable_drag_start"><?= __("Disable text drag", $this->plugin_name); ?></label>
                                 <a class="ays_help" data-toggle="tooltip"
                                    title="<?= __('Not allowed to move the text', $this->plugin_name) ?>">
                                     <i class="ays_fa ays_fa_info_circle"></i>
@@ -464,7 +467,7 @@ $disable_js_msg = isset($data["options"]["disable_js_msg"]) && !empty($data["opt
                             <div class="col-sm-3">
                                 <label for="sccp_enable_ctrls"><?= __("Disable CTRL-S/CMD-S", $this->plugin_name); ?></label>
                                 <a class="ays_help" data-toggle="tooltip"
-                                   title="<?= __('Not allowed to save the highlighted text', $this->plugin_name) ?>">
+                                   title="<?= __('Not allowed to save a copy of the page being viewed.', $this->plugin_name) ?>">
                                     <i class="ays_fa ays_fa_info_circle"></i>
                                 </a>
                             </div>
@@ -578,7 +581,7 @@ $disable_js_msg = isset($data["options"]["disable_js_msg"]) && !empty($data["opt
                         <hr>
                         <div class="copy_protection_container form-group row">
                             <div class="col-sm-3">
-                                <label for="sccp_enable_ctrlf"><?= __("Disable Find on Page Hot-keys", $this->plugin_name); ?></label>
+                                <label for="sccp_enable_ctrlf"><?= __("Disable search hot-keys", $this->plugin_name); ?></label>
                                 <a class="ays_help" data-toggle="tooltip"
                                    title="<?= __('Not allowed to find text on the page by CTRL+F/CMD+F, CTRL+G/CMD+G, CTRL+SHIFT+G/CMD+OPT+G', $this->plugin_name) ?>">
                                     <i class="ays_fa ays_fa_info_circle"></i>
@@ -696,7 +699,7 @@ $disable_js_msg = isset($data["options"]["disable_js_msg"]) && !empty($data["opt
                             <div class="col-sm-3">
                                 <label for="sccp_enable_ctrlk"><?= __("Disable CTRL-K", $this->plugin_name); ?></label>
                                 <a class="ays_help" data-toggle="tooltip"
-                                   title="<?= __('Disable CTRL+K hot key option', $this->plugin_name) ?>">
+                                   title="<?= __('Does not allow the user to move to the address bar and perform a Google search.', $this->plugin_name) ?>">
                                     <i class="ays_fa ays_fa_info_circle"></i>
                                 </a>
                             </div>
@@ -924,6 +927,48 @@ $disable_js_msg = isset($data["options"]["disable_js_msg"]) && !empty($data["opt
                             <div class="col-sm-7"></div>
                         </div>
                         <hr>
+                        <div class="sccp_pro " title="<?= __('This feature will available in PRO version', $this->plugin_name); ?>">
+                            <div class="pro_features sccp_general_pro">
+                                <div>
+                                    <p style="font-size: 20px !important;">
+                                        <?= __("This feature is available only in ", $this->plugin_name); ?>
+                                        <a href="https://ays-pro.com/index.php/wordpress/secure-copy-content-protection"
+                                           target="_blank"
+                                           title="PRO feature"><?= __("PRO version!!!", $this->plugin_name); ?></a>
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="copy_protection_container form-group row">
+                                <div class="col-sm-3">
+                                    <label for="sccp_enable_watermark"><?= __("Images Watermark", $this->plugin_name); ?></label>
+                                    <a class="ays_help" data-toggle="tooltip"
+                                       title="<?= __('Enable watermark with notification text on all site images', $this->plugin_name) ?>">
+                                        <i class="ays_fa ays_fa_info_circle"></i>
+                                    </a>
+                                </div>
+                                <div class="col-sm-2">
+                                    <input type="checkbox" class="watermark"
+                                           id="sccp_enable_watermark" value="true">
+                                    <label for="sccp_enable_watermark"></label>
+                                </div>
+                            </div>
+                            <hr>
+                            <div class="copy_protection_container form-group row">
+                                <div class="col-sm-3">
+                                    <label for="sccp_enable_f12"><?= __("Disable REST API", $this->plugin_name); ?></label>
+                                    <a class="ays_help" data-toggle="tooltip"
+                                       title="<?= __('Disable REST API', $this->plugin_name) ?>">
+                                        <i class="ays_fa ays_fa_info_circle"></i>
+                                    </a>
+                                </div>
+                                <div class="col-sm-2">
+                                    <input type="checkbox" class="rest_api"
+                                           id="sccp_enable_rest_api" value="true">
+                                    <label for="sccp_enable_rest_api"></label>
+                                </div>
+                            </div>
+                        </div>                        
+                        <hr>
                         <div class="form-group row if-ays-sccp-hide-results">
                             <div class="col-sm-3">
                                 <label for="ays_sccp_disabled_js_msg"><?= __("Message while Javascript is disabled", $this->plugin_name); ?>
@@ -947,53 +992,7 @@ $disable_js_msg = isset($data["options"]["disable_js_msg"]) && !empty($data["opt
                                 ?>
                             </div>
                         </div>
-                        <hr class="if-ays-sccp-hide-results">
-                        <div class="sccp_pro" title="<?= __('This feature will available in PRO version', $this->plugin_name); ?>">
-                            <div class="sccp_pro_bg d-flex justify-content-end px-2 text-light">
-                                <?= __("This feature is available only in ", $this->plugin_name); ?>
-                                <a href="https://ays-pro.com/index.php/wordpress/secure-copy-content-protection"
-                                   target="_blank" class="text-danger ml-2"
-                                   title="PRO feature"><?= __("PRO version!!!", $this->plugin_name); ?></a>
-                            </div>
-                            <div class="copy_protection_container form-group row">
-                                <div class="col-sm-3">
-                                    <label for="sccp_enable_watermark"><?= __("Images Watermark", $this->plugin_name); ?></label>
-                                    <a class="ays_help" data-toggle="tooltip"
-                                       title="<?= __('Enable watermark with notification text on all site images', $this->plugin_name) ?>">
-                                        <i class="ays_fa ays_fa_info_circle"></i>
-                                    </a>
-                                </div>
-                                <div class="col-sm-2">
-                                    <input type="checkbox" class="watermark"
-                                           id="sccp_enable_watermark" value="true">
-                                    <label for="sccp_enable_watermark"></label>
-                                </div>
-                            </div>
-                        </div>
-                        <hr>
-                        <div class="sccp_pro" title="<?= __('This feature will available in PRO version', $this->plugin_name); ?>">
-                            <div class="sccp_pro_bg d-flex justify-content-end px-2 text-light">
-                                <?= __("This feature is available only in ", $this->plugin_name); ?>
-                                <a href="https://ays-pro.com/index.php/wordpress/secure-copy-content-protection"
-                                   target="_blank" class="text-danger ml-2"
-                                   title="PRO feature"><?= __("PRO version!!!", $this->plugin_name); ?></a>
-                            </div>
-                            <div class="copy_protection_container form-group row">
-                                <div class="col-sm-3">
-                                    <label for="sccp_enable_f12"><?= __("Disable REST API", $this->plugin_name); ?></label>
-                                    <a class="ays_help" data-toggle="tooltip"
-                                       title="<?= __('Disable REST API', $this->plugin_name) ?>">
-                                        <i class="ays_fa ays_fa_info_circle"></i>
-                                    </a>
-                                </div>
-                                <div class="col-sm-2">
-                                    <input type="checkbox" class="rest_api"
-                                           id="sccp_enable_rest_api" value="true">
-                                    <label for="sccp_enable_rest_api"></label>
-                                </div>
-                            </div>
-                        </div>                        
-                        <hr>
+                        <hr class="if-ays-sccp-hide-results">                       
                         <div class="copy_protection_container form-group row">
                             <div class="col-sm-3">
                                 <label for="sccp_bc_header_text"><?= __("Block content header text", $this->plugin_name); ?></label>
@@ -1092,7 +1091,7 @@ $disable_js_msg = isset($data["options"]["disable_js_msg"]) && !empty($data["opt
                                             <p style="margin-top:60px;"><?= __('OR', $this->plugin_name) ?></p>
                                         </div>
                                         <div class="col">
-                                            <label for="sccp_blockcont_roles" class="sccp_bc_label"><?= __('Only for', $this->plugin_name); ?><a class="ays_help user_role_count" data-toggle="tooltip"
+                                            <label for="sccp_blockcont_roles" class="sccp_bc_label"><?= __('Except', $this->plugin_name); ?><a class="ays_help user_role_count" data-toggle="tooltip"
                                    title="<?= __('Shows how many times have used a user role', $this->plugin_name) ?>">
                                                     <?php echo $block_user_role_count; ?>
                                                 </a></label>

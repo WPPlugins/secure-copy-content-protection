@@ -236,6 +236,9 @@ class Secure_Copy_Content_Protection_Public {
 				if ($role_check) {
 					$user = wp_get_current_user();
 					$user_role = isset($user->roles[0]) && !empty($user->roles[0]) ? $user->roles[0] : '';
+					if (!is_user_logged_in() && $user_role == '') {
+						$user_role = 'guest';
+					}
 					
 					if (isset($options['user_role']) && !empty($options['user_role'])) {
 						$check_role = $options['user_role'];

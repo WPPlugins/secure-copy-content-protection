@@ -354,7 +354,7 @@
                 '                           <p style="margin-top:60px;">OR</p>\n' +
                 '                        </div>\n' +
                 '                        <div class="col">\n' +
-                '                           <label for="sccp_blockcont_roles" class="sccp_bc_label">Only for</label>\n' +
+                '                           <label for="sccp_blockcont_roles" class="sccp_bc_label">Except</label>\n' +
                 '                           <div class="input-group">\n' +
                 '                                <select name="ays_users_roles_'+id+'[]" class="ays_bc_users_roles" id="ays_users_roles_'+id+'" multiple>\n' +
                                                     content +
@@ -450,12 +450,16 @@
                 '            </div>\n' +
                 '            <div class="sccp_block_sub_inp_row">\n'+
                 '               <div class="sccp_pro" title="This feature will available in PRO version">\n'+
-                '                   <div class="sccp_pro_bg_sub d-flex justify-content-end px-2 text-light">\n'+
-                '                       This feature is available only in \n' +
-                '                       <a href="https://ays-pro.com/index.php/wordpress/secure-copy-content-protection" target="_blank" class="text-danger ml-2" title="PRO feature"> \n' +
-                '                           PRO version!!!\n' +
-                '                       </a>\n' +
-                '                   </div>\n' +                
+                '                   <div class="pro_features sccp_general_pro">\n'+
+                '                       <div>\n'+
+                '                           <p style="font-size: 16px !important;">\n'+
+                '                               This feature is available only in \n' +
+                '                               <a href="https://ays-pro.com/index.php/wordpress/secure-copy-content-protection" target="_blank" class="text-danger ml-2" title="PRO feature"> \n' +
+                '                                   PRO version!!!\n' +
+                '                               </a>\n' +
+                '                           </p>\n' +
+                '                       </div>\n' +
+                '                   </div>\n' +
                 '                   <div class="sccp_block_sub_label">\n'+
                 '                      <label for="sccp_require_verification_' + sub_id + '" class="sccp_bc_label">Require verification</label>\n' +
                 '                   </div>\n' +

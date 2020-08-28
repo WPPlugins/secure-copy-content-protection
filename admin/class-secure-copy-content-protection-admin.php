@@ -97,7 +97,7 @@ class Secure_Copy_Content_Protection_Admin {
             }
 
             #adminmenu a.toplevel_page_secure-copy-content-protection + ul.wp-submenu.wp-submenu-wrap li:last-child a {
-                color: #e14d43;
+                color: #f50057;
             }
         </style>
         ";

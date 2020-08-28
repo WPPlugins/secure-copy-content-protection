@@ -53,12 +53,16 @@ $bs_last_id = $data_lastId['AUTO_INCREMENT'];
                                         </div>                                        
                                     </div>
                                     <div class="sccp_block_sub_inp_row">
-                                        <div class="sccp_pro" title="<?= __('This feature will available in PRO version', $this->plugin_name); ?>">
-                                            <div class="sccp_pro_bg_sub d-flex justify-content-end px-2 text-light">
-                                                <?= __("This feature is available only in ", $this->plugin_name); ?>
-                                                <a href="https://ays-pro.com/index.php/wordpress/secure-copy-content-protection"
-                                                   target="_blank" class="text-danger ml-2"
-                                                   title="PRO feature"><?= __("PRO version!!!", $this->plugin_name); ?></a>
+                                        <div class="sccp_pro " title="<?= __('This feature will available in PRO version', $this->plugin_name); ?>">
+                                            <div class="pro_features sccp_general_pro">
+                                                <div>
+                                                    <p style="font-size: 16px !important;">
+                                                        <?= __("This feature is available only in ", $this->plugin_name); ?>
+                                                        <a href="https://ays-pro.com/index.php/wordpress/secure-copy-content-protection"
+                                                           target="_blank"
+                                                           title="PRO feature"><?= __("PRO version!!!", $this->plugin_name); ?></a>
+                                                    </p>
+                                                </div>
                                             </div>
                                             <div class="sccp_block_sub_label">
                                                 <label for="sccp_require_verification_<?php echo $block_id; ?>" class="sccp_bc_label"><?= __('Require verification', $this->plugin_name); ?></label>
