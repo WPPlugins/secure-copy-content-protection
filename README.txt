@@ -3,8 +3,8 @@ Contributors: ays-pro
 Donate link: https://ays-pro.com/index.php/wordpress/secure-copy-content-protection
 Tags: content copy protection, content protection, copy protection, prevent copy, copyright
 Requires at least: 4.0
-Tested up to: 5.5
-Stable tag: 2.1.7
+Tested up to: 5.5.1
+Stable tag: 2.1.8
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -178,6 +178,10 @@ Yes, it is available in our [PRO](https://ays-pro.com/index.php/wordpress/secure
 
 
 == Changelog ==
+= 2.1.8 = 
+Added: Expired message for Block content password limitation option
+Tested: Compatible up to: 5.5.1
+
 = 2.1.7 = 
 Added: Guest selection in "except" option in "Block content"
 Fixed: Some issues in dashboard

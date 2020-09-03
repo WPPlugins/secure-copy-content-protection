@@ -1041,7 +1041,7 @@ $disable_js_msg = isset($data["options"]["disable_js_msg"]) && !empty($data["opt
                                     $is_expired = true;
                                 }
 
-                                if ($is_expired) {
+                                if ($is_expired || ($block_password_count > 0 && $block_password_count == $block_password_limit)) {
                                     $bc_schedule_notice_color = '#ff2222';
                                     $bc_schedule_notice = 'expired';
                                 }else{
