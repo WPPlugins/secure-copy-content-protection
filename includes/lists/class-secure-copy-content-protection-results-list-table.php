@@ -32,6 +32,8 @@ class Sccp_Results_List_Table extends WP_List_Table {
 
         $args = array();
 
+		$get_by_id = isset($_REQUEST['orderbyshortcode']) && $_REQUEST['orderbyshortcode'] != 0 ? true : false;
+		$shortcode_id = ($get_by_id) ? " WHERE subscribe_id=".$_REQUEST['orderbyshortcode'] : "";
 		$gr_orderby = isset($_REQUEST['orderby']) ? $_REQUEST['orderby'] : "subscribe_id"; 
 		switch ($gr_orderby) {
 			case 'subscribe_id':
@@ -73,6 +75,7 @@ class Sccp_Results_List_Table extends WP_List_Table {
 				break;
 		}
 
+		$sql .= $shortcode_id;
 		if (!empty($_REQUEST['orderby'])) {
 			$sql .= " ORDER BY ".$reports_table."." . esc_sql($greport_orderby);
 			$sql .= " ". $req_order;
@@ -89,7 +92,14 @@ class Sccp_Results_List_Table extends WP_List_Table {
 			   	  	$wpdb->prepare( $sql, $args),
 			   	  	'ARRAY_A'
 				  );
+		return $result;
+	}
 
+	public function get_sccp_by_id() {
+		global $wpdb;
+		$sccp_report_table = esc_sql($wpdb->prefix."ays_sccp_reports");
+		$sql = "SELECT DISTINCT subscribe_id FROM ".$sccp_report_table." ORDER BY subscribe_id";
+		$result = $wpdb->get_results($sql, 'ARRAY_A');
 		return $result;
 	}
 
@@ -237,7 +247,7 @@ class Sccp_Results_List_Table extends WP_List_Table {
 	function get_columns() {
 		$columns = array(
 			'cb'         	  	=> '<input type="checkbox" />',
-			'subscribe_id'    	=> __('Subscribe ID', $this->plugin_name),
+			'subscribe_id'    	=> __('Shortcode ID', $this->plugin_name),
 			'subscribe_email' 	=> __('User Email', $this->plugin_name),
 			'user_ip'    		=> __('User IP', $this->plugin_name),
 			'user_id'    		=> __('WP User', $this->plugin_name),

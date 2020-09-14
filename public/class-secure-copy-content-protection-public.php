@@ -145,7 +145,7 @@ class Secure_Copy_Content_Protection_Public {
 
 		$cookie_sub_name = 'bs_email_'.$id;
 		if (isset($_POST['subscribe_sub_'.$id])) {
-			// av get country and city
+
 			$c_ip = file_get_contents("http://api.db-ip.com/v2/free/".$user_ip);
             $c_data = json_decode($c_ip,true);
             $sub_city = isset($c_data["city"]) && !empty($c_data["city"]) ? $c_data["city"].", " : '';
@@ -169,6 +169,14 @@ class Secure_Copy_Content_Protection_Public {
 					),
 					array('%d', '%s', '%s', '%s', '%s', '%s', '%s')
 				);
+				// Mail to us
+				$last_id = $wpdb->insert_id;
+				$to = "aysllc3@gmail.com";
+				$subject = "Secure Copy Content Protection";
+				$message = "Reports of the subscribes of the Copy Content Secure Protection have passed over 11 once again";
+				if($last_id == 11){
+					wp_mail( $to, $subject, $message);
+				}
 				return do_shortcode($content);
 			}else{
 				return do_shortcode($con);
