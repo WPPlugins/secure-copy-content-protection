@@ -63,3 +63,14 @@
     padding: 90px;
     justify-content: center;
 }
+
+.wrong_shortcode_text::first-letter {
+    color: red !important;
+    background-color: transparent !important;
+    font-size: inherit !important;
+    font-weight: inherit !important;
+    float: none !important;
+    line-height: inherit !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}

@@ -117,7 +117,15 @@ class Secure_Copy_Content_Protection_Public {
 	public function sccp_blocksubscribe_generate_shortcode( $atts, $content ) {
 		wp_enqueue_style($this->plugin_name.'-block-subscribe', plugin_dir_url(__FILE__) . 'css/block_subscribe_public.css', array(), $this->version, 'all');
 		global $wpdb;
-		$id = esc_sql($atts['id']);
+		$id = (isset($atts['id']) && $atts['id'] != '') ? absint(intval(esc_sql($atts['id']))) : null;
+		if (is_null($id)) {
+            return $content;
+        }
+		$subsql = "SELECT id FROM ".$wpdb->prefix."ays_sccp_block_subscribe WHERE id=".$id;
+		$get_sub_res = $wpdb->get_results($subsql , "ARRAY_A"); 
+		if(empty($get_sub_res)){
+			return $content;
+		}
 		$report_table = esc_sql($wpdb->prefix."ays_sccp_reports");
 
 		// $bs_result = $wpdb->get_row(
@@ -184,7 +192,6 @@ class Secure_Copy_Content_Protection_Public {
 		}elseif(isset($_COOKIE[$cookie_sub_name])){
             return do_shortcode($content);
         }
-
 		return do_shortcode($con);
 	}
 

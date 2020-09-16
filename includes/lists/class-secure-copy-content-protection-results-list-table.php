@@ -154,10 +154,11 @@ class Sccp_Results_List_Table extends WP_List_Table {
 	 *
 	 * @return null|string
 	 */
-	public static function record_count() {
+	public static function record_count($sh_id) {
 		global $wpdb;
+		$shortcode_id = $sh_id != '' ? " WHERE subscribe_id=".$sh_id : "";
 		$reports_table = esc_sql($wpdb->prefix."ays_sccp_reports");
-		$sql = "SELECT COUNT(*) FROM ".$reports_table;
+		$sql = "SELECT COUNT(*) FROM ".$reports_table.$shortcode_id;
 
 		return $wpdb->get_var($sql);
 	}
@@ -300,11 +301,11 @@ class Sccp_Results_List_Table extends WP_List_Table {
 
 		/** Process bulk action */
 		$this->process_bulk_action();
-
+		$shortcode_id = isset($_REQUEST['orderbyshortcode']) && $_REQUEST['orderbyshortcode'] != '' && $_REQUEST['orderbyshortcode'] != 0 ? $_REQUEST['orderbyshortcode'] : "";
 		$per_page = $this->get_items_per_page('sccp_results_per_page', 5);
 
 		$current_page = $this->get_pagenum();
-		$total_items  = self::record_count();
+		$total_items  = self::record_count($shortcode_id);
 
 		$this->set_pagination_args(array(
 			'total_items' => $total_items, //WE have to calculate the total number of items
