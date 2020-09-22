@@ -16,17 +16,23 @@
                 <div id="post-body-content">
                     <div class="meta-box-sortables ui-sortable">
                         <form method="get" id="filter-div" class="alignleft actions bulkactions">
-                            <label for="bulk-action-selector-top">Shortcode ID</label>
-                            <input type="hidden" name="page" value="secure-copy-content-protection-results-to-view">
-                            <select name="orderbyshortcode" id="bulk-action-selector-top">
-                                <option value="0" selected><?=__('No Filtering', $this->plugin_name);?></option>
-                                <?php
-                                    foreach ($this->results_obj->get_sccp_by_id() as $copy_content) {?>
-                                    <option value="<?=$copy_content['subscribe_id'];?>" <?=(isset($_REQUEST['orderbyshortcode']) && $_REQUEST['orderbyshortcode'] == $copy_content['subscribe_id']) ? 'selected' : '';?>><?=$copy_content['subscribe_id'];?></option>
-                                    <?php }
-                                ?>
-                            </select>
-                            <input type="submit" class="button action" value="<?= __('Filter', $this->plugin_name); ?>" style="width: 3.7rem;">
+                            <div class="ays_shortocode_id_filter">
+                                <div>
+                                    <label for="bulk-action-selector-top">Shortcode ID</label>
+                                    <input type="hidden" name="page" value="secure-copy-content-protection-results-to-view">
+                                </div>
+                                <select name="orderbyshortcode" id="bulk-action-selector-top">
+                                    <option value="0" selected><?=__('No Filtering', $this->plugin_name);?></option>
+                                    <?php
+                                        foreach ($this->results_obj->get_sccp_by_id() as $copy_content) {?>
+                                        <option value="<?=$copy_content['subscribe_id'];?>" <?=(isset($_REQUEST['orderbyshortcode']) && $_REQUEST['orderbyshortcode'] == $copy_content['subscribe_id']) ? 'selected' : '';?>><?=$copy_content['subscribe_id'];?></option>
+                                        <?php }
+                                    ?>
+                                </select>
+                                <div>
+                                    <input type="submit" class="button action" value="<?= __('Filter', $this->plugin_name); ?>" style="width: 3.7rem;">
+                                </div>
+                            </div>
                         </form>
                         <form method="post">
                             <?php                            

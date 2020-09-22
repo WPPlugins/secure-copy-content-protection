@@ -424,18 +424,17 @@
             }
         });
         let sub_id = $('.all_block_subscribes').data('last-id');
+        let check_id = $('.ays_data_checker').val();
         $(document).on('click', '.add_new_block_subscribe', function () {
             var last_sub_id = $('.blockcont_one').last().attr('id');
             if (last_sub_id == undefined) {
                 last_sub_id = sub_id;
-            } else {
-                last_sub_id = last_sub_id.substring(8);
+                sub_id = parseInt($('.all_block_subscribes').data('last-id'));
+            }
+            if(check_id == 'false'){
+                sub_id ++;
             }
 
-            if (sub_id == last_sub_id) {
-                sub_id++;
-            }
-               
             $('.all_block_subscribes').append(' <div class="blockcont_one" id="blocksub' + sub_id + '">\n' +
                 '    <div class="copy_protection_container form-group row ays_bc_row">\n' +
                 '        <div class="col sccp_block_sub">\n' +
@@ -475,8 +474,10 @@
                 '            <p class="blockcont_delete_icon"><i class="ays_fa fa-trash-o" aria-hidden="true"></i></p>\n' +
                 '        </div>' +
                 '    </div>\n' +
-                '</div>');            
-            sub_id++;
+                '</div>');
+            if(check_id != "false"){
+                sub_id++;
+            }                
 
             $('.sccp_blocksub').on('change', function () {
                 if ($(this).prop('checked')) {
@@ -633,6 +634,14 @@
         }
         $('#sccp_access_disable_js').on('change', function () {
             $('.if-ays-sccp-hide-results').fadeToggle();
+        });
+
+        $(document).on('click', '.ays_confirm_del', function(e){            
+            e.preventDefault();
+            var confirm = window.confirm('Are you sure you want to delete this report?');
+            if(confirm === true){
+                window.location.replace($(this).attr('href'));
+            }
         });
 
     });

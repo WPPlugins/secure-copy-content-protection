@@ -795,3 +795,8 @@ label[for='ays_sccp_disabled_js_msg'] {
 .unread-result-badge.unread-result {
     background-color: #ffc107;
 }
+.ays_shortocode_id_filter{
+    display: flex;
+    width: 280px;
+    justify-content: space-between;
+}

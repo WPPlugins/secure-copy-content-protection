@@ -224,7 +224,7 @@ class Sccp_Results_List_Table extends WP_List_Table {
 		$title = $sub_id;
 
 		$actions = [
-			'delete' => sprintf('<a href="?page=%s&action=%s&result=%s&_wpnonce=%s">Delete</a>', esc_attr($_REQUEST['page']), 'delete', absint($item['subscribe_id']), $delete_nonce),
+			'delete' => sprintf('<a href="?page=%s&action=%s&result=%s&_wpnonce=%s" class="ays_confirm_del">Delete</a>', esc_attr($_REQUEST['page']), 'delete', absint($item['id']), $delete_nonce),
 		];
 
 		return $title . $this->row_actions($actions);

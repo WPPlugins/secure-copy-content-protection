@@ -8,6 +8,9 @@ if (isset($_REQUEST['ays_submit'])) {
 $data = $actions->get_data();
 $data_lastIds = $actions->sccp_get_bs_last_id();
 $data_lastId = (array) $data_lastIds;
+$data_check = $actions->sccp_get_last_id_check();
+$data_check = !empty( $data_check[0]) ? implode(' ', $data_check[0]) : '';
+$data_check_id = isset($data_check) && $data_check == '' ? "false" : "true";
 
 $bs_last_id = $data_lastId['AUTO_INCREMENT'];
 
@@ -50,6 +53,7 @@ $bs_last_id = $data_lastId['AUTO_INCREMENT'];
                                                    value="[ays_block_subscribe id='<?php echo $block_id; ?>'] Content [/ays_block_subscribe]"
                                                    readonly>
                                             <input type="hidden" name="sccp_blocksub_id[]" value="<?php echo $block_id; ?>">
+                                            <input type="hidden" class="ays_data_checker" value="<?php echo $data_check_id; ?>">
                                         </div>                                        
                                     </div>
                                     <div class="sccp_block_sub_inp_row">

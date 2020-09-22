@@ -72,13 +72,13 @@ class Secure_Copy_Content_Protection_Subscribe_Actions {
         $bs_table = esc_sql(SCCP_BLOCK_SUBSCRIBE);
         $sql = "SELECT * FROM " . $bs_table . " ORDER BY `id`";
         $block_subscribe = $wpdb->get_results($sql, ARRAY_A);
-
+        $l_id = self::sccp_get_bs_last_id();
         if (!empty($block_subscribe)) {
             $block_subscribe_data = $block_subscribe;
         } else {
             $block_subscribe_data = array(
                 array(
-                    "id"   => 1,
+                    "id"   => $l_id->AUTO_INCREMENT,
                     "options"   => ""
                 )
             );
@@ -118,8 +118,17 @@ class Secure_Copy_Content_Protection_Subscribe_Actions {
                 $wpdb->dbname, $bs_table
             )
         );
-
         return $lastId;
+    }
+
+    public function sccp_get_last_id_check(){
+        global $wpdb;
+        $bs_table = esc_sql(SCCP_BLOCK_SUBSCRIBE);
+
+        $checker = "SELECT id FROM ". $bs_table;
+        $results = $wpdb->get_results($checker, "ARRAY_A");
+
+        return $results;
     }
 
 }
