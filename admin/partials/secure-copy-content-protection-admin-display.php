@@ -310,6 +310,38 @@ $disable_js_msg = isset($data["options"]["disable_js_msg"]) && !empty($data["opt
                                 <label for="sccp_enable_right_click_audio"></label>
                             </div>
                             <div class="col-sm-3"></div>
+                        </div> 
+
+                        <hr>
+                        <div class="copy_protection_container form-group row">
+                            <div class="col-sm-3">
+                                <label for="sccp_disabled_rclick_img"><?= __("Disable right click for images", $this->plugin_name); ?></label>
+                                <a class="ays_help" data-toggle="tooltip"
+                                   title="<?= __('By enabling the option, the right-click for the images will be not allowed in the copy protection enabled areas on the website.', $this->plugin_name) ?>">
+                                    <i class="ays_fa ays_fa_info_circle"></i>
+                                </a>
+                            </div>
+                            <div class="col-sm-2">
+                                <input type="checkbox" class="modern-checkbox-options right_img"
+                                       id="sccp_disabled_rclick_img"
+                                       name="sccp_disabled_rclick_img" <?= isset($data["options"]["rclick_img"]) ? $data["options"]["rclick_img"] : 'checked'; ?>
+                                       value="true">
+                            </div>
+                            <div class="col-sm-2">
+                                <input type="checkbox" class="modern-checkbox modern_checkbox_mess right_img-mess"
+                                       id="sccp_disabled_rclick_img_mess"
+                                       name="sccp_disabled_rclick_img_mess" <?= isset($data["options"]["rclick_img_mess"]) ? $data["options"]["rclick_img_mess"] : "checked"; ?>
+                                       value="true">
+                                <label for="sccp_enable_context_menu_mess"></label>
+                            </div>
+                            <div class="col-sm-2">
+                                <input type="checkbox" class="modern-checkbox modern_checkbox_audio right_img-audio"
+                                       id="sccp_disabled_rclick_img_audio"
+                                       name="sccp_disabled_rclick_img_audio" <?= isset($data["options"]["rclick_img_audio"]) ? $data["options"]["rclick_img_audio"] : ''; ?>
+                                       value="true">
+                                <label for="sccp_enable_right_click_audio"></label>
+                            </div>
+                            <div class="col-sm-3"></div>
                         </div>
                         <hr>
                         <div class="copy_protection_container form-group row">
