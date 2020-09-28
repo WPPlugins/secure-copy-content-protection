@@ -252,7 +252,7 @@ class Sccp_Results_List_Table extends WP_List_Table {
 			'subscribe_email' 	=> __('User Email', $this->plugin_name),
 			'user_ip'    		=> __('User IP', $this->plugin_name),
 			'user_id'    		=> __('WP User', $this->plugin_name),
-			'vote_date'  		=> __('Datetime', $this->plugin_name),
+			'vote_date'  		=> __('Date', $this->plugin_name),
 			'unread'     		=> __('Read Status', $this->plugin_name),
 			'user_address'     	=> __('City, Country', $this->plugin_name)
 		);

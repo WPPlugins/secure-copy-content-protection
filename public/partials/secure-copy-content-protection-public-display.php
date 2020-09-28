@@ -218,7 +218,7 @@ if (!isset($_GET['elementor-preview'])): ?>
                     <?php if($enable_rclick_img) : ?>
                     $(document).on('contextmenu', function (e) {
                         let target = $(event.target);
-                        if (target.is("img")) {
+                        if (target.is("img") || target.is("div.ays_tooltip_class")) {
                             let t = e || window.event;
                             let n = t.target || t.srcElement;
                             if (n.nodeName !== "A") {

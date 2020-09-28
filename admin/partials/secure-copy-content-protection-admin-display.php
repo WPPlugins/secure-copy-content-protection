@@ -246,7 +246,7 @@ $disable_js_msg = isset($data["options"]["disable_js_msg"]) && !empty($data["opt
                         <div class="copy_protection_header row">
                             <div class="col-sm-3"></div>
                             <div class="col-sm-2">
-                               <label for="sccp_select_all"><h5><?= __("Copy Options", $this->plugin_name); ?></h5></label> 
+                               <label for="sccp_select_all"><h5><?= __("ON/OFF", $this->plugin_name); ?></h5></label> 
                             </div>
                             <div class="col-sm-2">
                                 <label for="sccp_select_all_mess"><h5><?= __("Show Message", $this->plugin_name); ?></h5></label>
@@ -378,9 +378,9 @@ $disable_js_msg = isset($data["options"]["disable_js_msg"]) && !empty($data["opt
                         <hr>
                         <div class="copy_protection_container form-group row">
                             <div class="col-sm-3">
-                                <label for="sccp_enable_drag_start"><?= __("Disable text drag", $this->plugin_name); ?></label>
+                                <label for="sccp_enable_drag_start"><?= __("Disable Drag & Drop", $this->plugin_name); ?></label>
                                 <a class="ays_help" data-toggle="tooltip"
-                                   title="<?= __('Not allowed to move the text', $this->plugin_name) ?>">
+                                   title="<?= __('By enabling this option, the dragging of the texts and images will be not allowed in the copy protection enabled areas on the website.', $this->plugin_name) ?>">
                                     <i class="ays_fa ays_fa_info_circle"></i>
                                 </a>
                             </div>
@@ -910,7 +910,7 @@ $disable_js_msg = isset($data["options"]["disable_js_msg"]) && !empty($data["opt
                         <hr>
                         <div class="copy_protection_container form-group row">
                             <div class="col-sm-3">
-                                <label for="sccp_enable_mobile_img"><?= __("Disable Images actions (Mobile)", $this->plugin_name); ?></label>
+                                <label for="sccp_enable_mobile_img"><?= __("Disable scrolling over images (Mobile)", $this->plugin_name); ?></label>
                                 <a class="ays_help" data-toggle="tooltip"
                                    title="<?= __('Not open images context menu in mobile browsers after taphold. But makes it impossible to scroll over the images.', $this->plugin_name) ?>">
                                     <i class="ays_fa ays_fa_info_circle"></i>
@@ -972,7 +972,7 @@ $disable_js_msg = isset($data["options"]["disable_js_msg"]) && !empty($data["opt
                             </div>
                             <div class="copy_protection_container form-group row">
                                 <div class="col-sm-3">
-                                    <label for="sccp_enable_watermark"><?= __("Images Watermark", $this->plugin_name); ?></label>
+                                    <label for="sccp_enable_watermark"><?= __("Enable Images Watermark", $this->plugin_name); ?></label>
                                     <a class="ays_help" data-toggle="tooltip"
                                        title="<?= __('Enable watermark with notification text on all site images', $this->plugin_name) ?>">
                                         <i class="ays_fa ays_fa_info_circle"></i>
