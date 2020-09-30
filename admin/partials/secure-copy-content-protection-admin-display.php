@@ -942,6 +942,25 @@ $disable_js_msg = isset($data["options"]["disable_js_msg"]) && !empty($data["opt
                         <hr>
                         <div class="copy_protection_container form-group row">
                             <div class="col-sm-3">
+                                <label for="sccp_show_msg_only_once"><?= __("Show message only once", $this->plugin_name); ?>
+                                    <a class="ays_help" data-toggle="tooltip"
+                                       title="<?= __('Enable to show the warning text once( only after the first attempt) when the user tries non-permitted actions in the copy protection enabled areas on the website.', $this->plugin_name) ?>">
+                                        <i class="ays_fa ays_fa_info_circle"></i>
+                                    </a>
+                                </label>
+                            </div>
+                            <div class="col-sm-2">
+                               <input type="checkbox" class="modern-checkbox-options"
+                                       id="sccp_show_msg_only_once"
+                                       name="sccp_show_msg_only_once" <?= isset($data["options"]["msg_only_once"]) ? $data["options"]["msg_only_once"] : ''; ?>
+                                       value="true">
+                                <label for="sccp_show_msg_only_once"></label>
+                            </div>
+                            <div class="col-sm-7"></div>
+                        </div>
+                        <hr>
+                        <div class="copy_protection_container form-group row">
+                            <div class="col-sm-3">
                                 <label for="sccp_access_disable_js"><?= __("Protect content when Javascript is disabled", $this->plugin_name); ?>
                                     <a class="ays_help" data-toggle="tooltip"
                                        title="<?= __('It will block the site content if the user disabled browser Javascript. There will be a white screen with a message.', $this->plugin_name) ?>">

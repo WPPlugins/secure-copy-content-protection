@@ -37,6 +37,7 @@ $enable_altd            = (isset($data["sccp_altd"]) && ($data["sccp_altd"] == "
 $enable_ctrle           = (isset($data["sccp_ctrle"]) && ($data["sccp_ctrle"] == "checked")) ? true : false;
 $enable_f12             = ((isset($data["f12"]) && ($data["f12"] == "checked")) || !isset($data["f12"])) ? true : false;
 $enable_printscreen     = ((isset($data["printscreen"]) && ($data["printscreen"] == "checked")) || !isset($data["printscreen"])) ? true : false;
+$show_msg_only_once     = (isset($data["msg_only_once"]) && ($data["msg_only_once"] == "checked")) ? true : false;
 
 $enable_left_click_mess      = ((isset($data["left_click_mess"]) && ($data["left_click_mess"] == "checked"))) ? true : false;
 $enable_developer_tools_mess = (isset($data["developer_tools_mess"]) && ($data["developer_tools_mess"] == "checked") || (!isset($data["developer_tools_mess"]))) ? true : false;
@@ -857,8 +858,10 @@ if (!isset($_GET['elementor-preview'])): ?>
                         e.style.cursor = "default"
                     }
 
+                    var msg_count = 1; 
                     function show_tooltip(mess) {
-                        if (mess) {
+                        
+                        if (mess && msg_count == 1) {
                             if (tooltipClass == 'mouse_first_pos') {
                                 if ($('#ays_tooltip2').length > 0) {
                                     $('#ays_tooltip2').remove();
@@ -877,6 +880,10 @@ if (!isset($_GET['elementor-preview'])): ?>
                                 }, <?=$timeout?>);
                             }
                         }
+
+                        <?php if ($show_msg_only_once) :?>
+                            msg_count++;
+                        <?php endif; ?>
                     }
 
                     function audio_play(audio) {
