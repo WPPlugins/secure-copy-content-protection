@@ -4,7 +4,7 @@ Donate link: https://ays-pro.com/index.php/wordpress/secure-copy-content-protect
 Tags: content copy protection, content protection, copy protection, prevent copy, copyright
 Requires at least: 4.0
 Tested up to: 5.5.1
-Stable tag: 2.2.4
+Stable tag: 2.2.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -178,6 +178,9 @@ Yes, it is available in our [PRO](https://ays-pro.com/index.php/wordpress/secure
 
 
 == Changelog ==
+= 2.2.5 = 
+Added: Exclude certain CSS selector option
+
 = 2.2.4 = 
 Added: Show message only once option
 

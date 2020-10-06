@@ -77,6 +77,7 @@ class Secure_Copy_Content_Protection_Actions {
 				"drag_start_audio"      => (isset($data["sccp_enable_drag_start_audio"])) ? "checked" : "",
 				"mobile_img_audio"      => (isset($data["sccp_enable_mobile_img_audio"])) ? "checked" : "",
 				"exclude_inp_textarea"  => (isset($data["sccp_exclude_inp_textarea"])) ? "checked" : "",
+				"exclude_css_selector"  => (isset($data["sccp_exclude_css_selector"])) ? "checked" : "",
 				"ctrlc_audio"           => (isset($data["sccp_enable_ctrlc_audio"])) ? "checked" : "",
 				"ctrlv_audio"           => (isset($data["sccp_enable_ctrlv_audio"])) ? "checked" : "",
 				"ctrls_audio"           => (isset($data["sccp_enable_ctrls_audio"])) ? "checked" : "",
@@ -100,20 +101,21 @@ class Secure_Copy_Content_Protection_Actions {
 
 			);
 			$styles            = array(
-				"bg_color"         => isset($data['bg_color']) ? $data['bg_color'] : "#ffffff",
-				"bg_image"         => isset($data['ays_sccp_bg_image']) ? $data['ays_sccp_bg_image'] : "",
-				"tooltip_opacity"  => isset($data['ays_sccp_tooltip_opacity']) ? $data['ays_sccp_tooltip_opacity'] : "1",
-				"text_color"       => isset($data['text_color']) ? $data['text_color'] : "#ff0000",
-				"font_size"        => isset($data['font_size']) ? $data['font_size'] : "12",
-				"border_color"     => isset($data['border_color']) ? $data['border_color'] : "#b7b7b7",
-				"boxshadow_color"  => isset($data['boxshadow_color']) ? $data['boxshadow_color'] : "",
-				"border_width"     => isset($data['border_width']) ? $data['border_width'] : "1",
-				"border_radius"    => isset($data['border_radius']) ? $data['border_radius'] : "3",
-				"border_style"     => isset($data['border_style']) ? $data['border_style'] : "solid",
-				"tooltip_position" => isset($data['tooltip_position']) ? $data['tooltip_position'] : "mouse",
-				"tooltip_padding"  => isset($data['ays_tooltip_padding']) ? $data['ays_tooltip_padding'] : "5",
-				"ays_sccp_custom_class"       => isset($data['ays_sccp_custom_class']) ? $data['ays_sccp_custom_class'] : "",
-				"custom_css"       => isset($data['custom_css']) ? $data['custom_css'] : "",
+				"bg_color"         		=> isset($data['bg_color']) ? $data['bg_color'] : "#ffffff",
+				"bg_image"         		=> isset($data['ays_sccp_bg_image']) ? $data['ays_sccp_bg_image'] : "",
+				"tooltip_opacity"  		=> isset($data['ays_sccp_tooltip_opacity']) ? $data['ays_sccp_tooltip_opacity'] : "1",
+				"text_color"       		=> isset($data['text_color']) ? $data['text_color'] : "#ff0000",
+				"font_size"        		=> isset($data['font_size']) ? $data['font_size'] : "12",
+				"border_color"     		=> isset($data['border_color']) ? $data['border_color'] : "#b7b7b7",
+				"boxshadow_color"  		=> isset($data['boxshadow_color']) ? $data['boxshadow_color'] : "",
+				"border_width"     		=> isset($data['border_width']) ? $data['border_width'] : "1",
+				"border_radius"    		=> isset($data['border_radius']) ? $data['border_radius'] : "3",
+				"border_style"     		=> isset($data['border_style']) ? $data['border_style'] : "solid",
+				"tooltip_position" 		=> isset($data['tooltip_position']) ? $data['tooltip_position'] : "mouse",
+				"tooltip_padding"  		=> isset($data['ays_tooltip_padding']) ? $data['ays_tooltip_padding'] : "5",
+				"ays_sccp_custom_class" => isset($data['ays_sccp_custom_class']) ? $data['ays_sccp_custom_class'] : "",
+				"exclude_css_selectors" => isset($data['ays_sccp_exclude_css_selectors']) ? $data['ays_sccp_exclude_css_selectors'] : "",
+				"custom_css"       		=> isset($data['custom_css']) ? $data['custom_css'] : "",
 			);
 
 			$blockcont_pass 	= isset($data['sccp_blockcont_pass']) ? $data['sccp_blockcont_pass'] : false;			
@@ -263,6 +265,7 @@ class Secure_Copy_Content_Protection_Actions {
 				"tooltip_position" 		=> "mouse",
 				"tooltip_padding"  		=> "5",
 				"ays_sccp_custom_class" => "",
+				"exclude_css_selectors" => "",
 				"custom_css"       		=> "",
 			);
 			$options           = (isset($data['options']) && $data['options'] != "") ? json_decode($data['options'], true) : array(
@@ -334,6 +337,7 @@ class Secure_Copy_Content_Protection_Actions {
 				"tooltip_position" 		=> "mouse",
 				"tooltip_padding"  		=> "5",
 				"ays_sccp_custom_class" => "",				
+				"exclude_css_selectors" => "",
 				"custom_css"      		=> "",
 			);
 			$options           = array(

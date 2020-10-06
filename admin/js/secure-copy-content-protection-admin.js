@@ -636,6 +636,15 @@
             $('.if-ays-sccp-hide-results').fadeToggle();
         });
 
+        //Hide results
+        $('.if-ays-sccp-hide-css-input').css("display", "flex").hide();
+        if ($('#sccp_exclude_css_selector').prop('checked')) {
+            $('.if-ays-sccp-hide-css-input').fadeIn();
+        }
+        $('#sccp_exclude_css_selector').on('change', function () {
+            $('.if-ays-sccp-hide-css-input').fadeToggle();
+        });
+
         $(document).on('click', '.ays_confirm_del', function(e){            
             e.preventDefault();
             var confirm = window.confirm('Are you sure you want to delete this report?');

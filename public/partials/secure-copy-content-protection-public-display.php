@@ -92,6 +92,9 @@ $exclude_inp_textarea = (isset($data["exclude_inp_textarea"]) && ($data["exclude
 
 $tooltip_position = (isset($styles["tooltip_position"])) ? $styles["tooltip_position"] : "mouse";
 
+$exclude_css_selector = (isset($data["exclude_css_selector"]) && ($data["exclude_css_selector"] == "checked")) ? true : false;
+$exclude_css_selectors = ($exclude_css_selector && isset($styles["exclude_css_selectors"])) ? $styles["exclude_css_selectors"] : "";
+
 $is_mobile = Secure_Copy_Content_Protection_Public::isMobileDevice();
 
 //Elementor plugin conflict solution
@@ -205,13 +208,16 @@ if (!isset($_GET['elementor-preview'])): ?>
 
     				<?php if($enable_context_menu) : ?>
                     $(document).on('contextmenu', function (e) {
-                        let t = e || window.event;
-                        let n = t.target || t.srcElement;
-                        if (n.nodeName !== "A") {
-                            show_tooltip(<?php echo $enable_context_menu_mess?> );
-                            audio_play(<?php echo $right_click_audio?>);
+                        let target = $(event.target);
+                        if (!target.is("<?=$exclude_css_selectors?>")) {
+                            let t = e || window.event;
+                            let n = t.target || t.srcElement;
+                            if (n.nodeName !== "A") {
+                                show_tooltip(<?php echo $enable_context_menu_mess?> );
+                                audio_play(<?php echo $right_click_audio?>);
+                            }
+                            return false;
                         }
-                        return false;
                     });
     	            <?php endif; ?>
 
@@ -247,597 +253,613 @@ if (!isset($_GET['elementor-preview'])): ?>
 
     				<?php if($enable_drag_start) : ?>
                     $(document).on('dragstart', function () {
-                        show_tooltip(<?php echo $enable_drag_start_mess?> );
-                        audio_play(<?php echo $enable_drag_start_audio?>);
-                        return false;
+                        let target = $(event.target);
+                        if (!target.is("<?=$exclude_css_selectors?>")) {
+                            show_tooltip(<?php echo $enable_drag_start_mess?> );
+                            audio_play(<?php echo $enable_drag_start_audio?>);
+                            return false;
+                        }
                     });
     				<?php endif; ?>
 
     				<?php if($enable_left_click) : ?>
 
                     $(document).on('mousedown', function (e) {
-                        let event = e || window.event;
-                        if (event.which == 1) {
-                            show_tooltip(<?php echo $enable_left_click_mess?> );
-                            audio_play(<?php echo $enable_left_click_audio?>);
-                            return false;
+                        let target = $(event.target);
+                        if (!target.is("<?=$exclude_css_selectors?>")) {
+                            let event = e || window.event;
+                            if (event.which == 1) {
+                                show_tooltip(<?php echo $enable_left_click_mess?> );
+                                audio_play(<?php echo $enable_left_click_audio?>);
+                                return false;
+                            }
                         }
                     });
     				<?php endif; ?>
 
                     $(window).on('keydown', function (event) {
-                        var isOpera = (BrowserDetect.browser === "Opera");
+                        var sccp_selObj = window.getSelection();
+                        var check_selectors = true;
+                        if (!sccp_selObj.rangeCount < 1) {
+                            var sccp_selRange = sccp_selObj.getRangeAt(0);
+                            var sccp_selection_selector = sccp_selRange.startContainer.parentElement;
+                            check_selectors = !$(sccp_selection_selector).is("<?=$exclude_css_selectors?>");
+                        }
 
-                        var isFirefox = (BrowserDetect.browser === 'Firefox');
+                        if (check_selectors) {
+                            var isOpera = (BrowserDetect.browser === "Opera");
 
-                        var isSafari = (BrowserDetect.browser === 'Safari');
+                            var isFirefox = (BrowserDetect.browser === 'Firefox');
 
-                        var isIE = (BrowserDetect.browser === 'Explorer');
-                        var isChrome = (BrowserDetect.browser === 'Chrome');
-                        var isMozilla = (BrowserDetect.browser === 'Mozilla');
+                            var isSafari = (BrowserDetect.browser === 'Safari');
 
-                        if (BrowserDetect.OS === 'Windows') {
-    						<?php if($enable_developer_tools) : ?>
-                            if (isChrome) {
-                                if (((event.ctrlKey && event.shiftKey) && (
-                                    event.keyCode === 73 ||
-                                    event.keyCode === 74 ||
-                                    event.keyCode === 68 ||
-                                    event.keyCode === 67))) {
-                                    show_tooltip(<?php echo $enable_developer_tools_mess ?>);
-                                    audio_play(<?php echo $enable_developer_tools_audio?>);
+                            var isIE = (BrowserDetect.browser === 'Explorer');
+                            var isChrome = (BrowserDetect.browser === 'Chrome');
+                            var isMozilla = (BrowserDetect.browser === 'Mozilla');
+
+                            if (BrowserDetect.OS === 'Windows') {
+        						<?php if($enable_developer_tools) : ?>
+                                if (isChrome) {
+                                    if (((event.ctrlKey && event.shiftKey) && (
+                                        event.keyCode === 73 ||
+                                        event.keyCode === 74 ||
+                                        event.keyCode === 68 ||
+                                        event.keyCode === 67))) {
+                                        show_tooltip(<?php echo $enable_developer_tools_mess ?>);
+                                        audio_play(<?php echo $enable_developer_tools_audio?>);
+                                        return false;
+                                    }
+                                }
+                                if (isFirefox) {
+                                    if (((event.ctrlKey && event.shiftKey) && (
+                                        event.keyCode === 73 ||
+                                        event.keyCode === 74 ||
+                                        event.keyCode === 67 ||
+                                        event.keyCode === 75 ||
+                                        event.keyCode === 69)) ||
+                                        event.keyCode === 118 ||                                    
+                                        (event.keyCode === 112 && event.shiftKey) ||
+                                        (event.keyCode === 115 && event.shiftKey) ||
+                                        (event.keyCode === 118 && event.shiftKey) ||
+                                        (event.keyCode === 120 && event.shiftKey)) {
+                                        show_tooltip(<?php echo $enable_developer_tools_mess ?>);
+                                        audio_play(<?php echo $enable_developer_tools_audio?>);
+                                        return false;
+                                    }
+                                }
+                                if (isOpera) {
+                                    if (((event.ctrlKey && event.shiftKey) && (
+                                        event.keyCode === 73 ||
+                                        event.keyCode === 74 ||
+                                        event.keyCode === 67 ||
+                                        event.keyCode === 88 ||
+                                        event.keyCode === 69))) {
+                                        show_tooltip(<?php echo $enable_developer_tools_mess ?>);
+                                        audio_play(<?php echo $enable_developer_tools_audio?>);
+                                        return false;
+                                    }
+                                }
+                                if (isIE) {
+                                    if ((event.keyCode === 123 && event.shiftKey)) {
+                                        show_tooltip(<?php echo $enable_developer_tools_mess ?>);
+                                        audio_play(<?php echo $enable_developer_tools_audio?>);
+                                        return false;
+                                    }
+                                }                         
+                                if (isMozilla) {
+                                    if ((event.ctrlKey && event.keyCode === 73) || 
+                                        (event.altKey && event.keyCode === 68)) {
+                                        show_tooltip(<?php echo $enable_developer_tools_mess ?>);
+                                        audio_play(<?php echo $enable_developer_tools_audio?>);
+                                        return false;
+                                    }
+                                }
+        						<?php endif; ?>
+
+        						<?php if($enable_ctrls) : ?>
+                                if ((event.keyCode === 83 && event.ctrlKey)) {
+                                    show_tooltip(<?php echo $enable_ctrls_mess ?>);
+                                    audio_play(<?php echo $enable_ctrls_audio?>);
                                     return false;
                                 }
-                            }
-                            if (isFirefox) {
-                                if (((event.ctrlKey && event.shiftKey) && (
-                                    event.keyCode === 73 ||
-                                    event.keyCode === 74 ||
-                                    event.keyCode === 67 ||
-                                    event.keyCode === 75 ||
-                                    event.keyCode === 69)) ||
-                                    event.keyCode === 118 ||                                    
-                                    (event.keyCode === 112 && event.shiftKey) ||
-                                    (event.keyCode === 115 && event.shiftKey) ||
-                                    (event.keyCode === 118 && event.shiftKey) ||
-                                    (event.keyCode === 120 && event.shiftKey)) {
-                                    show_tooltip(<?php echo $enable_developer_tools_mess ?>);
-                                    audio_play(<?php echo $enable_developer_tools_audio?>);
-                                    return false;
-                                }
-                            }
-                            if (isOpera) {
-                                if (((event.ctrlKey && event.shiftKey) && (
-                                    event.keyCode === 73 ||
-                                    event.keyCode === 74 ||
-                                    event.keyCode === 67 ||
-                                    event.keyCode === 88 ||
-                                    event.keyCode === 69))) {
-                                    show_tooltip(<?php echo $enable_developer_tools_mess ?>);
-                                    audio_play(<?php echo $enable_developer_tools_audio?>);
-                                    return false;
-                                }
-                            }
-                            if (isIE) {
-                                if ((event.keyCode === 123 && event.shiftKey)) {
-                                    show_tooltip(<?php echo $enable_developer_tools_mess ?>);
-                                    audio_play(<?php echo $enable_developer_tools_audio?>);
-                                    return false;
-                                }
-                            }                         
-                            if (isMozilla) {
-                                if ((event.ctrlKey && event.keyCode === 73) || 
-                                    (event.altKey && event.keyCode === 68)) {
-                                    show_tooltip(<?php echo $enable_developer_tools_mess ?>);
-                                    audio_play(<?php echo $enable_developer_tools_audio?>);
-                                    return false;
-                                }
-                            }
-    						<?php endif; ?>
+        						<?php endif; ?>
 
-    						<?php if($enable_ctrls) : ?>
-                            if ((event.keyCode === 83 && event.ctrlKey)) {
-                                show_tooltip(<?php echo $enable_ctrls_mess ?>);
-                                audio_play(<?php echo $enable_ctrls_audio?>);
-                                return false;
-                            }
-    						<?php endif; ?>
+        						<?php if($enable_ctrla) : ?>
+                                if ((event.keyCode === 65 && event.ctrlKey)) {
 
-    						<?php if($enable_ctrla) : ?>
-                            if ((event.keyCode === 65 && event.ctrlKey)) {
-
-                                <?php if($exclude_inp_textarea) : ?>
-                                    if (!(event.target.nodeName == 'INPUT' || event.target.nodeName == 'TEXTAREA')) {
+                                    <?php if($exclude_inp_textarea) : ?>
+                                        if (!(event.target.nodeName == 'INPUT' || event.target.nodeName == 'TEXTAREA')) {
+                                            show_tooltip(<?php echo $enable_ctrla_mess ?>);
+                                            audio_play(<?php echo $enable_ctrla_audio?>);
+                                            return false;
+                                        }
+                                    <?php else: ?>
                                         show_tooltip(<?php echo $enable_ctrla_mess ?>);
                                         audio_play(<?php echo $enable_ctrla_audio?>);
                                         return false;
-                                    }
-                                <?php else: ?>
-                                    show_tooltip(<?php echo $enable_ctrla_mess ?>);
-                                    audio_play(<?php echo $enable_ctrla_audio?>);
-                                    return false;
-                                <?php endif; ?>
-                            }
-    						<?php endif; ?>
+                                    <?php endif; ?>
+                                }
+        						<?php endif; ?>
 
-    						<?php if($enable_ctrlc) : ?>
-                            if (event.keyCode === 67 && event.ctrlKey && !event.shiftKey) {
-                                <?php if($exclude_inp_textarea) : ?>
-                                    if (!(event.target.nodeName == 'INPUT' || event.target.nodeName == 'TEXTAREA')) {
+        						<?php if($enable_ctrlc) : ?>
+                                if (event.keyCode === 67 && event.ctrlKey && !event.shiftKey) {
+                                    <?php if($exclude_inp_textarea) : ?>
+                                        if (!(event.target.nodeName == 'INPUT' || event.target.nodeName == 'TEXTAREA')) {
+                                            show_tooltip(<?php echo $enable_ctrlc_mess ?>);
+                                            audio_play(<?php echo $enable_ctrlc_audio?>);
+                                            return false;
+                                        }
+                                    <?php else: ?>
                                         show_tooltip(<?php echo $enable_ctrlc_mess ?>);
                                         audio_play(<?php echo $enable_ctrlc_audio?>);
                                         return false;
-                                    }
-                                <?php else: ?>
-                                    show_tooltip(<?php echo $enable_ctrlc_mess ?>);
-                                    audio_play(<?php echo $enable_ctrlc_audio?>);
-                                    return false;
-                                <?php endif; ?>
-                            }
-    						<?php endif; ?>
+                                    <?php endif; ?>
+                                }
+        						<?php endif; ?>
 
-    						<?php if($enable_ctrlv) : ?>
-                            if ((event.keyCode === 86 && event.ctrlKey)) {
-                                <?php if($exclude_inp_textarea) : ?>
-                                    if (!(event.target.nodeName == 'INPUT' || event.target.nodeName == 'TEXTAREA')) {
+        						<?php if($enable_ctrlv) : ?>
+                                if ((event.keyCode === 86 && event.ctrlKey)) {
+                                    <?php if($exclude_inp_textarea) : ?>
+                                        if (!(event.target.nodeName == 'INPUT' || event.target.nodeName == 'TEXTAREA')) {
+                                            show_tooltip(<?php echo $enable_ctrlv_mess ?>);
+                                            audio_play(<?php echo $enable_ctrlv_audio?>);
+                                            return false;
+                                         }
+                                    <?php else: ?>
                                         show_tooltip(<?php echo $enable_ctrlv_mess ?>);
                                         audio_play(<?php echo $enable_ctrlv_audio?>);
                                         return false;
-                                     }
-                                <?php else: ?>
-                                    show_tooltip(<?php echo $enable_ctrlv_mess ?>);
-                                    audio_play(<?php echo $enable_ctrlv_audio?>);
-                                    return false;
-                                <?php endif; ?>
-                            }
-    						<?php endif; ?>
+                                    <?php endif; ?>
+                                }
+        						<?php endif; ?>
 
-    						<?php if($enable_ctrlx) : ?>
-                            if ((event.keyCode === 88 && event.ctrlKey)) {
-                                <?php if($exclude_inp_textarea) : ?>
-                                    if (!(event.target.nodeName == 'INPUT' || event.target.nodeName == 'TEXTAREA')) {
+        						<?php if($enable_ctrlx) : ?>
+                                if ((event.keyCode === 88 && event.ctrlKey)) {
+                                    <?php if($exclude_inp_textarea) : ?>
+                                        if (!(event.target.nodeName == 'INPUT' || event.target.nodeName == 'TEXTAREA')) {
+                                            show_tooltip(<?php echo $enable_ctrlx_mess ?> );
+                                            audio_play(<?php echo $enable_ctrlx_audio?>);
+                                            return false;
+                                        }
+                                    <?php else: ?>
                                         show_tooltip(<?php echo $enable_ctrlx_mess ?> );
                                         audio_play(<?php echo $enable_ctrlx_audio?>);
                                         return false;
-                                    }
-                                <?php else: ?>
-                                    show_tooltip(<?php echo $enable_ctrlx_mess ?> );
-                                    audio_play(<?php echo $enable_ctrlx_audio?>);
+                                    <?php endif; ?>
+                                }
+        						<?php endif; ?>
+
+        						<?php if($enable_ctrlu) : ?>
+                                if ((event.keyCode === 85 && event.ctrlKey)) {
+                                    show_tooltip(<?php echo $enable_ctrlu_mess ?> );
+                                    audio_play(<?php echo $enable_ctrlu_audio?>);
                                     return false;
+                                }
+        						<?php endif; ?>
+
+        						<?php if($enable_ctrlf) : ?>
+                                if ((event.keyCode === 70 && event.ctrlKey) || (event.keyCode === 71 && event.ctrlKey)) {
+                                    show_tooltip(<?php echo $enable_ctrlf_mess ?> );
+                                    audio_play(<?php echo $enable_ctrlf_audio?>);
+                                    return false;
+                                }
+        						<?php endif; ?>
+
+        						<?php if($enable_ctrlp) : ?>
+                                if ((event.keyCode === 80 && event.ctrlKey)) {
+                                    show_tooltip(<?php echo $enable_ctrlp_mess ?> );
+                                    audio_play(<?php echo $enable_ctrlp_audio?>);
+                                    return false;
+                                }
+        						<?php endif; ?>
+
+                                <?php if($enable_ctrlh) : ?>
+                                if ((event.keyCode === 72 && event.ctrlKey)) {
+                                    show_tooltip(<?php echo $enable_ctrlh_mess ?> );
+                                    audio_play(<?php echo $enable_ctrlh_audio?>);
+                                    return false;
+                                }
                                 <?php endif; ?>
-                            }
-    						<?php endif; ?>
 
-    						<?php if($enable_ctrlu) : ?>
-                            if ((event.keyCode === 85 && event.ctrlKey)) {
-                                show_tooltip(<?php echo $enable_ctrlu_mess ?> );
-                                audio_play(<?php echo $enable_ctrlu_audio?>);
-                                return false;
-                            }
-    						<?php endif; ?>
-
-    						<?php if($enable_ctrlf) : ?>
-                            if ((event.keyCode === 70 && event.ctrlKey) || (event.keyCode === 71 && event.ctrlKey)) {
-                                show_tooltip(<?php echo $enable_ctrlf_mess ?> );
-                                audio_play(<?php echo $enable_ctrlf_audio?>);
-                                return false;
-                            }
-    						<?php endif; ?>
-
-    						<?php if($enable_ctrlp) : ?>
-                            if ((event.keyCode === 80 && event.ctrlKey)) {
-                                show_tooltip(<?php echo $enable_ctrlp_mess ?> );
-                                audio_play(<?php echo $enable_ctrlp_audio?>);
-                                return false;
-                            }
-    						<?php endif; ?>
-
-                            <?php if($enable_ctrlh) : ?>
-                            if ((event.keyCode === 72 && event.ctrlKey)) {
-                                show_tooltip(<?php echo $enable_ctrlh_mess ?> );
-                                audio_play(<?php echo $enable_ctrlh_audio?>);
-                                return false;
-                            }
-                            <?php endif; ?>
-
-                            <?php if($enable_ctrll) : ?>
-                            if ((event.keyCode === 76 && event.ctrlKey)) {
-                                show_tooltip(<?php echo $enable_ctrll_mess ?> );
-                                audio_play(<?php echo $enable_ctrll_audio?>);
-                                return false;
-                            }
-                            <?php endif; ?>
-
-                            <?php if($enable_ctrlk) : ?>
-                            if ((event.keyCode === 75 && event.ctrlKey)) {
-                                show_tooltip(<?php echo $enable_ctrlk_mess ?> );
-                                audio_play(<?php echo $enable_ctrlk_audio?>);
-                                return false;
-                            }
-                            <?php endif; ?>
-
-                            <?php if($enable_f6) : ?>
-                            if (event.keyCode === 117 || (event.keyCode === 117 && event.shiftKey)) {
-                                show_tooltip(<?php echo $enable_f6_mess ?> );
-                                audio_play(<?php echo $enable_f6_audio?>);
-                                return false;
-                            }
-                            <?php endif; ?>
-
-                            <?php if($enable_altd) : ?>
-                            if (event.keyCode === 68 && event.altKey) {
-                                show_tooltip(<?php echo $enable_altd_mess ?> );
-                                audio_play(<?php echo $enable_altd_audio?>);
-                                return false;
-                            }
-                            <?php endif; ?>
-
-                            <?php if($enable_ctrle) : ?>
-                            if (event.keyCode === 69 && event.ctrlKey) {
-                                show_tooltip(<?php echo $enable_ctrle_mess ?> );
-                                audio_play(<?php echo $enable_ctrle_audio?>);
-                                return false;
-                            }
-                            <?php endif; ?>
-
-    						<?php if($enable_f12) : ?>
-                            if (event.keyCode === 123 || (event.keyCode === 123 && event.shiftKey)) {
-                                show_tooltip(<?php echo $enable_f12_mess ?>);
-                                audio_play(<?php echo $enable_f12_audio?>);
-                                return false;
-                            }
-    						<?php endif; ?>
-                        } else if (BrowserDetect.OS === 'Linux') {
-    						<?php if($enable_developer_tools) : ?>
-                            if (isChrome) {
-                                if (
-                                    (
-                                        (event.ctrlKey && event.shiftKey) &&
-                                        (event.keyCode === 73 ||
-                                            event.keyCode === 74 ||
-                                            event.keyCode === 67
-                                        )
-                                    ) ||
-                                    (event.ctrlKey && event.keyCode === 85)
-                                ) {
-                                    show_tooltip(<?php echo $enable_developer_tools_mess ?>);
-                                    audio_play(<?php echo $enable_developer_tools_audio?>);
+                                <?php if($enable_ctrll) : ?>
+                                if ((event.keyCode === 76 && event.ctrlKey)) {
+                                    show_tooltip(<?php echo $enable_ctrll_mess ?> );
+                                    audio_play(<?php echo $enable_ctrll_audio?>);
                                     return false;
                                 }
-                            }
-                            if (isFirefox) {
-                                if (((event.ctrlKey && event.shiftKey) && (event.keyCode === 73 || event.keyCode === 74 || event.keyCode === 67 || event.keyCode === 75 || event.keyCode === 69)) || event.keyCode === 118 || event.keyCode === 116 || (event.keyCode === 112 && event.shiftKey) || (event.keyCode === 115 && event.shiftKey) || (event.keyCode === 118 && event.shiftKey) || (event.keyCode === 120 && event.shiftKey) || (event.keyCode === 85 && event.ctrlKey)) {
-                                    show_tooltip(<?php echo $enable_developer_tools_mess ?>);
-                                    audio_play(<?php echo $enable_developer_tools_audio?>);
+                                <?php endif; ?>
+
+                                <?php if($enable_ctrlk) : ?>
+                                if ((event.keyCode === 75 && event.ctrlKey)) {
+                                    show_tooltip(<?php echo $enable_ctrlk_mess ?> );
+                                    audio_play(<?php echo $enable_ctrlk_audio?>);
                                     return false;
                                 }
-                            }
-                            if (isOpera) {
-                                if (((event.ctrlKey && event.shiftKey) && (event.keyCode === 73 || event.keyCode === 74 || event.keyCode === 67 || event.keyCode === 88 || event.keyCode === 69)) || (event.ctrlKey && event.keyCode === 85)) {
-                                    show_tooltip(<?php echo $enable_developer_tools_mess ?>);
-                                    audio_play(<?php echo $enable_developer_tools_audio?>);
+                                <?php endif; ?>
+
+                                <?php if($enable_f6) : ?>
+                                if (event.keyCode === 117 || (event.keyCode === 117 && event.shiftKey)) {
+                                    show_tooltip(<?php echo $enable_f6_mess ?> );
+                                    audio_play(<?php echo $enable_f6_audio?>);
                                     return false;
                                 }
-                            }
-    						<?php endif; ?>
+                                <?php endif; ?>
 
-    						<?php if($enable_ctrls) : ?>
-                            if ((event.keyCode === 83 && event.ctrlKey)) {
-                                show_tooltip(<?php echo $enable_ctrls_mess ?>);
-                                audio_play(<?php echo $enable_ctrls_audio?>);
-                                return false;
-                            }
-    						<?php endif; ?>
+                                <?php if($enable_altd) : ?>
+                                if (event.keyCode === 68 && event.altKey) {
+                                    show_tooltip(<?php echo $enable_altd_mess ?> );
+                                    audio_play(<?php echo $enable_altd_audio?>);
+                                    return false;
+                                }
+                                <?php endif; ?>
 
-    						<?php if($enable_ctrla) : ?>
-                            if (event.keyCode === 65 && event.ctrlKey) {
-                                <?php if($exclude_inp_textarea) : ?>
-                                    if (!(event.target.nodeName == 'INPUT' || event.target.nodeName == 'TEXTAREA')) {
+                                <?php if($enable_ctrle) : ?>
+                                if (event.keyCode === 69 && event.ctrlKey) {
+                                    show_tooltip(<?php echo $enable_ctrle_mess ?> );
+                                    audio_play(<?php echo $enable_ctrle_audio?>);
+                                    return false;
+                                }
+                                <?php endif; ?>
+
+        						<?php if($enable_f12) : ?>
+                                if (event.keyCode === 123 || (event.keyCode === 123 && event.shiftKey)) {
+                                    show_tooltip(<?php echo $enable_f12_mess ?>);
+                                    audio_play(<?php echo $enable_f12_audio?>);
+                                    return false;
+                                }
+        						<?php endif; ?>
+                            } else if (BrowserDetect.OS === 'Linux') {
+        						<?php if($enable_developer_tools) : ?>
+                                if (isChrome) {
+                                    if (
+                                        (
+                                            (event.ctrlKey && event.shiftKey) &&
+                                            (event.keyCode === 73 ||
+                                                event.keyCode === 74 ||
+                                                event.keyCode === 67
+                                            )
+                                        ) ||
+                                        (event.ctrlKey && event.keyCode === 85)
+                                    ) {
+                                        show_tooltip(<?php echo $enable_developer_tools_mess ?>);
+                                        audio_play(<?php echo $enable_developer_tools_audio?>);
+                                        return false;
+                                    }
+                                }
+                                if (isFirefox) {
+                                    if (((event.ctrlKey && event.shiftKey) && (event.keyCode === 73 || event.keyCode === 74 || event.keyCode === 67 || event.keyCode === 75 || event.keyCode === 69)) || event.keyCode === 118 || event.keyCode === 116 || (event.keyCode === 112 && event.shiftKey) || (event.keyCode === 115 && event.shiftKey) || (event.keyCode === 118 && event.shiftKey) || (event.keyCode === 120 && event.shiftKey) || (event.keyCode === 85 && event.ctrlKey)) {
+                                        show_tooltip(<?php echo $enable_developer_tools_mess ?>);
+                                        audio_play(<?php echo $enable_developer_tools_audio?>);
+                                        return false;
+                                    }
+                                }
+                                if (isOpera) {
+                                    if (((event.ctrlKey && event.shiftKey) && (event.keyCode === 73 || event.keyCode === 74 || event.keyCode === 67 || event.keyCode === 88 || event.keyCode === 69)) || (event.ctrlKey && event.keyCode === 85)) {
+                                        show_tooltip(<?php echo $enable_developer_tools_mess ?>);
+                                        audio_play(<?php echo $enable_developer_tools_audio?>);
+                                        return false;
+                                    }
+                                }
+        						<?php endif; ?>
+
+        						<?php if($enable_ctrls) : ?>
+                                if ((event.keyCode === 83 && event.ctrlKey)) {
+                                    show_tooltip(<?php echo $enable_ctrls_mess ?>);
+                                    audio_play(<?php echo $enable_ctrls_audio?>);
+                                    return false;
+                                }
+        						<?php endif; ?>
+
+        						<?php if($enable_ctrla) : ?>
+                                if (event.keyCode === 65 && event.ctrlKey) {
+                                    <?php if($exclude_inp_textarea) : ?>
+                                        if (!(event.target.nodeName == 'INPUT' || event.target.nodeName == 'TEXTAREA')) {
+                                            show_tooltip(<?php echo $enable_ctrla_mess ?>);
+                                            audio_play(<?php echo $enable_ctrla_audio?>);
+                                            return false;
+                                        }
+                                    <?php else: ?>
                                         show_tooltip(<?php echo $enable_ctrla_mess ?>);
                                         audio_play(<?php echo $enable_ctrla_audio?>);
                                         return false;
-                                    }
-                                <?php else: ?>
-                                    show_tooltip(<?php echo $enable_ctrla_mess ?>);
-                                    audio_play(<?php echo $enable_ctrla_audio?>);
-                                    return false;
-                                <?php endif; ?>
-                            }
-    						<?php endif; ?>
+                                    <?php endif; ?>
+                                }
+        						<?php endif; ?>
 
-    						<?php if($enable_ctrlc) : ?>
-                            if (event.keyCode === 67 && event.ctrlKey && !event.shiftKey) {
-                                <?php if($exclude_inp_textarea) : ?>
-                                    if (!(event.target.nodeName == 'INPUT' || event.target.nodeName == 'TEXTAREA')) {
+        						<?php if($enable_ctrlc) : ?>
+                                if (event.keyCode === 67 && event.ctrlKey && !event.shiftKey) {
+                                    <?php if($exclude_inp_textarea) : ?>
+                                        if (!(event.target.nodeName == 'INPUT' || event.target.nodeName == 'TEXTAREA')) {
+                                            show_tooltip(<?php echo $enable_ctrlc_mess ?>);
+                                            audio_play(<?php echo $enable_ctrlc_audio?>);
+                                            return false;
+                                        }
+                                    <?php else: ?>
                                         show_tooltip(<?php echo $enable_ctrlc_mess ?>);
                                         audio_play(<?php echo $enable_ctrlc_audio?>);
                                         return false;
-                                    }
-                                <?php else: ?>
-                                    show_tooltip(<?php echo $enable_ctrlc_mess ?>);
-                                    audio_play(<?php echo $enable_ctrlc_audio?>);
-                                    return false;
-                                <?php endif; ?>
-                            }
-    						<?php endif; ?>
+                                    <?php endif; ?>
+                                }
+        						<?php endif; ?>
 
-    						<?php if($enable_ctrlv) : ?>
-                            if ((event.keyCode === 86 && event.ctrlKey)) {
-                                <?php if($exclude_inp_textarea) : ?>
-                                    if (!(event.target.nodeName == 'INPUT' || event.target.nodeName == 'TEXTAREA')) {
+        						<?php if($enable_ctrlv) : ?>
+                                if ((event.keyCode === 86 && event.ctrlKey)) {
+                                    <?php if($exclude_inp_textarea) : ?>
+                                        if (!(event.target.nodeName == 'INPUT' || event.target.nodeName == 'TEXTAREA')) {
+                                            show_tooltip(<?php echo $enable_ctrlv_mess ?>);
+                                            audio_play(<?php echo $enable_ctrlv_audio?>);
+                                            return false;
+                                        }
+                                    <?php else: ?>
                                         show_tooltip(<?php echo $enable_ctrlv_mess ?>);
                                         audio_play(<?php echo $enable_ctrlv_audio?>);
                                         return false;
-                                    }
-                                <?php else: ?>
-                                    show_tooltip(<?php echo $enable_ctrlv_mess ?>);
-                                    audio_play(<?php echo $enable_ctrlv_audio?>);
-                                    return false;
-                                <?php endif; ?>
-                            }
-    						<?php endif; ?>
+                                    <?php endif; ?>
+                                }
+        						<?php endif; ?>
 
-    						<?php if($enable_ctrlx) : ?>
-                            if ((event.keyCode === 88 && event.ctrlKey)) {
-                                <?php if($exclude_inp_textarea) : ?>
-                                    if (!(event.target.nodeName == 'INPUT' || event.target.nodeName == 'TEXTAREA')) {
+        						<?php if($enable_ctrlx) : ?>
+                                if ((event.keyCode === 88 && event.ctrlKey)) {
+                                    <?php if($exclude_inp_textarea) : ?>
+                                        if (!(event.target.nodeName == 'INPUT' || event.target.nodeName == 'TEXTAREA')) {
+                                            show_tooltip(<?php echo $enable_ctrlx_mess ?>);
+                                            audio_play(<?php echo $enable_ctrlx_audio?>);
+                                            return false;
+                                        }
+                                    <?php else: ?>
                                         show_tooltip(<?php echo $enable_ctrlx_mess ?>);
                                         audio_play(<?php echo $enable_ctrlx_audio?>);
                                         return false;
-                                    }
-                                <?php else: ?>
-                                    show_tooltip(<?php echo $enable_ctrlx_mess ?>);
-                                    audio_play(<?php echo $enable_ctrlx_audio?>);
-                                    return false;
-                                <?php endif; ?>
-                            }
-    						<?php endif; ?>
+                                    <?php endif; ?>
+                                }
+        						<?php endif; ?>
 
-    						<?php if($enable_ctrlu) : ?>
-                            if ((event.keyCode === 85 && event.ctrlKey)) {
-                                show_tooltip(<?php echo $enable_ctrlu_mess ?> );
-                                audio_play(<?php echo $enable_ctrlu_audio?>);
-                                return false;
-                            }
-    						<?php endif; ?>
-
-    						<?php if($enable_ctrlf) : ?>
-                            if ((event.keyCode === 70 && event.ctrlKey) || (event.keyCode === 71 && event.ctrlKey)) {
-                                show_tooltip(<?php echo $enable_ctrlf_mess ?> );
-                                audio_play(<?php echo $enable_ctrlf_audio?>);
-                                return false;
-                            }
-    						<?php endif; ?>
-
-    						<?php if($enable_ctrlp) : ?>
-                            if ((event.keyCode === 80 && event.ctrlKey)) {
-                                show_tooltip(<?php echo $enable_ctrlp_mess ?> );
-                                audio_play(<?php echo $enable_ctrlp_audio?>);
-                                return false;
-                            }
-    						<?php endif; ?>
-
-                            <?php if($enable_ctrlh) : ?>
-                            if ((event.keyCode === 72 && event.ctrlKey)) {
-                                show_tooltip(<?php echo $enable_ctrlh_mess ?> );
-                                audio_play(<?php echo $enable_ctrlh_audio?>);
-                                return false;
-                            }
-                            <?php endif; ?>
-
-                            <?php if($enable_ctrll) : ?>
-                            if ((event.keyCode === 76 && event.ctrlKey)) {
-                                show_tooltip(<?php echo $enable_ctrll_mess ?> );
-                                audio_play(<?php echo $enable_ctrll_audio?>);
-                                return false;
-                            }
-                            <?php endif; ?>
-
-                            <?php if($enable_ctrlk) : ?>
-                            if ((event.keyCode === 75 && event.ctrlKey)) {
-                                show_tooltip(<?php echo $enable_ctrlk_mess ?> );
-                                audio_play(<?php echo $enable_ctrlk_audio?>);
-                                return false;
-                            }
-                            <?php endif; ?>
-
-                            <?php if($enable_f6) : ?>
-                            if (event.keyCode === 117 || (event.keyCode === 117 && event.shiftKey)) {
-                                show_tooltip(<?php echo $enable_f6_mess ?> );
-                                audio_play(<?php echo $enable_f6_audio?>);
-                                return false;
-                            }
-                            <?php endif; ?>
-
-                            <?php if($enable_altd) : ?>
-                            if (event.keyCode === 68 && event.altKey) {
-                                show_tooltip(<?php echo $enable_altd_mess ?> );
-                                audio_play(<?php echo $enable_altd_audio?>);
-                                return false;
-                            }
-                            <?php endif; ?>
-
-                            <?php if($enable_ctrle) : ?>
-                            if (event.keyCode === 69 && event.ctrlKey) {
-                                show_tooltip(<?php echo $enable_ctrle_mess ?> );
-                                audio_play(<?php echo $enable_ctrle_audio?>);
-                                return false;
-                            }
-                            <?php endif; ?>
-
-    						<?php if($enable_f12) : ?>
-                            if (event.keyCode === 123 || (event.keyCode === 123 && event.shiftKey)) {
-                                show_tooltip(<?php echo $enable_f12_mess ?>);
-                                audio_play(<?php echo $enable_f12_audio?>);
-                                return false;
-                            }
-    						<?php endif; ?>
-                        } else if (BrowserDetect.OS === 'Mac') {
-    						<?php if($enable_developer_tools) : ?>
-                            if (isChrome || isSafari || isOpera || isFirefox) {
-                                if (event.metaKey && (
-                                    event.keyCode === 73 ||
-                                    event.keyCode === 74 ||
-                                    event.keyCode === 69 ||
-                                    event.keyCode === 75)) {
-                                    show_tooltip(<?php echo $enable_developer_tools_mess ?>);
-                                    audio_play(<?php echo $enable_developer_tools_audio?>);
+        						<?php if($enable_ctrlu) : ?>
+                                if ((event.keyCode === 85 && event.ctrlKey)) {
+                                    show_tooltip(<?php echo $enable_ctrlu_mess ?> );
+                                    audio_play(<?php echo $enable_ctrlu_audio?>);
                                     return false;
                                 }
-                            }
-    						<?php endif; ?>
+        						<?php endif; ?>
 
-    						<?php if($enable_ctrls) : ?>
-                            if ((event.keyCode === 83 && event.metaKey)) {
-                                show_tooltip(<?php echo $enable_ctrls_mess ?>);
-                                audio_play(<?php echo $enable_ctrls_audio?>);
-                                return false;
-                            }
-    						<?php endif; ?>
+        						<?php if($enable_ctrlf) : ?>
+                                if ((event.keyCode === 70 && event.ctrlKey) || (event.keyCode === 71 && event.ctrlKey)) {
+                                    show_tooltip(<?php echo $enable_ctrlf_mess ?> );
+                                    audio_play(<?php echo $enable_ctrlf_audio?>);
+                                    return false;
+                                }
+        						<?php endif; ?>
 
-    						<?php if($enable_ctrla) : ?>
-                            if ((event.keyCode === 65 && event.metaKey)) {
-                                <?php if($exclude_inp_textarea) : ?>
-                                    if (!(event.target.nodeName == 'INPUT' || event.target.nodeName == 'TEXTAREA')) {
+        						<?php if($enable_ctrlp) : ?>
+                                if ((event.keyCode === 80 && event.ctrlKey)) {
+                                    show_tooltip(<?php echo $enable_ctrlp_mess ?> );
+                                    audio_play(<?php echo $enable_ctrlp_audio?>);
+                                    return false;
+                                }
+        						<?php endif; ?>
+
+                                <?php if($enable_ctrlh) : ?>
+                                if ((event.keyCode === 72 && event.ctrlKey)) {
+                                    show_tooltip(<?php echo $enable_ctrlh_mess ?> );
+                                    audio_play(<?php echo $enable_ctrlh_audio?>);
+                                    return false;
+                                }
+                                <?php endif; ?>
+
+                                <?php if($enable_ctrll) : ?>
+                                if ((event.keyCode === 76 && event.ctrlKey)) {
+                                    show_tooltip(<?php echo $enable_ctrll_mess ?> );
+                                    audio_play(<?php echo $enable_ctrll_audio?>);
+                                    return false;
+                                }
+                                <?php endif; ?>
+
+                                <?php if($enable_ctrlk) : ?>
+                                if ((event.keyCode === 75 && event.ctrlKey)) {
+                                    show_tooltip(<?php echo $enable_ctrlk_mess ?> );
+                                    audio_play(<?php echo $enable_ctrlk_audio?>);
+                                    return false;
+                                }
+                                <?php endif; ?>
+
+                                <?php if($enable_f6) : ?>
+                                if (event.keyCode === 117 || (event.keyCode === 117 && event.shiftKey)) {
+                                    show_tooltip(<?php echo $enable_f6_mess ?> );
+                                    audio_play(<?php echo $enable_f6_audio?>);
+                                    return false;
+                                }
+                                <?php endif; ?>
+
+                                <?php if($enable_altd) : ?>
+                                if (event.keyCode === 68 && event.altKey) {
+                                    show_tooltip(<?php echo $enable_altd_mess ?> );
+                                    audio_play(<?php echo $enable_altd_audio?>);
+                                    return false;
+                                }
+                                <?php endif; ?>
+
+                                <?php if($enable_ctrle) : ?>
+                                if (event.keyCode === 69 && event.ctrlKey) {
+                                    show_tooltip(<?php echo $enable_ctrle_mess ?> );
+                                    audio_play(<?php echo $enable_ctrle_audio?>);
+                                    return false;
+                                }
+                                <?php endif; ?>
+
+        						<?php if($enable_f12) : ?>
+                                if (event.keyCode === 123 || (event.keyCode === 123 && event.shiftKey)) {
+                                    show_tooltip(<?php echo $enable_f12_mess ?>);
+                                    audio_play(<?php echo $enable_f12_audio?>);
+                                    return false;
+                                }
+        						<?php endif; ?>
+                            } else if (BrowserDetect.OS === 'Mac') {
+        						<?php if($enable_developer_tools) : ?>
+                                if (isChrome || isSafari || isOpera || isFirefox) {
+                                    if (event.metaKey && (
+                                        event.keyCode === 73 ||
+                                        event.keyCode === 74 ||
+                                        event.keyCode === 69 ||
+                                        event.keyCode === 75)) {
+                                        show_tooltip(<?php echo $enable_developer_tools_mess ?>);
+                                        audio_play(<?php echo $enable_developer_tools_audio?>);
+                                        return false;
+                                    }
+                                }
+        						<?php endif; ?>
+
+        						<?php if($enable_ctrls) : ?>
+                                if ((event.keyCode === 83 && event.metaKey)) {
+                                    show_tooltip(<?php echo $enable_ctrls_mess ?>);
+                                    audio_play(<?php echo $enable_ctrls_audio?>);
+                                    return false;
+                                }
+        						<?php endif; ?>
+
+        						<?php if($enable_ctrla) : ?>
+                                if ((event.keyCode === 65 && event.metaKey)) {
+                                    <?php if($exclude_inp_textarea) : ?>
+                                        if (!(event.target.nodeName == 'INPUT' || event.target.nodeName == 'TEXTAREA')) {
+                                            show_tooltip(<?php echo $enable_ctrla_mess ?>);
+                                            audio_play(<?php echo $enable_ctrla_audio?>);
+                                            return false;
+                                        }
+                                    <?php else: ?>
                                         show_tooltip(<?php echo $enable_ctrla_mess ?>);
                                         audio_play(<?php echo $enable_ctrla_audio?>);
                                         return false;
-                                    }
-                                <?php else: ?>
-                                    show_tooltip(<?php echo $enable_ctrla_mess ?>);
-                                    audio_play(<?php echo $enable_ctrla_audio?>);
-                                    return false;
-                                <?php endif; ?>
-                            }
-    						<?php endif; ?>
+                                    <?php endif; ?>
+                                }
+        						<?php endif; ?>
 
-    						<?php if($enable_ctrlc) : ?>
-                            if ((event.keyCode === 67 && event.metaKey)) {
-                                <?php if($exclude_inp_textarea) : ?>
-                                    if (!(event.target.nodeName == 'INPUT' || event.target.nodeName == 'TEXTAREA')) {
+        						<?php if($enable_ctrlc) : ?>
+                                if ((event.keyCode === 67 && event.metaKey)) {
+                                    <?php if($exclude_inp_textarea) : ?>
+                                        if (!(event.target.nodeName == 'INPUT' || event.target.nodeName == 'TEXTAREA')) {
+                                            show_tooltip(<?php echo $enable_ctrlc_mess ?>);
+                                            audio_play(<?php echo $enable_ctrlc_audio?>);
+                                            return false;
+                                        }
+                                    <?php else: ?>
                                         show_tooltip(<?php echo $enable_ctrlc_mess ?>);
                                         audio_play(<?php echo $enable_ctrlc_audio?>);
                                         return false;
-                                    }
-                                <?php else: ?>
-                                    show_tooltip(<?php echo $enable_ctrlc_mess ?>);
-                                    audio_play(<?php echo $enable_ctrlc_audio?>);
-                                    return false;
-                                <?php endif; ?>
-                            }
-    						<?php endif; ?>
+                                    <?php endif; ?>
+                                }
+        						<?php endif; ?>
 
-    						<?php if($enable_ctrlv) : ?>
-                            if ((event.keyCode === 86 && event.metaKey)) {
-                                <?php if($exclude_inp_textarea) : ?>
-                                    if (!(event.target.nodeName == 'INPUT' || event.target.nodeName == 'TEXTAREA')) {
+        						<?php if($enable_ctrlv) : ?>
+                                if ((event.keyCode === 86 && event.metaKey)) {
+                                    <?php if($exclude_inp_textarea) : ?>
+                                        if (!(event.target.nodeName == 'INPUT' || event.target.nodeName == 'TEXTAREA')) {
+                                            show_tooltip(<?php echo $enable_ctrlv_mess ?>);
+                                            audio_play(<?php echo $enable_ctrlv_audio?>);
+                                            return false;
+                                        }
+                                    <?php else: ?>
                                         show_tooltip(<?php echo $enable_ctrlv_mess ?>);
                                         audio_play(<?php echo $enable_ctrlv_audio?>);
                                         return false;
-                                    }
-                                <?php else: ?>
-                                    show_tooltip(<?php echo $enable_ctrlv_mess ?>);
-                                    audio_play(<?php echo $enable_ctrlv_audio?>);
-                                    return false;
-                                <?php endif; ?>
-                            }
-    						<?php endif; ?>
+                                    <?php endif; ?>
+                                }
+        						<?php endif; ?>
 
-    						<?php if($enable_ctrlx) : ?>
-                            if ((event.keyCode === 88 && event.metaKey)) {
-                                <?php if($exclude_inp_textarea) : ?>
-                                    if (!(event.target.nodeName == 'INPUT' || event.target.nodeName == 'TEXTAREA')) {
+        						<?php if($enable_ctrlx) : ?>
+                                if ((event.keyCode === 88 && event.metaKey)) {
+                                    <?php if($exclude_inp_textarea) : ?>
+                                        if (!(event.target.nodeName == 'INPUT' || event.target.nodeName == 'TEXTAREA')) {
+                                            show_tooltip(<?php echo $enable_ctrlx_mess ?>);
+                                            audio_play(<?php echo $enable_ctrlx_audio?>);
+                                            return false;
+                                        }
+                                    <?php else: ?>
                                         show_tooltip(<?php echo $enable_ctrlx_mess ?>);
                                         audio_play(<?php echo $enable_ctrlx_audio?>);
                                         return false;
-                                    }
-                                <?php else: ?>
-                                    show_tooltip(<?php echo $enable_ctrlx_mess ?>);
-                                    audio_play(<?php echo $enable_ctrlx_audio?>);
+                                    <?php endif; ?>
+                                }
+        						<?php endif; ?>
+
+        						<?php if($enable_ctrlu) : ?>
+                                if ((event.keyCode === 85 && event.metaKey)) {
+                                    show_tooltip(<?php echo $enable_ctrlu_mess ?> );
+                                    audio_play(<?php echo $enable_ctrlu_audio?>);
                                     return false;
+                                }
+        						<?php endif; ?>
+
+        						<?php if($enable_ctrlf) : ?>
+                                if ((event.keyCode === 70 && event.metaKey) || (event.keyCode === 71 && event.metaKey)) {
+                                    show_tooltip(<?php echo $enable_ctrlf_mess ?> );
+                                    audio_play(<?php echo $enable_ctrlf_audio?>);
+                                    return false;
+                                }
+        						<?php endif; ?>
+
+        						<?php if($enable_ctrlp) : ?>
+                                if ((event.keyCode === 80 && event.metaKey)) {
+                                    show_tooltip(<?php echo $enable_ctrlp_mess ?> );
+                                    audio_play(<?php echo $enable_ctrlp_audio?>);
+                                    return false;
+                                }
+        						<?php endif; ?>
+
+                                <?php if($enable_ctrlh) : ?>
+                                if ((event.keyCode === 72 && event.metaKey)) {
+                                    show_tooltip(<?php echo $enable_ctrlh_mess ?> );
+                                    audio_play(<?php echo $enable_ctrlh_audio?>);
+                                    return false;
+                                }
                                 <?php endif; ?>
-                            }
-    						<?php endif; ?>
 
-    						<?php if($enable_ctrlu) : ?>
-                            if ((event.keyCode === 85 && event.metaKey)) {
-                                show_tooltip(<?php echo $enable_ctrlu_mess ?> );
-                                audio_play(<?php echo $enable_ctrlu_audio?>);
-                                return false;
-                            }
-    						<?php endif; ?>
+                                <?php if($enable_ctrll) : ?>
+                                if ((event.keyCode === 76 && event.metaKey)) {
+                                    show_tooltip(<?php echo $enable_ctrll_mess ?> );
+                                    audio_play(<?php echo $enable_ctrll_audio?>);
+                                    return false;
+                                }
+                                <?php endif; ?>
 
-    						<?php if($enable_ctrlf) : ?>
-                            if ((event.keyCode === 70 && event.metaKey) || (event.keyCode === 71 && event.metaKey)) {
-                                show_tooltip(<?php echo $enable_ctrlf_mess ?> );
-                                audio_play(<?php echo $enable_ctrlf_audio?>);
-                                return false;
-                            }
-    						<?php endif; ?>
+                                <?php if($enable_ctrlk) : ?>
+                                if ((event.keyCode === 75 && event.metaKey)) {
+                                    show_tooltip(<?php echo $enable_ctrlk_mess ?> );
+                                    audio_play(<?php echo $enable_ctrlk_audio?>);
+                                    return false;
+                                }
+                                <?php endif; ?>
 
-    						<?php if($enable_ctrlp) : ?>
-                            if ((event.keyCode === 80 && event.metaKey)) {
-                                show_tooltip(<?php echo $enable_ctrlp_mess ?> );
-                                audio_play(<?php echo $enable_ctrlp_audio?>);
-                                return false;
-                            }
-    						<?php endif; ?>
+                                <?php if($enable_f6) : ?>
+                                if (event.keyCode === 117) {
+                                    show_tooltip(<?php echo $enable_f6_mess ?> );
+                                    audio_play(<?php echo $enable_f6_audio?>);
+                                    return false;
+                                }
+                                <?php endif; ?>
 
-                            <?php if($enable_ctrlh) : ?>
-                            if ((event.keyCode === 72 && event.metaKey)) {
-                                show_tooltip(<?php echo $enable_ctrlh_mess ?> );
-                                audio_play(<?php echo $enable_ctrlh_audio?>);
-                                return false;
-                            }
-                            <?php endif; ?>
+                                <?php if($enable_altd) : ?>
+                                if (event.keyCode === 68) {
+                                    show_tooltip(<?php echo $enable_altd_mess ?> );
+                                    audio_play(<?php echo $enable_altd_audio?>);
+                                    return false;
+                                }
+                                <?php endif; ?>
 
-                            <?php if($enable_ctrll) : ?>
-                            if ((event.keyCode === 76 && event.metaKey)) {
-                                show_tooltip(<?php echo $enable_ctrll_mess ?> );
-                                audio_play(<?php echo $enable_ctrll_audio?>);
-                                return false;
-                            }
-                            <?php endif; ?>
+                                <?php if($enable_ctrle) : ?>
+                                if (event.keyCode === 69 && event.metaKey) {
+                                    show_tooltip(<?php echo $enable_ctrle_mess ?> );
+                                    audio_play(<?php echo $enable_ctrle_audio?>);
+                                    return false;
+                                }
+                                <?php endif; ?>
 
-                            <?php if($enable_ctrlk) : ?>
-                            if ((event.keyCode === 75 && event.metaKey)) {
-                                show_tooltip(<?php echo $enable_ctrlk_mess ?> );
-                                audio_play(<?php echo $enable_ctrlk_audio?>);
-                                return false;
+        						<?php if($enable_f12) : ?>
+                                if (event.keyCode === 123) {
+                                    show_tooltip(<?php echo $enable_f12_mess ?>);
+                                    audio_play(<?php echo $enable_f12_audio?>);
+                                    return false;
+                                }
+        						<?php endif; ?>
                             }
-                            <?php endif; ?>
-
-                            <?php if($enable_f6) : ?>
-                            if (event.keyCode === 117) {
-                                show_tooltip(<?php echo $enable_f6_mess ?> );
-                                audio_play(<?php echo $enable_f6_audio?>);
-                                return false;
-                            }
-                            <?php endif; ?>
-
-                            <?php if($enable_altd) : ?>
-                            if (event.keyCode === 68) {
-                                show_tooltip(<?php echo $enable_altd_mess ?> );
-                                audio_play(<?php echo $enable_altd_audio?>);
-                                return false;
-                            }
-                            <?php endif; ?>
-
-                            <?php if($enable_ctrle) : ?>
-                            if (event.keyCode === 69 && event.metaKey) {
-                                show_tooltip(<?php echo $enable_ctrle_mess ?> );
-                                audio_play(<?php echo $enable_ctrle_audio?>);
-                                return false;
-                            }
-                            <?php endif; ?>
-
-    						<?php if($enable_f12) : ?>
-                            if (event.keyCode === 123) {
-                                show_tooltip(<?php echo $enable_f12_mess ?>);
-                                audio_play(<?php echo $enable_f12_audio?>);
-                                return false;
-                            }
-    						<?php endif; ?>
                         }
                     });
 
@@ -860,7 +882,6 @@ if (!isset($_GET['elementor-preview'])): ?>
 
                     var msg_count = 1; 
                     function show_tooltip(mess) {
-                        
                         if (mess && msg_count == 1) {
                             if (tooltipClass == 'mouse_first_pos') {
                                 if ($('#ays_tooltip2').length > 0) {

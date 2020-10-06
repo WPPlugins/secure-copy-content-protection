@@ -45,6 +45,8 @@ $bg_image_text = __('Add Image', $this->plugin_name);
 // Custom class for tooltip container
 $custom_class = (isset($data["styles"]['ays_sccp_custom_class']) && $data["styles"]['ays_sccp_custom_class'] != "") ? $data["styles"]['ays_sccp_custom_class'] : '';
 
+$exclude_css_selectors = (isset($data["styles"]['exclude_css_selectors']) && $data["styles"]['exclude_css_selectors'] != "") ? $data["styles"]['exclude_css_selectors'] : '';
+
 $boxshadow_color = (isset($data["styles"]['boxshadow_color']) && $data["styles"]['boxshadow_color'] != "") ? $data["styles"]['boxshadow_color'] : 'rgba(0,0,0,0)';
 
 $bc_header_text = isset($data["options"]["bc_header_text"]) && !empty($data["options"]["bc_header_text"]) ? stripslashes($data["options"]["bc_header_text"]) : __('You need to Enter right password', $this->plugin_name);
@@ -223,6 +225,26 @@ $disable_js_msg = isset($data["options"]["disable_js_msg"]) && !empty($data["opt
                                        value="true">
                             </div>
                             <div class="col-sm-5"></div>
+                        </div>
+                        <hr>
+                        <div class="copy_protection_container form-group row">
+                            <div class="col-sm-4">
+                                <label for="sccp_exclude_css_selector"><?= __("Exclude certain CSS selector", $this->plugin_name); ?></label>
+                                <a class="ays_help" data-toggle="tooltip"
+                                   title="<?= __('Add your preferred CSS selector(s) and they will not be protected by the plugin.', $this->plugin_name) ?>">
+                                    <i class="ays_fa ays_fa_info_circle"></i>
+                                </a>
+                            </div>
+                            <div class="col-sm-1">
+                                <input type="checkbox" class="modern-checkbox-options sccp_exclude_css_selector"
+                                       id="sccp_exclude_css_selector"
+                                       name="sccp_exclude_css_selector" <?= isset($data["options"]["exclude_css_selector"]) ? $data["options"]["exclude_css_selector"] : ''; ?>
+                                       value="true">
+                            </div>
+                            <div class="col-sm-7 if-ays-sccp-hide-css-input" <?php echo isset($data["options"]["exclude_css_selector"]) ? '' : 'style="display: none;"'; ?>>                                
+                                <input type="text" class="ays-text-input" name="ays_sccp_exclude_css_selectors" id="ays_sccp_exclude_css_selectors" placeholder=".myClass, #myId, .myAnotherClass, ..." value="<?php echo $exclude_css_selectors; ?>">
+                                
+                            </div>
                         </div>
                         <hr>
                         <div class="sccp_pro " title="<?= __('This feature will available in PRO version', $this->plugin_name); ?>">
