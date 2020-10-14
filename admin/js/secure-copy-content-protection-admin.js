@@ -106,6 +106,27 @@
             });
         });
 
+        $(document).find('.sccp_results_export-action').on('click', function(e) {
+            e.preventDefault();
+            let action = 'ays_sccp_results_export_file';
+
+            $.post({
+                url: sccp.ajax,
+                dataType: 'json',
+                data: { 
+                    action
+                },
+                success: function(response) {
+                    if (response.status) {
+                        $('#download').attr({
+                            'href': response.file,
+                            'download': "exported_sccp.csv",
+                        })[0].click();
+                    }
+                }
+            });
+        });
+
         var unread_result_parent = $(document).find(".unread-result").parent().parent();
 
         if (unread_result_parent != undefined) {

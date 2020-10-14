@@ -186,7 +186,7 @@ class Secure_Copy_Content_Protection_Admin {
 		wp_enqueue_script( $this->plugin_name."-jquery.datetimepicker.js", plugin_dir_url( __FILE__ ) . 'js/jquery-ui-timepicker-addon.js', array( 'jquery' ), $this->version, true );
 		wp_enqueue_script($this->plugin_name, plugin_dir_url(__FILE__) . 'js/secure-copy-content-protection-admin.js', array('jquery', 'wp-color-picker'), $this->version, true);
 		wp_localize_script($this->plugin_name, 'sccp', array(
-			'ajax'           	=> admin_url('admin-ajax.  '),
+			'ajax'           	=> admin_url('admin-ajax.php'),
 			'loader_message' 	=> __('Just a moment...', $this->plugin_name),
 			'loader_url'     	=> SCCP_ADMIN_URL . '/images/rocket.svg',
 			'bc_user_role'    	=> $ays_users_roles,
@@ -263,6 +263,47 @@ class Secure_Copy_Content_Protection_Admin {
 			array($this, 'display_plugin_sccp_pro_features_page')
 		);
 	}
+
+	public function ays_sccp_results_export_file(){
+    	global $wpdb;
+		error_reporting(0);
+    	$url = plugin_dir_url(__FILE__) . "partials/results/";
+    	$path = plugin_dir_path(__FILE__) . "partials/results/";
+
+		$sql                = "SELECT subscribe_id, subscribe_email, user_ip, vote_date, user_id, user_address FROM {$wpdb->prefix}ays_sccp_reports";
+		$formfields         = $wpdb->get_results($sql, 'ARRAY_A');
+		$file_url          	= $url . 'exported_sccp/exported_sccp.csv';
+		$file_path          = $path . 'exported_sccp/exported_sccp.csv';
+		$export_file        = fopen($file_path, 'wa');
+
+		if (!$export_file) {
+			echo json_encode(array(
+				'status' => false
+			));
+			wp_die();
+		}
+
+		$export_file_fields = array('Shortcode ID', 'User Email', 'User IP', 'Date', 'WP User', 'City, Country');
+		fputcsv($export_file, $export_file_fields);
+
+		$results_array_csv = array();
+		
+		foreach ($formfields as $f_value) {
+			 $results_array_csv = $f_value;
+			
+			fputcsv($export_file, $results_array_csv);
+		}
+		
+		fclose($export_file);
+
+		echo json_encode(array(
+			'status' => true,
+			'file' => $file_url
+		));
+
+        wp_die();
+
+    }
 
     public static function set_screen($status, $option, $value){
         return $value;

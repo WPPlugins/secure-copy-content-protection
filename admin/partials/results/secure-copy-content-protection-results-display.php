@@ -4,8 +4,10 @@
             echo esc_html(get_admin_page_title());
         ?>
     </h1>
-    
-    <!-- <a href="https://ays-pro.com/wordpress/secure-copy-content-protection/" target="_blank"><button class="disabled-button" style="float: right; margin-right: 5px;" title="<?php // echo __('This property available only in PRO version', $this->plugin_name);?>" ><?php // echo __('Export', $this->plugin_name);?></button></a> -->
+    <div class="sccp-action-butons">
+        <a href="javascript:void(0)" class="sccp_results_export-action page-title-action" style="float: right;"><?php echo __('Export', $this->plugin_name); ?></a>
+        <a href="javascript:void(0)" id="download" style="display: none;">Download</a>
+    </div>
     <div class="nav-tab-wrapper">
         <a href="#tab1" class="nav-tab nav-tab-active"><?= __('Results', $this->plugin_name); ?></a>
         <!-- <a href="#tab2" class="nav-tab"><?php // echo __('Statistics', $this->plugin_name); ?></a> -->

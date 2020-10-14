@@ -174,6 +174,9 @@ class Secure_Copy_Content_Protection {
 		$this->loader->add_action('wp_ajax_deactivate_sccp_option_sccp', $plugin_admin, 'deactivate_sccp_option');
 		$this->loader->add_action('wp_ajax_nopriv_deactivate_sccp_option_sccp', $plugin_admin, 'deactivate_sccp_option');
 
+		$this->loader->add_action( 'wp_ajax_ays_sccp_results_export_file', $plugin_admin, 'ays_sccp_results_export_file' );
+        $this->loader->add_action( 'wp_ajax_nopriv_ays_sccp_results_export_file', $plugin_admin, 'ays_sccp_results_export_file' );
+
 		// Add Settings link to the plugin
 		$plugin_basename = plugin_basename(plugin_dir_path(__DIR__) . $this->plugin_name . '.php');
 		$this->loader->add_filter('plugin_action_links_' . $plugin_basename, $plugin_admin, 'add_action_links');
