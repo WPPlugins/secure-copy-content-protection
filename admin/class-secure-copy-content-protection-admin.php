@@ -267,11 +267,20 @@ class Secure_Copy_Content_Protection_Admin {
 	public function ays_sccp_results_export_file(){
     	global $wpdb;
 		error_reporting(0);
+		$id = $_REQUEST['sccp_id'];
+
+		$get_sccp_query = '';
+    	if (isset($id) && !empty($id)) {
+			$ids = implode(',', $id);
+			$get_sccp_query = ' WHERE subscribe_id IN ('.$ids.')';
+		}
+
     	$url = plugin_dir_url(__FILE__) . "partials/results/";
     	$path = plugin_dir_path(__FILE__) . "partials/results/";
 
-		$sql                = "SELECT subscribe_id, subscribe_email, user_ip, vote_date, user_id, user_address FROM {$wpdb->prefix}ays_sccp_reports";
+		$sql                = "SELECT subscribe_id, subscribe_email, user_ip, vote_date, user_id, user_address FROM {$wpdb->prefix}ays_sccp_reports ".$get_sccp_query;
 		$formfields         = $wpdb->get_results($sql, 'ARRAY_A');
+
 		$file_url          	= $url . 'exported_sccp/exported_sccp.csv';
 		$file_path          = $path . 'exported_sccp/exported_sccp.csv';
 		$export_file        = fopen($file_path, 'wa');
@@ -289,6 +298,7 @@ class Secure_Copy_Content_Protection_Admin {
 		$results_array_csv = array();
 		
 		foreach ($formfields as $f_value) {
+			 $f_value['user_id'] = $f_value['user_id'] > 0 ? get_user_by('ID', $f_value['user_id'])->display_name : "Guest";
 			 $results_array_csv = $f_value;
 			
 			fputcsv($export_file, $results_array_csv);
@@ -303,6 +313,26 @@ class Secure_Copy_Content_Protection_Admin {
 
         wp_die();
 
+    }
+
+    // EXPORT FILTERS AV
+    public function ays_sccp_show_filters(){
+        error_reporting(0);
+        global $wpdb;
+
+        if (isset($_REQUEST['action']) && $_REQUEST['action'] == 'ays_sccp_show_filters') {            
+
+			$shortcode_ids = $wpdb->get_results("SELECT DISTINCT subscribe_id FROM {$wpdb->prefix}ays_sccp_reports", "ARRAY_A");
+
+            $sql = "SELECT COUNT(subscribe_id) FROM {$wpdb->prefix}ays_sccp_reports ORDER BY subscribe_id DESC";
+            $short_count = $wpdb->get_var($sql);
+
+            echo json_encode(array(
+                "shortcode" => $shortcode_ids,
+                "count" => $short_count
+            ));
+            wp_die();
+        }
     }
 
     public static function set_screen($status, $option, $value){

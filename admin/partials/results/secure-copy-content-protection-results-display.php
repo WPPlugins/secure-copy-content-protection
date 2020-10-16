@@ -5,8 +5,7 @@
         ?>
     </h1>
     <div class="sccp-action-butons">
-        <a href="javascript:void(0)" class="sccp_results_export-action page-title-action" style="float: right;"><?php echo __('Export', $this->plugin_name); ?></a>
-        <a href="javascript:void(0)" id="download" style="display: none;">Download</a>
+        <a href="javascript:void(0)" class="ays-sccp-export-filters page-title-action" style="float: right;"><?php echo __('Export', $this->plugin_name); ?></a>
     </div>
     <div class="nav-tab-wrapper">
         <a href="#tab1" class="nav-tab nav-tab-active"><?= __('Results', $this->plugin_name); ?></a>
@@ -50,9 +49,39 @@
         </div>
     </div>
 
-    <!-- <div id="tab2" class="ays-poll-tab-content" >
-        <a href="https://ays-pro.com/index.php/wordpress/poll-maker/" target="_blank" title="<?php // echo __('This property available only in PRO version', $this->plugin_name);?>">
-            <img src="<?php // echo plugins_url() . '/secure-copy-content-protection/admin/images/chart_screen.png';?>" alt="Statistics" style="opacity: 0.5; width:100%" >
-        </a>
-    </div> -->
+    <div class="ays-modal" id="sccp_export_filters">
+        <div class="ays-modal-content">
+            <div class="ays-sccp-preloader">
+                <img class="loader" src="<?php echo SCCP_ADMIN_URL; ?>/images/loaders/3-1.svg">
+            </div>
+          <!-- Modal Header -->
+            <div class="ays-modal-header">
+                <span class="ays-close">&times;</span>
+                <h2><?=__('Export Filter', $this->plugin_name)?></h2>
+            </div>
+
+          <!-- Modal body -->
+            <div class="ays-modal-body">                
+                <div class="filter-col">
+                    <label for="sccp_id-filter"><?=__("Shortcode ID", $this->plugin_name)?></label>
+                    <button type="button" class="ays_sccpid_clear button button-small wp-picker-default"><?=__("Clear", $this->plugin_name)?></button>
+                    <select name="sccp_id-select[]" id="sccp_id-filter" multiple="multiple"></select>
+                </div>
+            </div>
+
+          <!-- Modal footer -->
+            <div class="ays-modal-footer">
+                <div class="export_results_count">
+                    <p>Matched <span></span> results</p>
+                </div>
+                <span style="margin-right: 5px;"><?php echo __('Export to', $this->plugin_name); ?></span>
+                
+                <?php
+                    echo sprintf('<a href="javascript:void(0);" class="button button-primary page-title-action sccp_results_export-action">' . __('CSV', $this->plugin_name) . '</a>', esc_attr($_REQUEST['page']), 'add');
+                ?>
+                <a href="javascript:void(0)" id="download" style="display: none;">Download</a>
+            </div>
+
+        </div>
+    </div>
 </div>

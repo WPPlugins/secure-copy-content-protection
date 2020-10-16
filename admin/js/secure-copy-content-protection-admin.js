@@ -29,6 +29,28 @@
      * practising this, we should strive to set a better example in our own work.
      */
 
+     jQuery.fn.aysModal = function(action){
+        let jQuerythis = jQuery(this);
+        switch(action){
+            case 'hide':
+                jQuery(this).find('.ays-modal-content').css('animation-name', 'zoomOut');
+                setTimeout(function(){
+                    jQuery(document.body).removeClass('modal-open');
+                    jQuery(document).find('.ays-modal-backdrop').remove();
+                    jQuerythis.hide();
+                }, 250);
+            break;
+            case 'show': 
+            default:
+                jQuerythis.show();
+                jQuery(this).find('.ays-modal-content').css('animation-name', 'zoomIn');
+                jQuery(document).find('.modal-backdrop').remove();
+                jQuery(document.body).append('<div class="ays-modal-backdrop"></div>');
+                jQuery(document.body).addClass('modal-open');
+            break;
+        }
+    }
+
     $(document).ready(function () {
         $(document).on("input", 'input', function (e) {
             if (e.keyCode == 13) {
@@ -63,6 +85,10 @@
             $(this).addClass('nav-tab-active');
             $(document).find('.nav-tab-content' + $(this).attr('href')).addClass('nav-tab-content-active');
             $(document).find("[name='sccp_tab']").val(active_tab);
+        });
+
+        $(document).find('.ays-close').on('click', function () {
+              $(document).find('.ays-modal').aysModal('hide');
         });
 
         $(document).find('#blocked_ips').DataTable();
@@ -106,15 +132,78 @@
             });
         });
 
+        $(document).on('change.select2', '#sccp_id-filter', function(e) {
+            $('#ays_export_filter').submit();
+            e.preventDefault();
+        });
+
+        let sccpSel2;
+
+        $(document).find('.ays-sccp-export-filters').on('click', function(e) {
+            let $this = $('#sccp_export_filters');
+            $this.find('div.ays-sccp-preloader').css('display', 'flex');
+            $this.aysModal('show');
+            e.preventDefault();
+            let action = 'ays_sccp_show_filters';
+            $.ajax({
+                url: sccp.ajax,
+                method: 'post',
+                dataType: 'json',
+                data: {
+                   action: action
+                },
+                success: function(res) {
+                    $this.find('div.ays-sccp-preloader').css('display', '');
+                    let newSccpSelect = "";
+
+                    for (let q in res.shortcode) {
+                        newSccpSelect += '<option value="'+ res.shortcode[q].subscribe_id +'">'+ res.shortcode[q].subscribe_id +'</option>';
+                    }
+
+                    let sccpSel = $this.find('#sccp_id-filter').html(newSccpSelect);
+                    sccpSel2 = sccpSel.select2({
+                        dropdownParent: $this,
+                        closeOnSelect: true,
+                        allowClear: false
+                    });
+                    
+                    $(document).on('click', '.select2-selection__choice__remove', function(){
+                        sccpSel2.select2("close");
+                    });
+                    
+                    $this.find(".export_results_count span").text(res.count);
+                    $this.find('.ays-modal-body').show();
+                },
+                error: function() {
+                    swal.fire({
+                        type: 'info',
+                        html: "<h2>Can't load resource.</h2><br><h6>Maybe something went wrong.</h6>"
+                    }).then(function(res){
+                        $(document).find('#ays-export-filters div.ays-sccp-preloader').css('display', 'none');
+                        $this.aysModal('hide');
+                    });
+                }
+            });
+        });
+
+        $(document).on('click', '.ays_sccpid_clear', function(){
+            sccpSel2.val(null).trigger('change');
+            return false;
+        });
+
         $(document).find('.sccp_results_export-action').on('click', function(e) {
             e.preventDefault();
+            let $this = $('#ays-export-filters');
+            $this.find('div.ays-sccp-preloader').css('display', 'flex');
             let action = 'ays_sccp_results_export_file';
+            let sccp_id = $('#sccp_id-filter').val();
 
             $.post({
                 url: sccp.ajax,
                 dataType: 'json',
                 data: { 
-                    action
+                    action,
+                    sccp_id: sccp_id
                 },
                 success: function(response) {
                     if (response.status) {
@@ -123,6 +212,7 @@
                             'download': "exported_sccp.csv",
                         })[0].click();
                     }
+                    $this.find('div.ays-sccp-preloader').css('display', 'none');
                 }
             });
         });

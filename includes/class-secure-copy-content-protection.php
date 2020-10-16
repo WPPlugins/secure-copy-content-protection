@@ -174,6 +174,10 @@ class Secure_Copy_Content_Protection {
 		$this->loader->add_action('wp_ajax_deactivate_sccp_option_sccp', $plugin_admin, 'deactivate_sccp_option');
 		$this->loader->add_action('wp_ajax_nopriv_deactivate_sccp_option_sccp', $plugin_admin, 'deactivate_sccp_option');
 
+		// EXPORT FILTERS
+        $this->loader->add_action( 'wp_ajax_ays_sccp_show_filters', $plugin_admin, 'ays_sccp_show_filters' );
+        $this->loader->add_action( 'wp_ajax_nopriv_ays_sccp_show_filters', $plugin_admin, 'ays_sccp_show_filters' );
+
 		$this->loader->add_action( 'wp_ajax_ays_sccp_results_export_file', $plugin_admin, 'ays_sccp_results_export_file' );
         $this->loader->add_action( 'wp_ajax_nopriv_ays_sccp_results_export_file', $plugin_admin, 'ays_sccp_results_export_file' );
 
