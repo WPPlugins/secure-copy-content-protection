@@ -81,6 +81,7 @@ class Secure_Copy_Content_Protection_Activator {
 	public static function insert_default_data() {
 		global $wpdb;
 		$sccp_table = esc_sql(SCCP_TABLE);
+		$subscribe_table = esc_sql(SCCP_BLOCK_SUBSCRIBE);
 		$count = $wpdb->get_var("SELECT COUNT(*) FROM " . $sccp_table);
 		if ($count == 0) {
 			$wpdb->insert(
@@ -95,6 +96,14 @@ class Secure_Copy_Content_Protection_Activator {
 					'audio'             => ''
 				),
 				array('%s', '%s', '%d', '%s', '%s', '%s')
+			);
+
+			$wpdb->insert(
+				$subscribe_table, 
+				array(
+					'options' => '{"require_verification":"off"}',				
+				),
+				array('%s')
 			);
 		}
 	}

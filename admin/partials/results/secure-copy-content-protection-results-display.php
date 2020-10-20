@@ -61,18 +61,20 @@
             </div>
 
           <!-- Modal body -->
-            <div class="ays-modal-body">                
-                <div class="filter-col">
-                    <label for="sccp_id-filter"><?=__("Shortcode ID", $this->plugin_name)?></label>
-                    <button type="button" class="ays_sccpid_clear button button-small wp-picker-default"><?=__("Clear", $this->plugin_name)?></button>
-                    <select name="sccp_id-select[]" id="sccp_id-filter" multiple="multiple"></select>
-                </div>
+            <div class="ays-modal-body">
+                <form method="post" id="ays_sccp_export_filter">              
+                    <div class="filter-col">
+                        <label for="sccp_id-filter"><?=__("Shortcode ID", $this->plugin_name)?></label>
+                        <button type="button" class="ays_sccpid_clear button button-small wp-picker-default"><?=__("Clear", $this->plugin_name)?></button>
+                        <select name="sccp_id-select[]" id="sccp_id-filter" multiple="multiple"></select>
+                    </div>
+                </form>
             </div>
 
           <!-- Modal footer -->
             <div class="ays-modal-footer">
                 <div class="export_results_count">
-                    <p>Matched <span></span> results</p>
+                    <p>Matched <span>0</span> results</p>
                 </div>
                 <span style="margin-right: 5px;"><?php echo __('Export to', $this->plugin_name); ?></span>
                 

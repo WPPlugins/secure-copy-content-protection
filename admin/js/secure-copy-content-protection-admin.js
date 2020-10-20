@@ -133,8 +133,29 @@
         });
 
         $(document).on('change.select2', '#sccp_id-filter', function(e) {
-            $('#ays_export_filter').submit();
+            $('#ays_sccp_export_filter').submit();
             e.preventDefault();
+        });
+        $(document).find('#ays_sccp_export_filter').on('submit', function(e) {
+            e.preventDefault();
+            var $this = $('#sccp_export_filters');
+            var action = 'ays_sccp_results_export_filter';
+            var sccp_id = $('#sccp_id-filter').val();
+        
+            $this.find('div.ays-sccp-preloader').css('display', 'flex');
+            $.ajax({
+                url: sccp.ajax,
+                method: 'post',
+                dataType: 'json',
+                data: {
+                    action: action,
+                    sccp_id: sccp_id
+                },
+                success: function(response) {
+                    $this.find('div.ays-sccp-preloader').css('display', 'none');
+                    $this.find(".export_results_count span").text(response.qanak);
+                }
+            });
         });
 
         let sccpSel2;

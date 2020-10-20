@@ -335,6 +335,25 @@ class Secure_Copy_Content_Protection_Admin {
         }
     }
 
+    public function ays_sccp_results_export_filter(){
+        global $wpdb;
+        error_reporting(0);
+       	if (isset($_REQUEST['action']) && $_REQUEST['action'] == 'ays_sccp_results_export_filter') {
+			$shortcode_ids = "SELECT DISTINCT subscribe_id FROM {$wpdb->prefix}ays_sccp_reports";			
+
+       		$short_id = (isset($_REQUEST['sccp_id']) && $_REQUEST['sccp_id'] != null) ? implode(',', $_REQUEST['sccp_id']) : $shortcode_ids;
+       		
+
+            $sql = "SELECT COUNT(subscribe_id) AS qanak FROM {$wpdb->prefix}ays_sccp_reports WHERE subscribe_id IN ($short_id)";            
+
+            $results = $wpdb->get_row($sql);
+	        ob_end_clean();
+	        $ob_get_clean = ob_get_clean();
+	        echo json_encode($results);
+	        wp_die();
+        }
+    }
+
     public static function set_screen($status, $option, $value){
         return $value;
     }
