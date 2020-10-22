@@ -218,20 +218,39 @@
             $this.find('div.ays-sccp-preloader').css('display', 'flex');
             let action = 'ays_sccp_results_export_file';
             let sccp_id = $('#sccp_id-filter').val();
+            var type = $(this).data('type');
 
             $.post({
                 url: sccp.ajax,
                 dataType: 'json',
                 data: { 
-                    action,
+                    action: action,
+                    type: type,
                     sccp_id: sccp_id
                 },
                 success: function(response) {
                     if (response.status) {
-                        $('#download').attr({
-                            'href': response.file,
-                            'download': "exported_sccp.csv",
-                        })[0].click();
+                        switch (response.type) {
+                            case 'xlsx':
+                                var options = {
+                                    fileName: "sccp_results_export",
+                                    header: true
+                                };
+                                var tableData = [{
+                                    "sheetName": "Sccp results",
+                                    "data": response.data
+                                }];
+                                Jhxlsx.export(tableData, options);
+                                break;
+                            case 'csv':
+                                $('#download').attr({
+                                    'href': response.file,
+                                    'download': "exported_sccp.csv",
+                                })[0].click();
+                                break;
+                            default:
+                                break;
+                        }
                     }
                     $this.find('div.ays-sccp-preloader').css('display', 'none');
                 }

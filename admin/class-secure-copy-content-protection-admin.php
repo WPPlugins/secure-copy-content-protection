@@ -173,10 +173,22 @@ class Secure_Copy_Content_Protection_Admin {
 		global $wp_roles;
 		$ays_users_roles = $wp_roles->roles;
 
+		// wp_enqueue_script('wp-color-picker-alpha', plugin_dir_url(__FILE__) . 'js/wp-color-picker-alpha.min.js', array('wp-color-picker'), '2.1.3', true);
+        // wp_enqueue_editor();
 		wp_enqueue_script('jquery-ui-datepicker');
 		wp_enqueue_media();
-		// wp_enqueue_script('wp-color-picker-alpha', plugin_dir_url(__FILE__) . 'js/wp-color-picker-alpha.min.js', array('wp-color-picker'), '2.1.3', true);
-//        wp_enqueue_editor();
+
+		/* 
+        ========================================== 
+           File exporters
+           * xlsx
+        ========================================== 
+        */
+		
+		wp_enqueue_script( $this->plugin_name."-xlsx.core.min.js", plugin_dir_url( __FILE__ ) . 'js/xlsx.core.min.js', array( 'jquery' ), $this->version, true );
+		wp_enqueue_script( $this->plugin_name."-fileSaver.js", plugin_dir_url( __FILE__ ) . 'js/FileSaver.js', array( 'jquery' ), $this->version, true );	
+		wp_enqueue_script( $this->plugin_name."-jhxlsx.js", plugin_dir_url( __FILE__ ) . 'js/jhxlsx.js', array( 'jquery' ), $this->version, true );
+
 		wp_enqueue_script('ays_code_mirror', 'https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.48.4/codemirror.min.js', array('jquery'), $this->version, true);
 		wp_enqueue_script('select2js', '//cdnjs.cloudflare.com/ajax/libs/select2/4.0.0/js/select2.min.js', array('jquery'), $this->version, true);
 		wp_enqueue_script('cpy_content_protection_datatable', '//cdn.datatables.net/1.10.19/js/jquery.dataTables.min.js', array('jquery'), $this->version, true);
@@ -264,22 +276,52 @@ class Secure_Copy_Content_Protection_Admin {
 		);
 	}
 
-	public function ays_sccp_results_export_file(){
+	public function ays_sccp_results_export_xlsx($results){
+        
+		global $wpdb;
+		error_reporting(0);        
+
+        $results_array = array();
+		$results_headers = array(
+            array( 'text' => "Shortcode ID" ),
+            array( 'text' => "User Email" ),
+            array( 'text' => "User IP" ),
+            array( 'text' => "Date" ),
+            array( 'text' => "WP User" ),
+            array( 'text' => "City, Country" )
+		);
+
+        $results_array[] = $results_headers;
+        foreach ($results as $key => $result){
+
+            $result['user_id'] = $result['user_id'] > 0 ? get_user_by('ID', $result['user_id'])->display_name : "Guest";
+            
+            $res_array = array(
+                array( 'text' => $result['subscribe_id'] ),
+                array( 'text' => $result['subscribe_email'] ),
+                array( 'text' => $result['user_ip'] ),
+                array( 'text' => $result['vote_date'] ),
+                array( 'text' => $result['user_id'] ),
+                array( 'text' => $result['user_address'] )
+            );            
+      
+            $results_array[] = $res_array;
+        }
+        
+		$response = array(
+			'status' => true,
+			'data'   => $results_array,
+			"type"   => 'xlsx'
+		);
+		return $response;
+    }
+
+    public function ays_sccp_results_export_csv($results){
     	global $wpdb;
 		error_reporting(0);
-		$id = $_REQUEST['sccp_id'];
 
-		$get_sccp_query = '';
-    	if (isset($id) && !empty($id)) {
-			$ids = implode(',', $id);
-			$get_sccp_query = ' WHERE subscribe_id IN ('.$ids.')';
-		}
-
-    	$url = plugin_dir_url(__FILE__) . "partials/results/";
+		$url = plugin_dir_url(__FILE__) . "partials/results/";
     	$path = plugin_dir_path(__FILE__) . "partials/results/";
-
-		$sql                = "SELECT subscribe_id, subscribe_email, user_ip, vote_date, user_id, user_address FROM {$wpdb->prefix}ays_sccp_reports ".$get_sccp_query;
-		$formfields         = $wpdb->get_results($sql, 'ARRAY_A');
 
 		$file_url          	= $url . 'exported_sccp/exported_sccp.csv';
 		$file_path          = $path . 'exported_sccp/exported_sccp.csv';
@@ -297,7 +339,7 @@ class Secure_Copy_Content_Protection_Admin {
 
 		$results_array_csv = array();
 		
-		foreach ($formfields as $f_value) {
+		foreach ($results as $f_value) {
 			 $f_value['user_id'] = $f_value['user_id'] > 0 ? get_user_by('ID', $f_value['user_id'])->display_name : "Guest";
 			 $results_array_csv = $f_value;
 			
@@ -306,11 +348,41 @@ class Secure_Copy_Content_Protection_Admin {
 		
 		fclose($export_file);
 
-		echo json_encode(array(
+		$response = array(
 			'status' => true,
-			'file' => $file_url
-		));
+			'file' 	 => $file_url,
+			"type"   => 'csv'
+		);
 
+		return $response;
+    }
+
+	public function ays_sccp_results_export_file(){
+    	global $wpdb;
+		error_reporting(0);
+		$id = $_REQUEST['sccp_id'];
+		$type = isset($_REQUEST['type']) ? $_REQUEST['type'] : '';
+		$get_sccp_query = '';
+    	if (isset($id) && !empty($id)) {
+			$ids = implode(',', $id);
+			$get_sccp_query  = ' WHERE subscribe_id IN ('.$ids.')';
+		}
+
+		$sql                 = "SELECT subscribe_id, subscribe_email, user_ip, vote_date, user_id, user_address FROM {$wpdb->prefix}ays_sccp_reports ".$get_sccp_query;
+		$formfields          = $wpdb->get_results($sql, 'ARRAY_A');
+
+		switch($type){
+            case 'csv':
+                $export_data = $this->ays_sccp_results_export_csv($formfields);
+            break;
+            case 'xlsx':
+                $export_data = $this->ays_sccp_results_export_xlsx($formfields);
+            break;
+        }
+
+        ob_end_clean();
+        $ob_get_clean = ob_get_clean();
+        echo json_encode($export_data);
         wp_die();
 
     }

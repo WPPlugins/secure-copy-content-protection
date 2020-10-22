@@ -948,3 +948,8 @@ label[for='ays_sccp_disabled_js_msg'] {
     width: 280px;
     justify-content: space-between;
 }
+
+.button.button-primary {
+    margin-left: 5px;
+    margin-right: 5px;
+}
