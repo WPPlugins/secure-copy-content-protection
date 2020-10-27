@@ -357,6 +357,34 @@ class Secure_Copy_Content_Protection_Admin {
 		return $response;
     }
 
+    public function ays_sccp_results_export_json($results){
+        
+		global $wpdb;
+		error_reporting(0);
+        $results_array = array();
+        foreach ($results as $key => $result){
+            
+            $user_id = $result['user_id'] > 0 ? get_user_by('ID', $result['user_id'])->display_name : "Guest";
+            $res_array = array(
+                'subscribe_id'	  => $result['subscribe_id'],
+                'subscribe_email' => $result['subscribe_email'],
+                'user_ip' 		  => $result['user_ip'],
+                'vote_date' 	  => $result['vote_date'],
+                'user_id' 		  => $user_id,
+                'user_address'    => $result['user_address']            
+            );
+
+            $results_array[] = $res_array;
+        }
+        
+		$response = array(
+			'status' => true,
+			'data'   => $results_array,
+			"type"   => 'json'
+		);
+		return $response;
+    } 
+
 	public function ays_sccp_results_export_file(){
     	global $wpdb;
 		error_reporting(0);
@@ -377,6 +405,9 @@ class Secure_Copy_Content_Protection_Admin {
             break;
             case 'xlsx':
                 $export_data = $this->ays_sccp_results_export_xlsx($formfields);
+            break;
+            case 'json':
+                $export_data = $this->ays_sccp_results_export_json($formfields);
             break;
         }
 

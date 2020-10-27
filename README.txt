@@ -4,7 +4,7 @@ Donate link: https://ays-pro.com/index.php/wordpress/secure-copy-content-protect
 Tags: content copy protection, content protection, copy protection, prevent copy, copyright
 Requires at least: 4.0
 Tested up to: 5.5.1
-Stable tag: 2.2.9
+Stable tag: 2.3.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -178,6 +178,9 @@ Yes, it is available in our [PRO](https://ays-pro.com/index.php/wordpress/secure
 
 
 == Changelog ==
+= 2.3.0 = 
+Added: Export results in JSON format
+
 = 2.2.9 = 
 Added: Export results in XLSX format
 

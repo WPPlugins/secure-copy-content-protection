@@ -248,6 +248,16 @@
                                     'download': "exported_sccp.csv",
                                 })[0].click();
                                 break;
+                            case 'json':
+                                var text = JSON.stringify(response.data);
+                                var data = new Blob([text], {type: "application/" + response.type});
+                                var fileUrl = window.URL.createObjectURL(data);
+                                $('#download').attr({
+                                    'href': fileUrl,
+                                    'download': "sccp_results_export." + response.type,
+                                })[0].click();
+                                window.URL.revokeObjectURL(fileUrl);
+                                break;
                             default:
                                 break;
                         }

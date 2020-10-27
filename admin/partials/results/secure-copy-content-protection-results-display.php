@@ -83,6 +83,7 @@
                 ?>
                 <button type="button" class="button button-primary sccp_results_export-action" data-type="csv"><?=__('CSV', $this->plugin_name)?></button>
                 <button type="button" class="button button-primary sccp_results_export-action" data-type="xlsx"><?=__('XLSX', $this->plugin_name)?></button>
+                <button type="button" class="button button-primary sccp_results_export-action" data-type="json"><?=__('JSON', $this->plugin_name)?></button>
                 <a href="javascript:void(0)" id="download" style="display: none;">Download</a>
             </div>
 
