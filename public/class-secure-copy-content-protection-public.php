@@ -109,13 +109,13 @@ class Secure_Copy_Content_Protection_Public {
 		 */
 
 		if ($this->check_enable_sccp()) {
-			wp_enqueue_script('jquery');
-			wp_enqueue_script($this->plugin_name, plugin_dir_url(__FILE__) . 'js/secure-copy-content-protection-public.js', array('jquery'), $this->version, false);
+			wp_enqueue_script('jquery');			
 		}
 	}
 
 	public function sccp_blocksubscribe_generate_shortcode( $atts, $content ) {
 		wp_enqueue_style($this->plugin_name.'-block-subscribe', plugin_dir_url(__FILE__) . 'css/block_subscribe_public.css', array(), $this->version, 'all');
+		wp_enqueue_script($this->plugin_name, plugin_dir_url(__FILE__) . 'js/secure-copy-content-protection-public.js', array('jquery'), $this->version, false);
 		global $wpdb;
 		$id = (isset($atts['id']) && $atts['id'] != '') ? absint(intval(esc_sql($atts['id']))) : null;
 		if (is_null($id)) {
@@ -128,12 +128,6 @@ class Secure_Copy_Content_Protection_Public {
 		}
 		$report_table = esc_sql($wpdb->prefix."ays_sccp_reports");
 
-		// $bs_result = $wpdb->get_row(
-		// 			    $wpdb->prepare( 'SELECT * FROM '. $bs_table .' WHERE id = %d',
-		// 			        $id
-		// 			    )
-		// 			);
-		// $result = (array) $bs_result;
 		$cookie_sub_val = '';
 		$cookie_sub_name = '';
 		$user_ip = $this->sccp_get_user_ip();
@@ -145,8 +139,8 @@ class Secure_Copy_Content_Protection_Public {
 								</div>
 								<form action="" method="post">
 									<div class="subscribe_form">
-										<input type="email" required name="ays_sb_email_form_'.$id.'" placeholder="'.__('Type your email address').'">
-										<input type="submit" name="subscribe_sub_'.$id.'" value="'.__('Subscribe').'">
+										<input type="email" class="ays_sccp_sb_email" required name="ays_sb_email_form_'.$id.'" placeholder="'.__('Type your email address').'">
+										<input type="submit" class="ays_sccp_sb_sbm" name="subscribe_sub_'.$id.'" value="'.__('Subscribe').'">
 									</div>
 								</form>
 							</div>';		
