@@ -137,7 +137,7 @@ class Secure_Copy_Content_Protection_Public {
 								<div class="consub_icon">
 									<img src="'.SCCP_PUBLIC_URL.'/images/email.png" class="ays_sccp_lock_sub" alt="Lock">
 								</div>
-								<form action="" method="post">
+								<form action="" class="ays_sb_form" method="post">
 									<div class="subscribe_form">
 										<input type="email" class="ays_sccp_sb_email" required name="ays_sb_email_form_'.$id.'" placeholder="'.__('Type your email address').'">
 										<input type="submit" class="ays_sccp_sb_sbm" name="subscribe_sub_'.$id.'" value="'.__('Subscribe').'">

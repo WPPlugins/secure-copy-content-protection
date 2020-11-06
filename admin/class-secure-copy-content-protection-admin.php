@@ -149,6 +149,16 @@ class Secure_Copy_Content_Protection_Admin {
 	 * @since    1.0.0
 	 */
 	public function enqueue_scripts( $hook_suffix ) {
+		global $wp_version;
+
+        $version1 = $wp_version;
+        $operator = '>=';
+        $version2 = '5.5';
+        $versionCompare = $this->versionCompare($version1, $operator, $version2);
+        if ($versionCompare) {	
+            wp_enqueue_script( $this->plugin_name.'-wp-load-scripts', plugin_dir_url(__FILE__) . 'js/ays-wp-load-scripts.js', array(), $this->version, true);
+        }		
+
 		if (false !== strpos($hook_suffix, "plugins.php")){
 			wp_enqueue_script('sweetalert-js', '//cdn.jsdelivr.net/npm/sweetalert2@7.26.29/dist/sweetalert2.all.min.js', array('jquery'), $this->version, true);
 			wp_enqueue_script($this->plugin_name . '-admin', plugin_dir_url(__FILE__) . 'js/admin.js', array('jquery'), $this->version, true);
@@ -185,6 +195,7 @@ class Secure_Copy_Content_Protection_Admin {
         ========================================== 
         */
 		
+		wp_enqueue_script( $this->plugin_name."-xlsx.core.min.js", plugin_dir_url( __FILE__ ) . 'js/xlsx.core.min.js', array( 'jquery' ), $this->version, true );
 		wp_enqueue_script( $this->plugin_name."-xlsx.core.min.js", plugin_dir_url( __FILE__ ) . 'js/xlsx.core.min.js', array( 'jquery' ), $this->version, true );
 		wp_enqueue_script( $this->plugin_name."-fileSaver.js", plugin_dir_url( __FILE__ ) . 'js/FileSaver.js', array( 'jquery' ), $this->version, true );	
 		wp_enqueue_script( $this->plugin_name."-jhxlsx.js", plugin_dir_url( __FILE__ ) . 'js/jhxlsx.js', array( 'jquery' ), $this->version, true );
@@ -227,6 +238,21 @@ class Secure_Copy_Content_Protection_Admin {
         
 	}
 
+	function versionCompare($version1, $operator, $version2) {
+   
+        $_fv = intval ( trim ( str_replace ( '.', '', $version1 ) ) );
+        $_sv = intval ( trim ( str_replace ( '.', '', $version2 ) ) );
+       
+        if (strlen ( $_fv ) > strlen ( $_sv )) {
+            $_sv = str_pad ( $_sv, strlen ( $_fv ), 0 );
+        }
+       
+        if (strlen ( $_fv ) < strlen ( $_sv )) {
+            $_fv = str_pad ( $_fv, strlen ( $_sv ), 0 );
+        }
+       
+        return version_compare ( ( string ) $_fv, ( string ) $_sv, $operator );
+    }
 
 	/**
 	 * Register the administration menu for this plugin into the WordPress Dashboard menu.

@@ -1,10 +1,10 @@
 === Secure Copy Content Protection ===
 Contributors: ays-pro
-Donate link: https://ays-pro.com/index.php/wordpress/secure-copy-content-protection
+Donate link: https://ays-pro.com/wordpress/secure-copy-content-protection
 Tags: content copy protection, content protection, copy protection, prevent copy, copyright
 Requires at least: 4.0
-Tested up to: 5.5.1
-Stable tag: 2.3.1
+Tested up to: 5.5.3
+Stable tag: 2.3.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -14,7 +14,7 @@ Copy Protection plugin is activated it disables the right click, copy paste, con
 
 ### Wordpress Copy Content Protection
 
-* [Secure Copy Content Protection](https://ays-pro.com/index.php/wordpress/secure-copy-content-protection)
+* [Secure Copy Content Protection](https://ays-pro.com/wordpress/secure-copy-content-protection)
 * [Secure Copy Content Protection Free Demo](https://freedemo.ays-pro.com/copy-protection-demo-free/)
 * [Secure Copy Content Protection Pro Demo](https://prodemo.ays-pro.com/copy-protection-demo-pro/)
 
@@ -57,6 +57,16 @@ This field is designed to protect parts of your content. Restrict content with a
 * Schedule - there is a possibility to show the restricted content for a certain period of time and after that it will be disappeared from the page. 
 
 
+== Subscribe to view: ==
+
+This field enables you to **hide the content** of any part of your post and show only when the user writes his/her email address.
+Each time when the new user arrives at your website, and scrolls down and comes across the hidden content,
+it will require the email address to continue reading.
+Do you want to know your website visitors? This feature will perfectly fulfill your need. It is an amazing tool for gathering leads.
+It will allow you to implement a customer-centric strategy on your website by segmenting and remarketing your leads.
+Moreover, its attention-capturing appearance will also help to increase user engagement and arouse curiosity.
+
+
 
 == Operation Systems ==
 
@@ -97,7 +107,7 @@ This field is designed to protect parts of your content. Restrict content with a
 * Style settings
 
 
-**[PRO](https://ays-pro.com/index.php/wordpress/secure-copy-content-protection) Features**
+**[PRO](https://ays-pro.com/wordpress/secure-copy-content-protection) Features**
 
 * Includes ALL Free version Features and
 * Block by IP 
@@ -162,11 +172,11 @@ Yes, just leave the message box blank. You can also turn on or turn off for diff
 
 = 4.Is it possible to prevent copy-paste only for special post/page? =
 
-Yes, it is available with our [PRO](https://ays-pro.com/index.php/wordpress/secure-copy-content-protection) version. In the free version you can choose via post type and turn on for given group.
+Yes, it is available with our [PRO](https://ays-pro.com/wordpress/secure-copy-content-protection) version. In the free version you can choose via post type and turn on for given group.
 
 = 5.Can I disable content protection for special "user role"? =
 
-Yes, you can. It is available in [PRO](https://ays-pro.com/index.php/wordpress/secure-copy-content-protection) version. 
+Yes, you can. It is available in [PRO](https://ays-pro.com/wordpress/secure-copy-content-protection) version. 
 
 = 6.Is it possible to disable right-click, but enable copy and paste? =
 
@@ -174,10 +184,15 @@ Yes, in the Options tab you can choose it. You can enable one and disable the ot
 
 = 7.Can I block someone by his IP? =
 
-Yes, it is available in our [PRO](https://ays-pro.com/index.php/wordpress/secure-copy-content-protection) version. You can block access from specific country as well.
+Yes, it is available in our [PRO](https://ays-pro.com/wordpress/secure-copy-content-protection) version. You can block access from specific country as well.
 
 
 == Changelog ==
+= 2.3.2 = 
+Fixed: Multiple click form sending issue
+Fixed: WP List Table checkbox issue with WP 5.5.3 version
+Tested: Compatible up to 5.5.3
+
 = 2.3.1 = 
 Fixed: Valid email detection for subscribing view option
 

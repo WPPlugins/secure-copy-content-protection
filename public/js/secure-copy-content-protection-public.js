@@ -4,6 +4,13 @@
         return reg.test(String(this).toLowerCase());
     };
     
+    $(document).find("form[class='ays_sb_form']").submit(function() {
+        $(this).submit(function() {
+            return false;
+        });
+        return true;
+    });
+
     $(document).on('change', 'input.ays_sccp_sb_email', function () {
     	var val = $(this).val();
     	$(this).removeClass('ays_red_border');
