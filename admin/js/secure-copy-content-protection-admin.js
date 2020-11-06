@@ -95,41 +95,34 @@
 
         $('[data-toggle="tooltip"]').tooltip();
 
-        $(function() {  
-            $('.ays_all').click(function() {
-                var ays_all_checkboxes = $(this).closest('#tab2').find('.modern-checkbox-options');
-                if($(this).is(':checked')) {
-                    ays_all_checkboxes.attr('checked', 'checked');
-                } else {
-                    ays_all_checkboxes.removeAttr('checked');
-                    $('.ays_all_mess').removeAttr('checked');
-                    $('.ays_all_audio').removeAttr('checked');
-                }
-                ays_all_checkboxes.trigger("change");
+        $(document).on('click', '.ays_all', function(){
+            var ays_all_checkboxes = $(this).closest('#tab2').find('.modern-checkbox-options');
+            if($(this).is(':checked')) {
+                ays_all_checkboxes.prop('checked', true);
+            } else {
+                ays_all_checkboxes.removeAttr('checked');   
+                $('.ays_all_mess').removeAttr('checked');
+                $('.ays_all_audio').removeAttr('checked');
+            }
+            ays_all_checkboxes.trigger("change");
+        });       
 
-            });
-        });
+        $(document).on('click', '.ays_all_mess', function(){
+            var ays_all_mess_checkboxes = $(this).closest('#tab2').find('.modern_checkbox_mess').not(':disabled');
+            if($(this).is(':checked')) {
+                ays_all_mess_checkboxes.prop('checked', true);
+            } else {
+                ays_all_mess_checkboxes.removeAttr('checked');
+            }
+        });       
 
-        $(function() {  
-            $('.ays_all_mess').click(function() {
-                var ays_all_mess_checkboxes = $(this).closest('#tab2').find('.modern_checkbox_mess').not(':disabled');
-                if($(this).is(':checked')) {
-                    ays_all_mess_checkboxes.attr('checked', 'checked');
-                } else {
-                    ays_all_mess_checkboxes.removeAttr('checked');
-                }
-            });
-        });
-
-        $(function() {  
-            $('.ays_all_audio').click(function() {
-                var ays_all_audio_checkboxes = $(this).closest('#tab2').find('.modern_checkbox_audio').not(':disabled');
-                if($(this).is(':checked')) {
-                    ays_all_audio_checkboxes.attr('checked', 'checked');
-                } else {
-                    ays_all_audio_checkboxes.removeAttr('checked');
-                }
-            });
+        $(document).on('click', '.ays_all_audio', function(){
+            var ays_all_audio_checkboxes = $(this).closest('#tab2').find('.modern_checkbox_audio').not(':disabled');
+            if($(this).is(':checked')) {
+                ays_all_audio_checkboxes.prop('checked', true);
+            } else {
+                ays_all_audio_checkboxes.removeAttr('checked');
+            }
         });
 
         $(document).on('change.select2', '#sccp_id-filter', function(e) {
