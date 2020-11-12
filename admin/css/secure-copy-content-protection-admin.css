@@ -146,6 +146,27 @@
     font-size: 16px;
 }
 
+.filter-block .filter-col>* {
+    margin: 5px;
+}
+
+.filter-col {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    position: relative;
+}
+
+.filter-block {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.filter-block>* {
+    margin: 15px;
+}
+
 div.ays-sccp-preloader {
     display: none;
     position: absolute;
@@ -271,7 +292,7 @@ select[multiple] + .select2.select2-container {
 
 /* Modal Body */
 .ays-modal-body {
-    padding: 2px 16px;
+    padding: 2px 16px 20px;
 }
 
 .ays-button {

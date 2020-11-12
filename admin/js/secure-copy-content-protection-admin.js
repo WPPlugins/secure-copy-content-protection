@@ -342,25 +342,25 @@
 
         $('#bg_color').wpColorPicker({
             defaultColor: '#ffffff',
-            change(event, ui) {
-                $('#ays_tooltip').css('background-color', ui.color.toString())
+            change: function(event, ui) {
+                $('#ays_tooltip').css('background-color', ui.color.toString());
             }
         });
         $('#text_color').wpColorPicker({
             defaultColor: '#ff0000',
-            change(event, ui) {
+            change: function(event, ui) {
                 $('#ays_tooltip, #ays_tooltip>*').css('color', ui.color.toString())
             }
         });
         $('#border_color').wpColorPicker({
             defaultColor: '#b7b7b7',
-            change(event, ui) {
+            change: function(event, ui) {
                 $('#ays_tooltip').css('border-color', ui.color.toString())
             }
         });
         $('#boxshadow_color').wpColorPicker({
             defaultColor: 'rgba(0,0,0,0)',
-            change(event, ui) {
+            change: function(event, ui) {
                 $('#ays_tooltip').css('box-shadow', ui.color.toString()+" 0px 0px 15px 1px");
             }
         });

@@ -78,9 +78,6 @@
                 </div>
                 <span style="margin-right: 5px;"><?php echo __('Export to', $this->plugin_name); ?></span>
                 
-                <?php
-                    // echo sprintf('<a href="javascript:void(0);" class="button button-primary page-title-action sccp_results_export-action">' . __('CSV', $this->plugin_name) . '</a>', esc_attr($_REQUEST['page']), 'add');
-                ?>
                 <button type="button" class="button button-primary sccp_results_export-action" data-type="csv"><?=__('CSV', $this->plugin_name)?></button>
                 <button type="button" class="button button-primary sccp_results_export-action" data-type="xlsx"><?=__('XLSX', $this->plugin_name)?></button>
                 <button type="button" class="button button-primary sccp_results_export-action" data-type="json"><?=__('JSON', $this->plugin_name)?></button>

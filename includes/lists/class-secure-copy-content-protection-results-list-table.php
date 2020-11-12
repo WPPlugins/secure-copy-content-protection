@@ -302,7 +302,7 @@ class Sccp_Results_List_Table extends WP_List_Table {
 		/** Process bulk action */
 		$this->process_bulk_action();
 		$shortcode_id = isset($_REQUEST['orderbyshortcode']) && $_REQUEST['orderbyshortcode'] != '' && $_REQUEST['orderbyshortcode'] != 0 ? $_REQUEST['orderbyshortcode'] : "";
-		$per_page = $this->get_items_per_page('sccp_results_per_page', 5);
+		$per_page = $this->get_items_per_page('sccp_results_per_page', 7);
 
 		$current_page = $this->get_pagenum();
 		$total_items  = self::record_count($shortcode_id);
