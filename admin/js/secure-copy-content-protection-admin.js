@@ -125,6 +125,16 @@
             }
         });
 
+        $(document).find('#sccp_start-date-filter').on('change', function(e) {
+            $('#ays_sccp_export_filter').submit();
+            e.preventDefault();
+        });
+
+        $(document).find('#sccp_end-date-filter').on('change', function(e) {
+            $('#ays_sccp_export_filter').submit();
+            e.preventDefault();
+        });
+
         $(document).on('change.select2', '#sccp_id-filter', function(e) {
             $('#ays_sccp_export_filter').submit();
             e.preventDefault();
@@ -134,6 +144,9 @@
             var $this = $('#sccp_export_filters');
             var action = 'ays_sccp_results_export_filter';
             var sccp_id = $('#sccp_id-filter').val();
+
+            var date_from = $('#sccp_start-date-filter').val() || $('#sccp_start-date-filter').attr('min');
+            var date_to = $('#sccp_end-date-filter').val() || $('#sccp_end-date-filter').attr('max');
         
             $this.find('div.ays-sccp-preloader').css('display', 'flex');
             $.ajax({
@@ -142,11 +155,14 @@
                 dataType: 'json',
                 data: {
                     action: action,
-                    sccp_id: sccp_id
+                    sccp_id: sccp_id,
+                    date_from: date_from,
+                    date_to: date_to
+
                 },
                 success: function(response) {
                     $this.find('div.ays-sccp-preloader').css('display', 'none');
-                    $this.find(".export_results_count span").text(response.qanak);
+                    $this.find(".export_results_count span").text(response.results);
                 }
             });
         });
@@ -176,7 +192,7 @@
 
                     let sccpSel = $this.find('#sccp_id-filter').html(newSccpSelect);
                     sccpSel2 = sccpSel.select2({
-                        dropdownParent: $this,
+                        dropdownParent: sccpSel.parent(),
                         closeOnSelect: true,
                         allowClear: false
                     });
@@ -212,14 +228,17 @@
             let action = 'ays_sccp_results_export_file';
             let sccp_id = $('#sccp_id-filter').val();
             var type = $(this).data('type');
-
+            var date_from = $('#sccp_start-date-filter').val() || $('#sccp_start-date-filter').attr('min');
+            var date_to = $('#sccp_end-date-filter').val() || $('#sccp_end-date-filter').attr('max');
             $.post({
                 url: sccp.ajax,
                 dataType: 'json',
                 data: { 
                     action: action,
                     type: type,
-                    sccp_id: sccp_id
+                    sccp_id: sccp_id,
+                    date_from: date_from, 
+                    date_to: date_to
                 },
                 success: function(response) {
                     if (response.status) {

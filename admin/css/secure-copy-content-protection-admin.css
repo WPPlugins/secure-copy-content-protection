@@ -141,6 +141,16 @@
     z-index: 100001;
 }
 
+#sccp_export_filters .select2-container.select2-container--default.select2-container--open {
+    bottom: 0;
+    z-index: 1100000 !important;
+}
+
+.ays-modal-body .select2-container.select2-container--default.select2-container--open {
+    top: unset!important;
+    left: 0 !important;
+}
+
 #sccp_export_filters .export_results_count p {
     margin: 0;
     font-size: 16px;

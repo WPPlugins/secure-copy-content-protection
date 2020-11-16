@@ -413,16 +413,21 @@ class Secure_Copy_Content_Protection_Admin {
 	public function ays_sccp_results_export_file(){
     	global $wpdb;
 		error_reporting(0);
-		$id = $_REQUEST['sccp_id'];
-		$type = isset($_REQUEST['type']) ? $_REQUEST['type'] : '';
-		$get_sccp_query = '';
-    	if (isset($id) && !empty($id)) {
-			$ids = implode(',', $id);
-			$get_sccp_query  = ' WHERE subscribe_id IN ('.$ids.')';
-		}
 
-		$sql                 = "SELECT subscribe_id, subscribe_email, user_ip, vote_date, user_id, user_address FROM {$wpdb->prefix}ays_sccp_reports ".$get_sccp_query;
-		$formfields          = $wpdb->get_results($sql, 'ARRAY_A');
+		$type = isset($_REQUEST['type']) ? $_REQUEST['type'] : '';
+
+		$shortcode_ids = "SELECT DISTINCT subscribe_id FROM {$wpdb->prefix}ays_sccp_reports";			
+   		$short_id = (isset($_REQUEST['sccp_id']) && $_REQUEST['sccp_id'] != null) ? implode(',', $_REQUEST['sccp_id']) : $shortcode_ids;
+
+		$date_from = isset($_REQUEST['date_from']) && $_REQUEST['date_from'] != '' ? $_REQUEST['date_from'] : '2000-01-01';
+    	$date_to = isset($_REQUEST['date_to']) && $_REQUEST['date_to'] != '' ? $_REQUEST['date_to'] : current_time('Y-m-d');
+
+		$sql = "SELECT subscribe_id, subscribe_email, user_ip, vote_date, user_id, user_address 
+				FROM {$wpdb->prefix}ays_sccp_reports 
+				WHERE subscribe_id IN ($short_id) 
+             	AND vote_date BETWEEN '$date_from' AND '$date_to 23:59:59'";
+
+		$formfields = $wpdb->get_results($sql, 'ARRAY_A');
 
 		switch($type){
             case 'csv':
@@ -468,16 +473,21 @@ class Secure_Copy_Content_Protection_Admin {
         error_reporting(0);
        	if (isset($_REQUEST['action']) && $_REQUEST['action'] == 'ays_sccp_results_export_filter') {
 			$shortcode_ids = "SELECT DISTINCT subscribe_id FROM {$wpdb->prefix}ays_sccp_reports";			
-
        		$short_id = (isset($_REQUEST['sccp_id']) && $_REQUEST['sccp_id'] != null) ? implode(',', $_REQUEST['sccp_id']) : $shortcode_ids;
-       		
+       		$all_ids = $wpdb->get_results($shortcode_ids);
+       		$date_from = isset($_REQUEST['date_from']) && $_REQUEST['date_from'] != '' ? $_REQUEST['date_from'] : '2000-01-01';
+        	$date_to = isset($_REQUEST['date_to']) && $_REQUEST['date_to'] != '' ? $_REQUEST['date_to'] : current_time('Y-m-d');
 
-            $sql = "SELECT COUNT(subscribe_id) AS qanak FROM {$wpdb->prefix}ays_sccp_reports WHERE subscribe_id IN ($short_id)";            
-
-            $results = $wpdb->get_row($sql);
+            $sql = "SELECT COUNT(subscribe_id) AS qanak FROM {$wpdb->prefix}ays_sccp_reports
+             WHERE subscribe_id IN ($short_id)
+             AND vote_date BETWEEN '$date_from' AND '$date_to 23:59:59'";
+            $results = $wpdb->get_var($sql);
 	        ob_end_clean();
 	        $ob_get_clean = ob_get_clean();
-	        echo json_encode($results);
+            $res = array(
+            	'results' => $results
+            );
+	        echo json_encode($res);
 	        wp_die();
         }
     }

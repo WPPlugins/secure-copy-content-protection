@@ -68,6 +68,16 @@
                         <button type="button" class="ays_sccpid_clear button button-small wp-picker-default"><?=__("Clear", $this->plugin_name)?></button>
                         <select name="sccp_id-select[]" id="sccp_id-filter" multiple="multiple"></select>
                     </div>
+                    <div class="filter-block">
+                        <div class="filter-block filter-col">
+                            <label for="sccp_start-date-filter"><?=__("Start Date from", $this->plugin_name)?></label>
+                            <input type="date" name="start-date-filter" id="sccp_start-date-filter">
+                        </div>
+                        <div class="filter-block filter-col">
+                            <label for="sccp_end-date-filter"><?=__("Start Date to", $this->plugin_name)?></label>
+                            <input type="date" name="end-date-filter" id="sccp_end-date-filter">
+                        </div>
+                    </div>
                 </form>
             </div>
 
