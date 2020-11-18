@@ -184,6 +184,7 @@ class Secure_Copy_Content_Protection_Admin {
 		$ays_users_roles = $wp_roles->roles;
 
 		// wp_enqueue_script('wp-color-picker-alpha', plugin_dir_url(__FILE__) . 'js/wp-color-picker-alpha.min.js', array('wp-color-picker'), '2.1.3', true);
+		wp_enqueue_script( $this->plugin_name.'-wp-color-picker-alpha', plugin_dir_url(__FILE__) . 'js/wp-color-picker-alpha.min.js', array('wp-color-picker'), $this->version, true);
         // wp_enqueue_editor();
 		wp_enqueue_script('jquery-ui-datepicker');
 		wp_enqueue_media();
@@ -213,6 +214,16 @@ class Secure_Copy_Content_Protection_Admin {
 			'loader_url'     	=> SCCP_ADMIN_URL . '/images/rocket.svg',
 			'bc_user_role'    	=> $ays_users_roles,
 		));
+
+		$color_picker_strings = array(
+			'clear'            => __( 'Clear', $this->plugin_name ),
+			'clearAriaLabel'   => __( 'Clear color', $this->plugin_name ),
+			'defaultString'    => __( 'Default', $this->plugin_name ),
+			'defaultAriaLabel' => __( 'Select default color', $this->plugin_name ),
+			'pick'             => __( 'Select Color', $this->plugin_name ),
+			'defaultLabel'     => __( 'Color value', $this->plugin_name ),
+		);
+		wp_localize_script( $this->plugin_name.'-wp-color-picker-alpha', 'wpColorPickerL10n', $color_picker_strings );
 
 	}
 
