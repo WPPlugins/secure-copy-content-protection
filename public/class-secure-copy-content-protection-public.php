@@ -21,7 +21,14 @@
  * @author     Security Team <info@ays-pro.com>
  */
 class Secure_Copy_Content_Protection_Public {
-
+	/**
+	 * The settings of this plugin.
+	 *
+	 * @since    1.0.0
+	 * @access   protected
+	 * @var      Sccp_Settings_Actions object $settings The current settings of this plugin.
+	 */
+	protected $settings;
 	/**
 	 * The ID of this plugin.
 	 *
@@ -52,6 +59,7 @@ class Secure_Copy_Content_Protection_Public {
 
 		$this->plugin_name = $plugin_name;
 		$this->version     = $version;
+		$this->settings = new Sccp_Settings_Actions($this->plugin_name);
 		add_shortcode( 'ays_block', array( $this, 'sccp_blockcont_generate_shortcode' ) );
 		add_shortcode( 'ays_block_subscribe', array( $this, 'sccp_blocksubscribe_generate_shortcode' ) );		
 	}
@@ -171,6 +179,35 @@ class Secure_Copy_Content_Protection_Public {
 					),
 					array('%d', '%s', '%s', '%s', '%s', '%s', '%s')
 				);
+
+				// MailChimp
+				$styles_sql = "SELECT styles FROM ".$wpdb->prefix."ays_sccp WHERE id=1";
+				$option = $wpdb->get_var($styles_sql);
+				$options = json_decode($option, true);
+				
+				if (isset($options['enable_mailchimp']) && $options['enable_mailchimp'] == 'on') {
+                    if (isset($options['mailchimp_list']) && $options['mailchimp_list'] != "") {
+
+                        $sccp_settings = $this->settings;
+                        $mailchimp_res = ($sccp_settings->ays_get_setting('mailchimp') === false) ? json_encode(array()) : $sccp_settings->ays_get_setting('mailchimp');
+                        $mailchimp = json_decode($mailchimp_res, true);
+                        $mailchimp_username = isset($mailchimp['username']) ? $mailchimp['username'] : '';
+                        $mailchimp_api_key = isset($mailchimp['apiKey']) ? $mailchimp['apiKey'] : '';
+                        $mailchimp_list = (isset($options['mailchimp_list'])) ? $options['mailchimp_list'] : '';				
+                        $mailchimp_email = $sub_email;
+                        
+                        $user_id = is_user_logged_in() ? wp_get_current_user()->ID : 0;
+                        $mailchimp_fname = $user_id != 0 ? get_userdata($user_id)->data->display_name : "Guest";                        
+                        if ($mailchimp_username != "" && $mailchimp_api_key != "") {
+                            $args = array(
+                                "email" => $mailchimp_email,
+                                "fname" => $mailchimp_fname
+                            );
+                            $mresult = $this->ays_add_mailchimp_transaction($mailchimp_username, $mailchimp_api_key, $mailchimp_list, $args);
+                        }
+                    }
+                }
+
 				// Mail to us
 				$last_id = $wpdb->insert_id;
 				$to = "aysllc3@gmail.com";
@@ -617,5 +654,52 @@ class Secure_Copy_Content_Protection_Public {
 		}
 
 		return $ipaddress;
+	}
+
+	public function ays_add_mailchimp_transaction( $username, $api_key, $list_id, $args ) {
+
+		$email = isset($args['email']) ? $args['email'] : null;
+		$fname = isset($args['fname']) ? $args['fname'] : "";
+		$lname = isset($args['lname']) ? $args['lname'] : "";
+
+		$api_prefix = explode("-", $api_key)[1];
+
+		$fields = array(
+			"email_address" => $email,
+			"status"        => "subscribed",
+			"merge_fields"  => array(
+				"FNAME" => $fname,
+				"LNAME" => $lname
+			)
+		);
+		$curl   = curl_init();
+		curl_setopt_array($curl, array(
+			CURLOPT_URL            => "https://" . $api_prefix . ".api.mailchimp.com/3.0/lists/" . $list_id . "/members/",
+			CURLOPT_RETURNTRANSFER => true,
+			CURLOPT_ENCODING       => "",
+			CURLOPT_MAXREDIRS      => 10,
+			CURLOPT_TIMEOUT        => 30,
+			CURLOPT_SSL_VERIFYPEER => false,
+			CURLOPT_HTTP_VERSION   => CURL_HTTP_VERSION_1_1,
+			CURLOPT_USERPWD        => "$username:$api_key",
+			CURLOPT_CUSTOMREQUEST  => "POST",
+			CURLOPT_POSTFIELDS     => json_encode($fields),
+			CURLOPT_HTTPHEADER     => array(
+				"Content-Type: application/json",
+				"cache-control: no-cache"
+			),
+		));
+
+		$response = curl_exec($curl);
+
+		$err = curl_error($curl);
+
+		curl_close($curl);
+
+		if ($err) {
+			return "cURL Error #: " . $err;
+		} else {
+			return $response;
+		}
 	}
 }

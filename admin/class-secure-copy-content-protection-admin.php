@@ -40,6 +40,7 @@ class Secure_Copy_Content_Protection_Admin {
 	 */
 	private $version;
 	private $results_obj;
+	private $settings_obj;
 
 	/**
 	 * Initialize the class and set its properties.
@@ -295,6 +296,15 @@ class Secure_Copy_Content_Protection_Admin {
             array($this, 'display_plugin_sccp_results_to_view_page') 
         );
         add_action("load-$hook_results", array($this, 'screen_option_results'));
+
+		$hook_settings = add_submenu_page( $this->plugin_name,
+            __('General Settings', $this->plugin_name),
+            __('General Settings', $this->plugin_name),
+            'manage_options',
+            $this->plugin_name . '-settings',
+            array($this, 'display_plugin_sccp_settings_page') 
+        );
+        add_action("load-$hook_settings", array($this, 'screen_option_settings'));
 		add_submenu_page( $this->plugin_name,
             __('Featured Plugins', $this->plugin_name),
             __('Featured Plugins', $this->plugin_name),
@@ -527,7 +537,15 @@ class Secure_Copy_Content_Protection_Admin {
 
 	public function display_plugin_setup_page() {
 		require_once('partials/secure-copy-content-protection-admin-display.php');
-	}	
+	}
+
+	public function screen_option_settings() {
+        $this->settings_obj = new Sccp_Settings_Actions($this->plugin_name);
+    }
+
+	public function display_plugin_sccp_settings_page(){
+        include_once('partials/settings/secure-copy-content-protection-settings.php');
+    }		
 
 	public function display_plugin_sccp_featured_plugins_page(){
         include_once('partials/features/secure-copy-content-protection-featured-display.php');
@@ -567,6 +585,54 @@ class Secure_Copy_Content_Protection_Admin {
 
 		add_screen_option($option, $args);
 		$this->results_obj = new Sccp_Results_List_Table($this->plugin_name);
+		$this->settings_obj = new Sccp_Settings_Actions($this->plugin_name);
+
 	}
 
+	// Mailchimp - Get mailchimp lists
+    public function ays_get_mailchimp_lists($username, $api_key){
+        error_reporting(0);
+        if($username == ""){
+            return array(
+                'total_items' => 0
+            );
+        }
+        if($api_key == ""){
+            return array(
+                'total_items' => 0
+            );
+        }
+        
+        $api_prefix = explode("-",$api_key)[1];
+        
+        $curl = curl_init();
+
+        curl_setopt_array($curl, array(
+            CURLOPT_URL => "https://".$api_prefix.".api.mailchimp.com/3.0/lists/?count=100",
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_ENCODING => "",
+            CURLOPT_MAXREDIRS => 10,
+            CURLOPT_TIMEOUT => 30,
+            CURLOPT_SSL_VERIFYPEER => false,
+            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+            CURLOPT_CUSTOMREQUEST => "GET",
+            CURLOPT_USERPWD => "$username:$api_key",
+            CURLOPT_HTTPAUTH => CURLAUTH_BASIC,
+            CURLOPT_HTTPHEADER => array(
+                "Content-Type: application/json",
+                "cache-control: no-cache"
+            ),
+        ));
+
+        $response = curl_exec($curl);
+        $err = curl_error($curl);
+
+        curl_close($curl);
+
+        if ($err) {
+      		//echo "cURL Error #:" . $err;
+        } else {
+            return json_decode($response, true);
+        }
+    }
 }

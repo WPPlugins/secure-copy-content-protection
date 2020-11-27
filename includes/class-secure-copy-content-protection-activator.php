@@ -60,6 +60,15 @@ class Secure_Copy_Content_Protection_Activator {
                       PRIMARY KEY (`id`)
                     )".SCCP_CHARSET.";";
             dbDelta( $sql );
+			$sql = "CREATE TABLE `" . SCCP_SETTINGS . "` (
+                      `id` INT(11) NOT NULL AUTO_INCREMENT,
+                      `meta_key` TEXT NULL DEFAULT NULL,
+                      `meta_value` TEXT NULL DEFAULT NULL,
+	                  `note` TEXT NULL DEFAULT NULL,
+	                  `options` TEXT NULL DEFAULT NULL,
+                      PRIMARY KEY (`id`)
+                    )".SCCP_CHARSET.";";
+            dbDelta( $sql );
 			$sql = "CREATE TABLE `" . SCCP_REPORTS . "` (
                       `id` INT(16) UNSIGNED NOT NULL AUTO_INCREMENT,
                       `subscribe_id` INT(11) UNSIGNED NOT NULL,
@@ -76,6 +85,28 @@ class Secure_Copy_Content_Protection_Activator {
 			self::insert_default_data();
 			update_option('sccp_db_version', SCCP_DB_VERSION);
 		}
+
+		$metas = array(
+            "mailchimp"
+        );
+        
+        foreach($metas as $meta_key){
+            $meta_val = "";            
+            $sql = "SELECT COUNT(*) FROM `".SCCP_SETTINGS."` WHERE `meta_key` = '".$meta_key."'";
+            $result = $wpdb->get_var($sql);
+            if(intval($result) == 0){
+                $result = $wpdb->insert(
+                    SCCP_SETTINGS,
+                    array(
+                        'meta_key'    => $meta_key,
+                        'meta_value'  => $meta_val,
+                        'note'        => "",
+                        'options'     => ""
+                    ),
+                    array( '%s', '%s', '%s', '%s' )
+                );
+            }
+        }
 	}
 
 	public static function insert_default_data() {

@@ -15,6 +15,11 @@ class Secure_Copy_Content_Protection_Actions {
 			$except_types      = isset($data['sccp_except_post_types']) ? json_encode($data['sccp_except_post_types']) : '';
 			$protection_text   = isset($data['sccp_notification_text']) ? stripslashes($data['sccp_notification_text']) : __('You cannot copy content of this page', $this->plugin_name);
 			$audio             = isset($data['upload_audio_url']) ? trim($data['upload_audio_url']) : "";
+
+			// MailChimp
+            $enable_mailchimp          = isset($data['ays_enable_mailchimp']) && $data['ays_enable_mailchimp'] == 'on' ? "on": "off";
+            $mailchimp_list             = !isset($data['ays_mailchimp_list'])?"":$data['ays_mailchimp_list'];
+
 			$options           = array(
 				"left_click"      => (isset($data["sccp_enable_left_click"])) ? "checked" : "",
 				"developer_tools" => (isset($data["sccp_enable_developer_tools"])) ? "checked" : "",
@@ -115,6 +120,8 @@ class Secure_Copy_Content_Protection_Actions {
 				"tooltip_padding"  		=> isset($data['ays_tooltip_padding']) ? $data['ays_tooltip_padding'] : "5",
 				"ays_sccp_custom_class" => isset($data['ays_sccp_custom_class']) ? $data['ays_sccp_custom_class'] : "",
 				"exclude_css_selectors" => isset($data['ays_sccp_exclude_css_selectors']) ? $data['ays_sccp_exclude_css_selectors'] : "",
+				'mailchimp_list'        => $mailchimp_list,
+				'enable_mailchimp'      => $enable_mailchimp,
 				"custom_css"       		=> isset($data['custom_css']) ? $data['custom_css'] : "",
 			);
 

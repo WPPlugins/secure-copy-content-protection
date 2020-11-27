@@ -125,6 +125,10 @@ class Secure_Copy_Content_Protection {
 		require_once plugin_dir_path(dirname(__FILE__)) . 'admin/class-secure-copy-content-protection-actions.php';
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/partials/subscribe/actions/secure-copy-content-protection-subscribe-actions.php';
 
+		/**
+         * The class is responsible for showing poll settings
+         */
+        require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/partials/settings/secure-copy-content-protection-settings-actions.php';
 
 		/**
 		 * The class responsible for defining all actions that occur in the public-facing

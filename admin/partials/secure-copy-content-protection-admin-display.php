@@ -53,6 +53,30 @@ $bc_header_text = isset($data["options"]["bc_header_text"]) && !empty($data["opt
 
 $disable_js_msg = isset($data["options"]["disable_js_msg"]) && !empty($data["options"]["disable_js_msg"]) ? stripslashes($data["options"]["disable_js_msg"]) : __('Javascript not detected. Javascript required for this site to function. Please enable it in your browser settings and refresh this page.', $this->plugin_name);
 
+$sccp_settings = new Sccp_Settings_Actions($this->plugin_name);
+
+$mailchimp_res = ($sccp_settings->ays_get_setting('mailchimp') === false) ? json_encode(array()) : $sccp_settings->ays_get_setting('mailchimp');
+$mailchimp = json_decode($mailchimp_res, true);
+$mailchimp_username = isset($mailchimp['username']) ? $mailchimp['username'] : '' ;
+$mailchimp_api_key = isset($mailchimp['apiKey']) ? $mailchimp['apiKey'] : '' ;
+$mailchimp_lists = $this->ays_get_mailchimp_lists($mailchimp_username, $mailchimp_api_key);
+
+$mailchimp_select = array();
+if($mailchimp_lists['total_items'] > 0){
+    foreach($mailchimp_lists['lists'] as $list){
+        $mailchimp_select[] = array(
+            'listId' => $list['id'],
+            'listName' => $list['name']
+        );
+    }
+}else{
+    $mailchimp_select = __( "There are no lists", $this->plugin_name );
+}
+
+// MailChimp
+$enable_mailchimp = (isset($data["styles"]['enable_mailchimp']) && $data["styles"]['enable_mailchimp'] == 'on') ? true : false;
+$mailchimp_list = (isset($data["styles"]['mailchimp_list'])) ? $data["styles"]['mailchimp_list'] : '';
+
 ?>
 <div class="wrap">
     <div class="copy_protection_wrap container-fluid">
@@ -102,6 +126,10 @@ $disable_js_msg = isset($data["options"]["disable_js_msg"]) && !empty($data["opt
                         <a href="#tab7" data-tab="tab7"
                            class="nav-tab <?= ($sccp_tab == 'tab7') ? 'nav-tab-active' : ''; ?>">
                             <?= __('PayPal', $this->plugin_name); ?>
+                        </a>
+                        <a href="#tab9" data-tab="tab9"
+                           class="nav-tab <?= ($sccp_tab == 'tab9') ? 'nav-tab-active' : ''; ?>">
+                            <?= __('Integrations', $this->plugin_name); ?>
                         </a>
                     </div>
 
@@ -1635,6 +1663,102 @@ $disable_js_msg = isset($data["options"]["disable_js_msg"]) && !empty($data["opt
                         <div class="pro_features_img">
                             <img src="<?php echo SCCP_ADMIN_URL . '/images/features/pay_pal.png'; ?>">
                         </div>
+                    </div>
+
+                    <div id="tab9"
+                         class="nav-tab-content <?= ($sccp_tab == 'tab9') ? 'nav-tab-content-active' : ''; ?>">
+                        <div class="copy_protection_header">
+                            <h5><?= __('Integrations', $this->plugin_name); ?></h5>
+                        </div>
+                        <hr/>
+                        <fieldset>
+                            <legend>
+                                <img class="ays_integration_logo" src="<?php echo SCCP_ADMIN_URL; ?>/images/integrations/mailchimp_logo.png" alt="">
+                                <h5><?php echo __('MailChimp Settings',$this->plugin_name)?></h5>
+                            </legend>
+                            <?php
+                                if(count($mailchimp) > 0):
+                            ?>
+                                <?php
+                                    if($mailchimp_username == "" || $mailchimp_api_key == ""):
+                                ?>
+                                <blockquote class="error_message">
+                                    <?php echo __(
+                                        sprintf(
+                                            "For enabling this option, please go to %s page and fill all options.",
+                                            "<a style='color:blue;text-decoration:underline;font-size:20px;' href='?page=$this->plugin_name-settings&ays_sccp_tab=tab2'>this</a>"
+                                        ),
+                                        $this->plugin_name );
+                                    ?>
+                                </blockquote>
+                                <?php
+                                    else:
+                                ?>
+                                <div class="form-group row">
+                                    <div class="col-sm-4">
+                                        <label for="ays_enable_mailchimp">
+                                            <?php echo __('Enable MailChimp',$this->plugin_name)?>
+                                        </label>
+                                    </div>
+                                    <div class="col-sm-1">
+                                        <input type="checkbox" class="ays-enable-timer1" id="ays_enable_mailchimp"
+                                               name="ays_enable_mailchimp"
+                                               value="on"
+                                               <?php
+                                                    if($mailchimp_username == "" || $mailchimp_api_key == ""){
+                                                        echo "disabled";
+                                                    }else{
+                                                        echo ($enable_mailchimp == 'on') ? 'checked' : '';
+                                                    }
+                                               ?>/>
+                                    </div>
+                                </div>
+                                <hr>
+                                <div class="form-group row">
+                                    <div class="col-sm-4">
+                                        <label for="ays_mailchimp_list">
+                                            <?php echo __('MailChimp list',$this->plugin_name)?>
+                                        </label>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <?php if(is_array($mailchimp_select)): ?>
+                                            <select name="ays_mailchimp_list" id="ays_mailchimp_list"
+                                               <?php
+                                                    if($mailchimp_username == "" || $mailchimp_api_key == ""){
+                                                        echo 'disabled';
+                                                    }
+                                                ?>>
+                                                <option value="" disabled selected>Select list</option>
+                                            <?php foreach($mailchimp_select as $mlist): ?>
+                                                <option <?php echo ($mailchimp_list == $mlist['listId']) ? 'selected' : ''; ?>
+                                                    value="<?php echo $mlist['listId']; ?>"><?php echo $mlist['listName']; ?></option>
+                                            <?php endforeach; ?>
+                                            </select>
+                                        <?php else: ?>
+                                            <span><?php echo $mailchimp_select; ?></span>
+                                        <?php endif; ?>
+                                    </div>
+                                </div>
+                                <?php
+                                    endif;
+                                ?>
+                            <?php
+                                else:
+                            ?>
+                                <blockquote class="error_message">
+                                    <?php echo __(
+                                        sprintf(
+                                            "For enabling this option, please go to %s page and fill all options.",
+                                            "<a style='color:blue;text-decoration:underline;font-size:20px;' href='?page=$this->plugin_name-settings&ays_quiz_tab=tab2'>this</a>"
+                                        ),
+                                        $this->plugin_name );
+                                    ?>
+                                </blockquote>
+                            <?php
+                                endif;
+                            ?>
+                        </fieldset> <!-- MailChimp Settings -->
+                        <hr/>
                     </div>
 
                     <?php

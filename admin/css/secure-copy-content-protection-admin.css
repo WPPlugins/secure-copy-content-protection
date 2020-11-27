@@ -122,6 +122,52 @@
     background: #f1f1f1;
 }
 
+.nav-tab-content fieldset,
+.ays-settings-wrapper fieldset {
+    border: 1px solid #aaa;
+    padding: 10px;
+}
+
+.nav-tab-content legend,
+.ays-settings-wrapper legend {
+    width: auto;
+    padding: 0 5px;
+}
+.nav-tab-content legend h5,
+.ays-settings-wrapper legend h5 {
+    display: inline-block;
+}
+
+.nav-tab-content fieldset, .ays-settings-wrapper fieldset {
+    border: 1px solid #aaa;
+    padding: 10px;
+}
+
+.nav-tab-content legend, .ays-settings-wrapper legend {
+    width: auto;
+    padding: 0 5px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.nav-tab-content legend h5, .ays-settings-wrapper legend h5 {
+    display: inline-block;
+    margin: 0px 10px 5px;
+}
+
+blockquote.error_message {
+    color: crimson;
+    font-size: 16px;
+    font-style: italic;
+    border-color: crimson;
+}
+
+blockquote.error_message a {
+    color: brown;
+    font-weight: bold;
+}
+
 /* EXPORT FILTER */
 
 #sccp_export_filters .ays-sccp-preloader {

@@ -1,7 +1,7 @@
 <?php
 global $wpdb;
 if (!defined('SCCP_DB_VERSION')) {
-	define('SCCP_DB_VERSION', '1.6.3');
+	define('SCCP_DB_VERSION', '1.6.4');
 }
 
 if (!defined('SCCP_TABLE')) {
@@ -14,6 +14,10 @@ if(!defined( 'SCCP_BLOCK_CONTENT')) {
 
 if(!defined( 'SCCP_BLOCK_SUBSCRIBE')) {
     define( 'SCCP_BLOCK_SUBSCRIBE', $wpdb->prefix . 'ays_sccp_block_subscribe' );
+}
+
+if(!defined( 'SCCP_SETTINGS')) {
+    define( 'SCCP_SETTINGS', $wpdb->prefix . 'ays_sccp_settings' );
 }
 
 if(!defined( 'SCCP_REPORTS')) {
