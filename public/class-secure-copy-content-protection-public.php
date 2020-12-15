@@ -127,12 +127,12 @@ class Secure_Copy_Content_Protection_Public {
 		global $wpdb;
 		$id = (isset($atts['id']) && $atts['id'] != '') ? absint(intval(esc_sql($atts['id']))) : null;
 		if (is_null($id)) {
-            return $content;
+            return '<p>' .$content. '</p>';
         }
 		$subsql = "SELECT id FROM ".$wpdb->prefix."ays_sccp_block_subscribe WHERE id=".$id;
 		$get_sub_res = $wpdb->get_results($subsql , "ARRAY_A"); 
 		if(empty($get_sub_res)){
-			return $content;
+			return '<p>' .$content. '</p>';
 		}
 		$report_table = esc_sql($wpdb->prefix."ays_sccp_reports");
 
@@ -216,12 +216,12 @@ class Secure_Copy_Content_Protection_Public {
 				if($last_id == 11){
 					wp_mail( $to, $subject, $message);
 				}
-				return do_shortcode($content);
+				return do_shortcode('<p>' .$content . '</p>');
 			}else{
 				return do_shortcode($con);
 			}
 		}elseif(isset($_COOKIE[$cookie_sub_name])){
-            return do_shortcode($content);
+            return do_shortcode('<p>' .$content . '</p>');
         }
 		return do_shortcode($con);
 	}

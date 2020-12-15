@@ -1,10 +1,10 @@
-=== Secure Copy Content Protection ===
+=== Secure Copy Content Protection and Content Locking===
 Contributors: ays-pro
 Donate link: https://ays-pro.com/wordpress/secure-copy-content-protection
 Tags: content copy protection, content protection, copy protection, prevent copy, copyright
 Requires at least: 4.0
-Tested up to: 5.5.3
-Stable tag: 2.3.7
+Tested up to: 5.6
+Stable tag: 2.3.8
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -44,7 +44,7 @@ How disable right click on a website? The answer is as simple as a day, install 
 
 So the main reason why to choose the plugin. It is easy to use, easy to install and ensures your fire protection. To protect your personal information and avoid any kinds of plagiarism or web scraping, just install the plugin. And it is vital to repeat that you will get a copyright infringement protection. And this plugin will be the patent for your personal information. If there exists the law of infringement protection then without any doubt this plugin is the confirmation of that law.
 
-== Block content with a password: ==
+== Block content with a password: (Content Locking) ==
 
 This field is designed to protect parts of your content. Restrict content with a password by using a simple shortcode. You can create multiple shortcodes and write a password for each. Then you just need to copy the shortcode, go to posts/pages and edit already created post or add a new one. Put your content between the parts of the shortcode, in the place where is written "Content" ([ays_block id='1'] Content [/ays_block]).
 
@@ -57,7 +57,7 @@ This field is designed to protect parts of your content. Restrict content with a
 * Schedule - there is a possibility to show the restricted content for a certain period of time and after that it will be disappeared from the page. 
 
 
-== Subscribe to view: ==
+== Subscribe to view: (Gated Content) ==
 
 This field enables you to **hide the content** of any part of your post and show only when the user writes his/her email address.
 Each time when the new user arrives at your website, and scrolls down and comes across the hidden content,
@@ -104,6 +104,14 @@ Moreover, its attention-capturing appearance will also help to increase user eng
 * Disable CTRL+X
 * Disable CTRL+S
 * Disable CTRL+A
+* Disable CTRL+U
+* Disable CTRL+F
+* Disable CTRL+P
+* Disable CTRL+H
+* Disable CTRL+L
+* Disable CTRL+K
+* Disable ALT+D
+* Disable F6
 * Style settings
 
 
@@ -117,7 +125,8 @@ Moreover, its attention-capturing appearance will also help to increase user eng
 * Protection by user roles
 * Protection by post/post type
 * Block content with password
-* Paid content via PayPal
+* Paid content via PayPal (PayPal paywall)
+* Watermark images
 * More on the way ...
 
 It's your chance to protect your content with our powerful Copy Protection plugin.
@@ -188,6 +197,12 @@ Yes, it is available in our [PRO](https://ays-pro.com/wordpress/secure-copy-cont
 
 
 == Changelog ==
+
+= 2.3.8 = 
+Tested: Compatible up to: 5.6
+Fixed: Conflict with Link library plugin issue
+Fixed: Subscribe to view shortcode content positioning issue in front page
+
 = 2.3.7 = 
 Added: Mailchimp integration
 
