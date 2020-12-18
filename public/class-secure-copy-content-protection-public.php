@@ -147,8 +147,12 @@ class Secure_Copy_Content_Protection_Public {
 								</div>
 								<form action="" class="ays_sb_form" method="post">
 									<div class="subscribe_form">
-										<input type="email" class="ays_sccp_sb_email" required name="ays_sb_email_form_'.$id.'" placeholder="'.__('Type your email address').'">
-										<input type="submit" class="ays_sccp_sb_sbm" name="subscribe_sub_'.$id.'" value="'.__('Subscribe').'">
+									<div class="subscribe_form_email">
+										<input type="email" class="ays_sccp_sb_email ays_sccp_sb_field" required name="ays_sb_email_form_'.$id.'" placeholder="'.__('Type your email address').'">
+									</div>
+									<div class="subscribe_form_email">
+										<input type="submit" class="ays_sccp_sb_sbm ays_sccp_sb_field" name="subscribe_sub_'.$id.'" value="'.__('Subscribe').'">
+									</div>
 									</div>
 								</form>
 							</div>';		
