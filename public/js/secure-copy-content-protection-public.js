@@ -26,8 +26,8 @@
     });
 
     $(document).on('click', 'input.ays_sccp_sb_sbm', function () {
-    	var val = $(this).parent().find('input.ays_sccp_sb_email').val();
-    	var inp = $(this).parent().find('input.ays_sccp_sb_email');
+    	var val = $(this).parent().parent().find('input.ays_sccp_sb_email').val();
+    	var inp = $(this).parent().parent().find('input.ays_sccp_sb_email');
     	inp.removeClass('ays_red_border');
     	inp.removeClass('ays_green_border');
 		var valid = val.isValidEmail();
