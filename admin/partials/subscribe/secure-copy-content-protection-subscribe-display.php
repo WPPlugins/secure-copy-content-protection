@@ -13,7 +13,7 @@ $data_check = !empty( $data_check[0]) ? implode(' ', $data_check[0]) : '';
 $data_check_id = isset($data_check) && $data_check == '' ? "false" : "true";
 
 $bs_last_id = $data_lastId['AUTO_INCREMENT'];
-
+$block_subscribe = array_reverse($data);
 ?>
 <div class="wrap" style="position:relative;">
     <div class="container-fluid">
@@ -35,7 +35,7 @@ $bs_last_id = $data_lastId['AUTO_INCREMENT'];
                         style="margin-bottom: 20px"><?= __('Add new', $this->plugin_name); ?></button>
                 <div class="all_block_subscribes" data-last-id="<?php echo $bs_last_id; ?>">
                     <?php
-                     foreach ( $data as $key => $blocsubscribe ) { 
+                     foreach ( $block_subscribe as $key => $blocsubscribe ) { 
                         $block_id = isset($blocsubscribe['id']) ? absint( intval($blocsubscribe['id'])) : $bs_last_id;
                         $block_options = isset($blocsubscribe['options']) ? json_decode($blocsubscribe['options'], true) : array();
                         $block_sub_require_verification = isset($block_options['require_verification']) && $block_options['require_verification'] == 'on' ? 'checked' : '';

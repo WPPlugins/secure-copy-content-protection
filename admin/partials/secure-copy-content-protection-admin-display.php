@@ -76,6 +76,7 @@ if($mailchimp_lists['total_items'] > 0){
 // MailChimp
 $enable_mailchimp = (isset($data["styles"]['enable_mailchimp']) && $data["styles"]['enable_mailchimp'] == 'on') ? true : false;
 $mailchimp_list = (isset($data["styles"]['mailchimp_list'])) ? $data["styles"]['mailchimp_list'] : '';
+$block_content_data = array_reverse($data['block_content_data']);
 
 ?>
 <div class="wrap">
@@ -1122,7 +1123,7 @@ $mailchimp_list = (isset($data["styles"]['mailchimp_list'])) ? $data["styles"]['
                                 style="margin-bottom: 20px"><?= __('Add new', $this->plugin_name); ?></button>
                         <div class="all_block_contents" data-last-id="<?php echo $bc_last_id; ?>">
                             <?php
-                             foreach ( $data['block_content_data'] as $key => $blocont ) { 
+                             foreach ( $block_content_data as $key => $blocont ) { 
                                 $block_id = isset($blocont['id']) ? $blocont['id'] : $bc_last_id;
                                 $block_password = isset($blocont['password']) ? $blocont['password'] : '';
                                 $bc_options = json_decode($blocont['options'], true);

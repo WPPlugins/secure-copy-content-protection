@@ -494,7 +494,7 @@
                content += "<option  value='" + key + "' >" + sccp.bc_user_role[key]['name'] + "</option>";              
             }
                
-            $('.all_block_contents').append(' <div class="blockcont_one" id="blocont' + id + '">\n' +
+            $('.all_block_contents').prepend(' <div class="blockcont_one" id="blocont' + id + '">\n' +
                 '                    <div class="copy_protection_container form-group row ays_bc_row">\n' +
                 '                        <div class="col">\n' +
                 '                            <label for="sccp_blockcont_shortcode" class="sccp_bc_label">Shortcode</label>\n' +
@@ -608,7 +608,7 @@
                 sub_id ++;
             }
 
-            $('.all_block_subscribes').append(' <div class="blockcont_one" id="blocksub' + sub_id + '">\n' +
+            $('.all_block_subscribes').prepend(' <div class="blockcont_one" id="blocksub' + sub_id + '">\n' +
                 '    <div class="copy_protection_container form-group row ays_bc_row">\n' +
                 '        <div class="col sccp_block_sub">\n' +
                 '            <div class="sccp_block_sub_label_inp">\n'+

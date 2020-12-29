@@ -4,7 +4,7 @@ Donate link: https://ays-pro.com/wordpress/secure-copy-content-protection
 Tags: content copy protection, content protection, copy protection, prevent copy, copyright
 Requires at least: 4.0
 Tested up to: 5.6
-Stable tag: 2.4.0
+Stable tag: 2.4.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -14,9 +14,9 @@ Copy Protection plugin is activated it disables the right click, copy paste, con
 
 ### Wordpress Copy Content Protection
 
-* [Secure Copy Content Protection](https://ays-pro.com/wordpress/secure-copy-content-protection)
-* [Secure Copy Content Protection Free Demo](https://freedemo.ays-pro.com/copy-protection-demo-free/)
-* [Secure Copy Content Protection Pro Demo](https://prodemo.ays-pro.com/copy-protection-demo-pro/)
+* [WordPress Content Protection plugin pricing](https://ays-pro.com/wordpress/secure-copy-content-protection)
+* [Secure Copy Content Protection Free Demo](http://bit.ly/34T7sp0)
+* [Secure Copy Content Protection Pro Demo](http://bit.ly/38GxXix)
 
 https://www.youtube.com/watch?v=03Xc486WmCw
 
@@ -197,6 +197,8 @@ Yes, it is available in our [PRO](https://ays-pro.com/wordpress/secure-copy-cont
 
 
 == Changelog ==
+= 2.4.1 =
+Changed: The ordering while creating a new shortcode
 
 = 2.4.0 =
 Fixed: Email checking JS error
