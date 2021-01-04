@@ -46,9 +46,7 @@ $mailchimp_api_key  = isset($mailchimp['apiKey']) ? $mailchimp['apiKey'] : '';
                 </div>
                 <div class="ays-sccp-tabs-wrapper">                    
                     <div id="tab2"
-                         class="ays-sccp-tab-content <?php echo ($ays_sccp_tab == 'tab2') ? 'ays-sccp-tab-content-active' : ''; ?>">
-                        <p class="ays-subtitle"><?php echo __('Integrations', $this->plugin_name) ?></p>
-                        <hr/>
+                         class="ays-sccp-tab-content <?php echo ($ays_sccp_tab == 'tab2') ? 'ays-sccp-tab-content-active' : ''; ?>">                        
                         <fieldset>
                             <legend>
                                 <img class="ays_integration_logo" src="<?php echo SCCP_ADMIN_URL; ?>/images/integrations/mailchimp_logo.png" alt="">

@@ -39,7 +39,7 @@
                                 </div>
                             </th>
                             <th class="price-info">
-                                <div class="price-now"><span>$69</span>
+                                <div class="price-now"><span>$89</span>
                                 </div>
                             </th>
                         </tr>

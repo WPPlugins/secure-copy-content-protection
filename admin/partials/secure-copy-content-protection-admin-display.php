@@ -751,7 +751,7 @@ $block_content_data = array_reverse($data['block_content_data']);
                         <hr>
                         <div class="copy_protection_container form-group row">
                             <div class="col-sm-3">
-                                <label for="sccp_enable_ctrll"><?= __("Disable CTRL-Լ/CMD-Լ", $this->plugin_name); ?></label>
+                                <label for="sccp_enable_ctrll"><?= __("Disable CTRL-L/CMD-L", $this->plugin_name); ?></label>
                                 <a class="ays_help" data-toggle="tooltip"
                                    title="<?= __('Does not allow to select the browser address bar', $this->plugin_name) ?>">
                                     <i class="ays_fa ays_fa_info_circle"></i>
