@@ -159,8 +159,7 @@ class Secure_Copy_Content_Protection_Public {
 
 		$cookie_sub_name = 'bs_email_'.$id;
 		if (isset($_POST['subscribe_sub_'.$id])) {
-
-			$c_ip = file_get_contents("http://api.db-ip.com/v2/free/".$user_ip);
+			$c_ip = file_get_contents("https://api.db-ip.com/v2/free/".$user_ip);
             $c_data = json_decode($c_ip,true);
             $sub_city = isset($c_data["city"]) && !empty($c_data["city"]) ? $c_data["city"].", " : '';
             $sub_country_name = isset($c_data["countryName"]) && !empty($c_data["countryName"]) ? $c_data["countryName"] : '';
@@ -359,15 +358,15 @@ class Secure_Copy_Content_Protection_Public {
 			        }
 
 					$con = do_shortcode('<div class="conblock_div">
-								<p>' . $bc_header_text . '</p>
-								<div class="conblock_icon">
-									<img src="'.SCCP_PUBLIC_URL.'/images/lock.png" class="ays_sccp_lock" alt="Lock">
-								</div>
-								<form action="" method="post">
-									<input type="password" required name="pass_form" placeholder="'.__('Password').'">
-									<input type="submit" name="sub_form_'.$id.'" value="'.__('Submit').'">
-								</form>
-							</div>');
+												<p>' . $bc_header_text . '</p>
+												<div class="conblock_icon">
+													<img src="'.SCCP_PUBLIC_URL.'/images/lock.png" class="ays_sccp_lock" alt="Lock">
+												</div>
+												<form action="" method="post">
+													<input type="password" required name="pass_form" placeholder="'.__('Password').'">
+													<input type="submit" name="sub_form_'.$id.'" value="'.__("Submit").'">
+												</form>
+										</div><p>');
 					if(isset($_SESSION['ays_bc_user'][$id]) && $_SESSION['ays_bc_user'][$id] == true) {
 					    $con = do_shortcode($content);
 					    return $con;

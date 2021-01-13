@@ -288,7 +288,7 @@ $block_content_data = array_reverse($data['block_content_data']);
                                 </div>
                             </div>
                             <div class="pro_features_img">
-                                <img src="<?php echo SCCP_ADMIN_URL . '/images/features/pro_version.PNG'; ?>" style="width: 1160px;">
+                                <img src="<?php echo SCCP_ADMIN_URL . '/images/features/pro_version.PNG'; ?>">
                             </div>
                         </div>
                     </div>
