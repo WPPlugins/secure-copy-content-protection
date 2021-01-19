@@ -4,7 +4,7 @@ Donate link: https://ays-pro.com/wordpress/secure-copy-content-protection
 Tags: content copy protection, content protection, copy protection, prevent copy, copyright
 Requires at least: 4.0
 Tested up to: 5.6
-Stable tag: 2.4.3
+Stable tag: 2.4.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -18,7 +18,7 @@ Copy Protection plugin is activated it disables the right click, copy paste, con
 * [Secure Copy Content Protection Free Demo](http://bit.ly/34T7sp0)
 * [Secure Copy Content Protection Pro Demo](http://bit.ly/38GxXix)
 
-https://www.youtube.com/watch?v=03Xc486WmCw
+https://www.youtube.com/watch?v=whYBGV703SM
 
 Secure Copy Content Protection is a plugin aimed at protecting web content from being plagiarized.
 
@@ -113,6 +113,10 @@ Moreover, its attention-capturing appearance will also help to increase user eng
 * Disable ALT+D
 * Disable F6
 * Style settings
+* Block content with password
+* Subscribe to view content
+* Mailchimp integration
+* Export results (CSV, XLSX, JSON)
 
 
 **[PRO](https://ays-pro.com/wordpress/secure-copy-content-protection) Features**
@@ -124,7 +128,6 @@ Moreover, its attention-capturing appearance will also help to increase user eng
 * Block Rest api
 * Protection by user roles
 * Protection by post/post type
-* Block content with password
 * Paid content via PayPal (PayPal paywall)
 * Watermark images
 * More on the way ...
@@ -197,6 +200,9 @@ Yes, it is available in our [PRO](https://ays-pro.com/wordpress/secure-copy-cont
 
 
 == Changelog ==
+
+= 2.4.4 =
+Fixed: CSS issues in Colibri WP theme 
 
 = 2.4.3 =
 Fixed: PHP Error in Front End

@@ -16,7 +16,7 @@
  * Plugin Name:       Secure Copy Content Protection
  * Plugin URI:        https://ays-pro.com/index.php/wordpress/secure-copy-content-protection/
  * Description:       Copy Protection plugin is activated it disables the right click, copy paste, content selection and copy shortcut keys
- * Version:           2.4.3
+ * Version:           2.4.4
  * Author:            Copy Content Protection Team
  * Author URI:        https://ays-pro.com/
  * License:           GPL-2.0+
@@ -35,7 +35,7 @@ if (!defined('WPINC')) {
  * Start at version 1.0.0 and use SemVer - https://semver.org
  * Rename this for your plugin and update it as you release new versions.
  */
-define('SCCP_NAME_VERSION', '2.4.3');
+define('SCCP_NAME_VERSION', '2.4.4');
 define('SCCP_NAME', 'secure-copy-content-protection');
 if (!defined('SCCP_ADMIN_URL')) {
 	define('SCCP_ADMIN_URL', plugin_dir_url(__FILE__) . 'admin');
@@ -119,7 +119,62 @@ function sccp_admin_notice() {
             </div>
         </div>
 		<?php
+        if(isset($_POST['ays_sccp_sale_btn'])){
+            update_option('ays_sccp_sale_notification', 1); 
+            update_option('ays_sccp_sale_date', current_time( 'mysql' ));
+        }
+
+        $ays_sccp_sale_date = get_option('ays_sccp_sale_date');
+        $current_date = current_time( 'mysql' );
+        $date_diff = strtotime($current_date) -  intval(strtotime($ays_sccp_sale_date)) ;
+        $val = 60*60*24*5;
+        $days_diff = $date_diff / $val;
+
+        if(intval($days_diff) > 0 ){
+            update_option('ays_sccp_sale_notification', 0); 
+        }
+
+        $ays_sccp_ishmar = intval(get_option('ays_sccp_sale_notification'));
+        
+        if($ays_sccp_ishmar == 0 ){
+            ays_sccp_sale_message($ays_sccp_ishmar);
+        }
 	}
+}
+
+function ays_sccp_sale_message($ishmar){
+        if($ishmar == 0 ){
+     ?>
+        <div class="notice notice-success is-dismissible ays_sccp_dicount_info" style="background-color: #7984eb29; border-color:#007cba;">
+             <div class="ays_sccp_dicount_month" style="display: flex;align-items: center;justify-content: space-between;">
+                <div>
+                <img src="<?php echo SCCP_ADMIN_URL . '/images/cyber_monday.png'; ?>" style="width: 60px;">
+                </div>
+                <div style="font-size:14px; padding-left: 12px;">
+                    <strong>
+                        <?php echo __( "Limited Time <span style='color:red;'>30%</span> Winter SALE on Pro plans!
+                        ",SCCP_NAME); ?> 
+                    </strong>
+                    <br>
+                    <strong style="font-size: 12px;">
+                        
+                            <?php echo __( "Here’s to a good 2021! Start your year off right with all the powerful tools you need for keeping the exceptional website and web content. Hurry! Ends on January 31. DON'T MISS OUT!",SCCP_NAME); ?>
+                      
+                    </strong>
+                    
+                     <form action="" method="POST">
+                                <button class="btn btn-link ays-button" name="ays_sccp_sale_btn" style="height: 32px; margin-left: 0;padding-left: 0">Dismiss ad</button>
+                            </form>
+                           
+                </div>
+                <a href="http://bit.ly/2XzGUov" class="button button-primary ays-button" id="ays-button-top" target="_blank" style="height: 32px; display: flex; align-items: center; font-weight: 500; " ><?php echo __('Buy Now !',SCCP_NAME)?></a>
+              
+            </div>
+            
+        </div>
+    <?php
+   
+    }
 }
 
 function run_secure_copy_content_protection() {

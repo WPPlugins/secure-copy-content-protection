@@ -1034,3 +1034,8 @@ label[for='ays_sccp_disabled_js_msg'] {
 div.fade:not(.show){
     opacity: 1;
 }
+
+.ays_sccp_dicount_info button{
+    display: flex;
+    align-items: center;
+}

@@ -140,8 +140,8 @@ class Secure_Copy_Content_Protection_Public {
 		$cookie_sub_name = '';
 		$user_ip = $this->sccp_get_user_ip();
 		$other_info = array();
-		$con ='<div class="consub_div">
-								<p>Subscribe</p>
+		$con ='<div class="consub_div" id="consub_div_id">
+								<p class="consub_para">Subscribe</p>
 								<div class="consub_icon">
 									<img src="'.SCCP_PUBLIC_URL.'/images/email.png" class="ays_sccp_lock_sub" alt="Lock">
 								</div>
@@ -357,16 +357,16 @@ class Secure_Copy_Content_Protection_Public {
 			        	$_SESSION['ays_bc_user'] = array();
 			        }
 
-					$con = do_shortcode('<div class="conblock_div">
-												<p>' . $bc_header_text . '</p>
+					$con = do_shortcode('<div class="conblock_div" id="conblock_div_id">
+												<p class="conblock_block_para">' . $bc_header_text . '</p>
 												<div class="conblock_icon">
 													<img src="'.SCCP_PUBLIC_URL.'/images/lock.png" class="ays_sccp_lock" alt="Lock">
 												</div>
-												<form action="" method="post">
+												<form action="" method="post" class="conblock_block_form">
 													<input type="password" required name="pass_form" placeholder="'.__('Password').'">
 													<input type="submit" name="sub_form_'.$id.'" value="'.__("Submit").'">
 												</form>
-										</div><p>');
+										</div>');
 					if(isset($_SESSION['ays_bc_user'][$id]) && $_SESSION['ays_bc_user'][$id] == true) {
 					    $con = do_shortcode($content);
 					    return $con;
