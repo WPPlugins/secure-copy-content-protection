@@ -136,12 +136,18 @@ class Secure_Copy_Content_Protection_Public {
 		}
 		$report_table = esc_sql($wpdb->prefix."ays_sccp_reports");
 
+		$ays_sccp_table = esc_sql(SCCP_TABLE);
+		$ays_sccp_result = $wpdb->get_row("SELECT * FROM " . $ays_sccp_table . " WHERE id = 1", ARRAY_A);
+		$ays_sccp_data   = json_decode($ays_sccp_result["options"], true);
+
+		$subs_to_view_header_text = isset($ays_sccp_data["subs_to_view_header_text"]) && !empty($ays_sccp_data["subs_to_view_header_text"]) ? stripslashes($ays_sccp_data["subs_to_view_header_text"]) : __('Subscribe', $this->plugin_name);
+
 		$cookie_sub_val = '';
 		$cookie_sub_name = '';
 		$user_ip = $this->sccp_get_user_ip();
 		$other_info = array();
 		$con ='<div class="consub_div" id="consub_div_id">
-								<p class="consub_para">Subscribe</p>
+								<p class="consub_para"> ' . $subs_to_view_header_text . '</p>
 								<div class="consub_icon">
 									<img src="'.SCCP_PUBLIC_URL.'/images/email.png" class="ays_sccp_lock_sub" alt="Lock">
 								</div>

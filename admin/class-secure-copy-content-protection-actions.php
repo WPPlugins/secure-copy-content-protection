@@ -102,7 +102,8 @@ class Secure_Copy_Content_Protection_Actions {
 
 				"enable_text_selecting" => (isset($data["sccp_enable_text_selecting"])) ? "checked" : "",
 				"timeout"               => (isset($data["sscp_timeout"]) && $data["sscp_timeout"] > 0) ? absint($data["sscp_timeout"]) : 1000,
-				"bc_header_text"        => isset($data['sccp_bc_header_text']) ? stripslashes($data['sccp_bc_header_text']) : __('You cannot copy content of this page', $this->plugin_name)
+				"bc_header_text"        => isset($data['sccp_bc_header_text']) ? stripslashes($data['sccp_bc_header_text']) : __('You need to Enter right password', $this->plugin_name),
+				"subs_to_view_header_text"        => isset($data['sccp_subscribe_block_header_text']) ? stripslashes($data['sccp_subscribe_block_header_text']) : __('Subscribe', $this->plugin_name),
 
 			);
 			$styles            = array(

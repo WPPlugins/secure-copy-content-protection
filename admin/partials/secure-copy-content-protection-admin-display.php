@@ -51,6 +51,8 @@ $boxshadow_color = (isset($data["styles"]['boxshadow_color']) && $data["styles"]
 
 $bc_header_text = isset($data["options"]["bc_header_text"]) && !empty($data["options"]["bc_header_text"]) ? stripslashes($data["options"]["bc_header_text"]) : __('You need to Enter right password', $this->plugin_name);
 
+$subs_to_view_header_text = isset($data["options"]["subs_to_view_header_text"]) && !empty($data["options"]["subs_to_view_header_text"]) ? stripslashes($data["options"]["subs_to_view_header_text"]) : __('Subscribe', $this->plugin_name);
+
 $disable_js_msg = isset($data["options"]["disable_js_msg"]) && !empty($data["options"]["disable_js_msg"]) ? stripslashes($data["options"]["disable_js_msg"]) : __('Javascript not detected. Javascript required for this site to function. Please enable it in your browser settings and refresh this page.', $this->plugin_name);
 
 $sccp_settings = new Sccp_Settings_Actions($this->plugin_name);
@@ -1112,6 +1114,25 @@ $block_content_data = array_reverse($data['block_content_data']);
                                 ?>
                             </div>
                         </div>
+                        <hr class="if-ays-sccp-hide-results">                       
+                        <div class="copy_protection_container form-group row">
+                            <div class="col-sm-3">
+                                <label for="sccp_subscribe_block_header_text"><?= __("Subscribe to view header text", $this->plugin_name); ?></label>
+                                <a class="ays_help" data-toggle="tooltip"
+                                   title="<?= __('The header text for subscribe to view', $this->plugin_name) ?>">
+                                    <i class="ays_fa ays_fa_info_circle"></i>
+                                </a>
+                            </div>
+                            <div class="col-sm-9 ays_wp_editor_pos">
+                                <?php
+                                $content   = wpautop(stripslashes($subs_to_view_header_text));
+                                $editor_id = 'sccp_subscribe_block_header_text';
+                                $settings = array('editor_height' => '4','textarea_name' => 'sccp_subscribe_block_header_text');
+                                wp_editor($content, $editor_id, $settings);
+                                ?>
+                            </div>
+                        </div>
+
                     </div>
                     <div id="tab8"
                          class="nav-tab-content container-fluid <?= ($sccp_tab == 'tab8') ? 'nav-tab-content-active' : ''; ?>">

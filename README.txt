@@ -4,7 +4,7 @@ Donate link: https://ays-pro.com/wordpress/secure-copy-content-protection
 Tags: content copy protection, content protection, copy protection, prevent copy, copyright
 Requires at least: 4.0
 Tested up to: 5.6
-Stable tag: 2.4.4
+Stable tag: 2.4.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -200,6 +200,9 @@ Yes, it is available in our [PRO](https://ays-pro.com/wordpress/secure-copy-cont
 
 
 == Changelog ==
+
+= 2.4.5 =
+Added: Subscribe to view message option
 
 = 2.4.4 =
 Fixed: CSS issues in Colibri WP theme 
