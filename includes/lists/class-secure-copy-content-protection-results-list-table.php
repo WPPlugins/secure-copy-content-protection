@@ -56,7 +56,10 @@ class Sccp_Results_List_Table extends WP_List_Table {
 				break;						
 			case 'user_address':
 				$greport_orderby = "user_address";
-				break;			
+				break;
+			case 'user_name':
+				$greport_orderby = "user_name";
+				break;		
 			default:
 				$greport_orderby = "subscribe_id";
 				break;
@@ -182,6 +185,7 @@ class Sccp_Results_List_Table extends WP_List_Table {
 			case 'subscribe_id':
 			case 'user_ip':
 			case 'subscribe_email':
+			case 'user_name':
 			case 'vote_date':
 			case 'unread':
 			case 'user_address':
@@ -250,6 +254,7 @@ class Sccp_Results_List_Table extends WP_List_Table {
 			'cb'         	  	=> '<input type="checkbox" />',
 			'subscribe_id'    	=> __('Shortcode ID', $this->plugin_name),
 			'subscribe_email' 	=> __('User Email', $this->plugin_name),
+			'user_name' 		=> __('User Name', $this->plugin_name),
 			'user_ip'    		=> __('User IP', $this->plugin_name),
 			'user_id'    		=> __('WP User', $this->plugin_name),
 			'vote_date'  		=> __('Date', $this->plugin_name),
@@ -269,6 +274,7 @@ class Sccp_Results_List_Table extends WP_List_Table {
 		$sortable_columns = array(
 			'subscribe_id' 		=> array('subscribe_id', true),
 			'subscribe_email' 	=> array('subscribe_email', true),
+			'user_name' 		=> array('user_name', true),
 			'user_ip'   		=> array('user_ip', true),
 			'user_id'   		=> array('user_id', true),
 			'vote_date' 		=> array('vote_date', true),

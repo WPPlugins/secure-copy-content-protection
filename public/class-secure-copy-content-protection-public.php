@@ -129,7 +129,7 @@ class Secure_Copy_Content_Protection_Public {
 		if (is_null($id)) {
             return '<p>' .$content. '</p>';
         }
-		$subsql = "SELECT id FROM ".$wpdb->prefix."ays_sccp_block_subscribe WHERE id=".$id;
+		$subsql = "SELECT * FROM ".$wpdb->prefix."ays_sccp_block_subscribe WHERE id=".$id;
 		$get_sub_res = $wpdb->get_results($subsql , "ARRAY_A"); 
 		if(empty($get_sub_res)){
 			return '<p>' .$content. '</p>';
@@ -142,6 +142,20 @@ class Secure_Copy_Content_Protection_Public {
 
 		$subs_to_view_header_text = isset($ays_sccp_data["subs_to_view_header_text"]) && !empty($ays_sccp_data["subs_to_view_header_text"]) ? stripslashes($ays_sccp_data["subs_to_view_header_text"]) : __('Subscribe', $this->plugin_name);
 
+		foreach ( $get_sub_res as $key => $blocsubscribe ) { 
+                $block_options = isset($blocsubscribe['options']) ? json_decode($blocsubscribe['options'], true) : array();
+             
+                $enable_block_sub_name_field = isset($block_options['enable_name_field']) && $block_options['enable_name_field'] == 'on' ? 'checked' : '';
+        }
+
+        $block_sub_name_field = '';
+        if($enable_block_sub_name_field == "checked"){
+        	$block_sub_name_field = '<div class="subscribe_form_email">
+				<input type="text" class="ays_sccp_sb_name ays_sccp_sb_field" name="ays_sb_name_field_'.$id.'" placeholder="'.__('Type your name').'">
+			</div>';
+        }            
+
+
 		$cookie_sub_val = '';
 		$cookie_sub_name = '';
 		$user_ip = $this->sccp_get_user_ip();
@@ -153,6 +167,7 @@ class Secure_Copy_Content_Protection_Public {
 								</div>
 								<form action="" class="ays_sb_form" method="post">
 									<div class="subscribe_form">
+									'.$block_sub_name_field . '
 									<div class="subscribe_form_email">
 										<input type="email" class="ays_sccp_sb_email ays_sccp_sb_field" required name="ays_sb_email_form_'.$id.'" placeholder="'.__('Type your email address').'">
 									</div>
@@ -175,18 +190,20 @@ class Secure_Copy_Content_Protection_Public {
 			setcookie($cookie_sub_name, $cookie_sub_val, time()+(86400*365),"/");
 			if(isset($_COOKIE[$cookie_sub_name]) || isset($_POST['ays_sb_email_form_'.$id])) {
 				$sub_email = esc_sql($_POST['ays_sb_email_form_'.$id]);
+				$sub_name = isset($_POST['ays_sb_name_field_'.$id]) ? esc_sql($_POST['ays_sb_name_field_'.$id]) : '';
 				$wpdb->insert(
 					$report_table,
 					array(
 						'subscribe_id'  	=> $id,
 						'subscribe_email'  	=> $sub_email,
+						'user_name'			=> $sub_name,
 						'user_ip'    		=> $user_ip,
 						'user_id'    		=> is_user_logged_in() ? wp_get_current_user()->ID : 0,
-						'vote_date'  		=> date('Y-m-d G:i:s'),
+						'vote_date'  		=> current_time('Y-m-d G:i:s'),
 						'other_info' 		=> json_encode($other_info),
 						'user_address' 		=> $sub_country
 					),
-					array('%d', '%s', '%s', '%s', '%s', '%s', '%s')
+					array('%d', '%s', '%s', '%s', '%s', '%s', '%s', '%s')
 				);
 
 				// MailChimp

@@ -317,6 +317,12 @@
         });        
 
 
+        let heart_interval = setInterval(function () {
+            $(document).find('.ays_heart_beat i.ays_fa').toggleClass('ays_pulse');
+        }, 1000);
+
+
+
         //--------------preview
         
         $('#reset_to_default').on('click', function () {
@@ -609,7 +615,7 @@
             }
 
             $('.all_block_subscribes').prepend(' <div class="blockcont_one" id="blocksub' + sub_id + '">\n' +
-                '    <div class="copy_protection_container form-group row ays_bc_row">\n' +
+                '    <div class="copy_protection_container row ays_bc_row">\n' +
                 '        <div class="col sccp_block_sub">\n' +
                 '            <div class="sccp_block_sub_label_inp">\n'+
                 '               <div class="sccp_block_sub_label">\n'+
@@ -619,6 +625,18 @@
                 '                   <input type="text"  name="sccp_block_subscribe_shortcode[]" id="sccp_block_subscribe_shortcode_' + sub_id + '" class="ays-text-input sccp_blockcont_shortcode select2_style" value="[ays_block_subscribe id=\'' + sub_id + '\'] Content [/ays_block_subscribe]" readonly>\n' +
                 '                   <input type="hidden"  name="sccp_blocksub_id[]" value="' + sub_id + '">\n' +
                 '               </div>\n' +
+                '               <hr>\n'+
+                '               <div class="copy_protection_container row">\n'+
+                '                  <div class="col-sm-4">\n'+
+                '                      <label for="sccp_enable_block_sub_name_field_'+sub_id+'">'+ sccpLangObj.nameField+'</label>\n'+
+                '                      <a class="ays_help" data-toggle="tooltip" title="'+sccpLangObj.title+'">\n'+
+                '                            <i class="ays_fa ays_fa_info_circle"></i>\n'+
+                '                       </a>\n'+
+                '                  </div>\n'+
+                '                  <div class="col-sm-8">\n'+
+                '                      <input type="checkbox" class="modern-checkbox" id="sccp_enable_block_sub_name_field_'+sub_id+'" name="sccp_enable_block_sub_name_field['+sub_id+'][]"  value="true">\n'+
+                '                  </div>\n'+
+                '               </div> \n'+
                 '            </div>\n' +
                 '            <div class="sccp_block_sub_inp_row">\n'+
                 '               <div class="sccp_pro" title="This feature will available in PRO version">\n'+

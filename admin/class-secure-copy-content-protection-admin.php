@@ -142,6 +142,7 @@ class Secure_Copy_Content_Protection_Admin {
 		wp_enqueue_style('copy_content_protection_datatable_bootstrap', '//cdn.datatables.net/1.10.19/css/dataTables.bootstrap4.min.css', array(), $this->version, 'all');
 		wp_enqueue_style($this->plugin_name, plugin_dir_url(__FILE__) . 'css/secure-copy-content-protection-admin.css', array(), $this->version, 'all');
 		wp_enqueue_style('ays_sccp_font_awesome', 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css', array(), $this->version, 'all');
+		wp_enqueue_style('animate.css', plugin_dir_url(__FILE__) . 'css/animate.css', array(), $this->version, 'all');
 	}
 
 	/**
@@ -225,6 +226,12 @@ class Secure_Copy_Content_Protection_Admin {
 			'defaultLabel'     => __( 'Color value', $this->plugin_name ),
 		);
 		wp_localize_script( $this->plugin_name.'-wp-color-picker-alpha', 'wpColorPickerL10n', $color_picker_strings );
+
+		wp_localize_script($this->plugin_name, 'sccpLangObj', array(
+            'nameField'       => __( 'Name field', $this->plugin_name ),
+            'title'           => __( 'Tick the checkbox to show the Name field', $this->plugin_name ),
+
+        ) );
 
 	}
 
@@ -528,7 +535,8 @@ class Secure_Copy_Content_Protection_Admin {
 		*/
 		$settings_link = array(
 			'<a href="' . admin_url('options-general.php?page=' . $this->plugin_name) . '">' . __('Settings', $this->plugin_name) . '</a>',
-            '<a href="https://ays-pro.com/wordpress/secure-copy-content-protection" target="_blank" style="color:red;">' . __('BUY NOW', $this->plugin_name) . '</a>',
+			'<a href="https://ays-demo.com/secure-copy-content-protection-free-demo/" target="_blank">' . __('Demo', $this->plugin_name) . '</a>',
+            '<a href="https://ays-pro.com/wordpress/secure-copy-content-protection" target="_blank" style="color:red; font-weight:bold;">' . __('BUY NOW', $this->plugin_name) . '</a>',
 		);
 
 		return array_merge($settings_link, $links);
@@ -633,6 +641,20 @@ class Secure_Copy_Content_Protection_Admin {
       		//echo "cURL Error #:" . $err;
         } else {
             return json_decode($response, true);
+        }
+    }
+    public function sccp_admin_footer($a){
+        if(isset($_REQUEST['page'])){
+            if(false !== strpos($_REQUEST['page'], $this->plugin_name)){
+                ?>
+                <p style="font-size:13px;text-align:center;font-style:italic;">
+                    <span style="margin-left:0px;margin-right:10px;" class="ays_heart_beat"><i class="ays_fa ays_fa_heart animated"></i></span>
+                    <span><?php echo __( "If you love our plugin, please do big favor and rate us on", $this->plugin_name); ?></span> 
+                    <a target="_blank" href='https://wordpress.org/support/plugin/secure-copy-content-protection/reviews/'>WordPress.org</a>
+                    <span class="ays_heart_beat"><i class="ays_fa ays_fa_heart animated"></i></span>
+                </p>
+            <?php
+            }
         }
     }
 }

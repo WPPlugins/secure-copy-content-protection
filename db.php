@@ -1,7 +1,7 @@
 <?php
 global $wpdb;
 if (!defined('SCCP_DB_VERSION')) {
-	define('SCCP_DB_VERSION', '1.6.4');
+	define('SCCP_DB_VERSION', '1.6.5');
 }
 
 if (!defined('SCCP_TABLE')) {

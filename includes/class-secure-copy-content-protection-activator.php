@@ -73,6 +73,7 @@ class Secure_Copy_Content_Protection_Activator {
                       `id` INT(16) UNSIGNED NOT NULL AUTO_INCREMENT,
                       `subscribe_id` INT(11) UNSIGNED NOT NULL,
                       `subscribe_email` TEXT NULL DEFAULT NULL,
+                      `user_name` TEXT NULL DEFAULT NULL,
                       `user_ip` VARCHAR(128) NOT NULL,
                       `user_id` INT(11) DEFAULT 0,
                       `vote_date` DATETIME NOT NULL,

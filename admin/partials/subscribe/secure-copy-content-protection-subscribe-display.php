@@ -39,9 +39,10 @@ $block_subscribe = array_reverse($data);
                         $block_id = isset($blocsubscribe['id']) ? absint( intval($blocsubscribe['id'])) : $bs_last_id;
                         $block_options = isset($blocsubscribe['options']) ? json_decode($blocsubscribe['options'], true) : array();
                         $block_sub_require_verification = isset($block_options['require_verification']) && $block_options['require_verification'] == 'on' ? 'checked' : '';
+                        $enable_block_sub_name_field = isset($block_options['enable_name_field']) && $block_options['enable_name_field'] == 'on' ? 'checked' : '';
                     ?>
                         <div class="blockcont_one" id="blocksub<?php echo $block_id; ?>">
-                            <div class="copy_protection_container form-group row ays_bc_row">
+                            <div class="copy_protection_container row ays_bc_row ">
                                 <div class="col sccp_block_sub">
                                     <div class="sccp_block_sub_label_inp">
                                         <div class="sccp_block_sub_label">
@@ -54,7 +55,23 @@ $block_subscribe = array_reverse($data);
                                                    readonly>
                                             <input type="hidden" name="sccp_blocksub_id[]" value="<?php echo $block_id; ?>">
                                             <input type="hidden" class="ays_data_checker" value="<?php echo $data_check_id; ?>">
-                                        </div>                                        
+                                        </div>
+                                        <hr>
+                                        <div class="copy_protection_container row">
+                                            <div class="col-sm-4">
+                                                <label for="sccp_enable_block_sub_name_field_<?php echo $block_id; ?>"><?= __("Name field", $this->plugin_name); ?></label>
+                                                <a class="ays_help" data-toggle="tooltip"
+                                                   title="<?= __('Tick the checkbox to show the Name field', $this->plugin_name) ?>">
+                                                    <i class="ays_fa ays_fa_info_circle"></i>
+                                                </a>
+                                            </div>
+                                            <div class="col-sm-8">
+                                                <input type="checkbox" class="modern-checkbox" id="sccp_enable_block_sub_name_field_<?php echo $block_id; ?>"
+                                                       name="sccp_enable_block_sub_name_field[<?php echo $block_id?>][]" <?php echo $enable_block_sub_name_field ?>
+                                                       value="true">
+                                               
+                                            </div>
+                                        </div>                          
                                     </div>
                                     <div class="sccp_block_sub_inp_row">
                                         <div class="sccp_pro " title="<?= __('This feature will available in PRO version', $this->plugin_name); ?>">

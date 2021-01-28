@@ -193,6 +193,8 @@ class Secure_Copy_Content_Protection {
 		$this->loader->add_filter('plugin_action_links_' . $plugin_basename, $plugin_admin, 'add_action_links');
 
 		$this->loader->add_action('admin_enqueue_scripts', $plugin_admin, 'codemirror_enqueue_scripts');
+
+		$this->loader->add_action( 'in_admin_footer', $plugin_admin, 'sccp_admin_footer', 1 );
 	}
 
 

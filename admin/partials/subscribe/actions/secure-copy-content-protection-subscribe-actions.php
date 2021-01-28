@@ -36,9 +36,11 @@ class Secure_Copy_Content_Protection_Subscribe_Actions {
                         )
                     );
 
+                    $enable_name_field = (isset($data["sccp_enable_block_sub_name_field"][$id_val])) ? "on" : "off";
                     $sccp_wpdb_id = isset($bs_result) ? absint( intval($bs_result->id)) : null;
                     $bs_options = array(
-                        'require_verification' =>  $data['sub_require_verification'][$key]
+                        'require_verification' => $data['sub_require_verification'][$key],
+                        "enable_name_field"    => $enable_name_field,
                     );
                     
                     $bs_options = json_encode($bs_options);
@@ -60,7 +62,7 @@ class Secure_Copy_Content_Protection_Subscribe_Actions {
                             array( '%d' )
                         );
                     }       
-                }               
+                }
             }
 
         }
