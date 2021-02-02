@@ -16,7 +16,7 @@
  * Plugin Name:       Secure Copy Content Protection
  * Plugin URI:        https://ays-pro.com/index.php/wordpress/secure-copy-content-protection/
  * Description:       Copy Protection plugin is activated it disables the right click, copy paste, content selection and copy shortcut keys
- * Version:           2.4.6
+ * Version:           2.4.7
  * Author:            Copy Content Protection Team
  * Author URI:        https://ays-pro.com/
  * License:           GPL-2.0+
@@ -35,7 +35,7 @@ if (!defined('WPINC')) {
  * Start at version 1.0.0 and use SemVer - https://semver.org
  * Rename this for your plugin and update it as you release new versions.
  */
-define('SCCP_NAME_VERSION', '2.4.6');
+define('SCCP_NAME_VERSION', '2.4.7');
 define('SCCP_NAME', 'secure-copy-content-protection');
 if (!defined('SCCP_ADMIN_URL')) {
 	define('SCCP_ADMIN_URL', plugin_dir_url(__FILE__) . 'admin');
@@ -158,7 +158,7 @@ function ays_sccp_sale_message($ishmar){
                     <br>
                     <strong style="font-size: 12px;">
                         
-                            <?php echo __( "Here’s to a good 2021! Start your year off right with all the powerful tools you need for keeping the exceptional website and web content. Hurry! Ends on January 31. DON'T MISS OUT!",SCCP_NAME); ?>
+                            <?php echo __( "Here’s to a good 2021! Start your year off right with all the powerful tools you need for keeping the exceptional website and web content. Hurry! Ends on March 1. DON'T MISS OUT!",SCCP_NAME); ?>
                       
                     </strong>
                     

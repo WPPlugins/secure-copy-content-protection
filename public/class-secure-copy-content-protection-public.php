@@ -376,8 +376,16 @@ class Secure_Copy_Content_Protection_Public {
 
 					$bc_header_text = isset($sccp_data["bc_header_text"]) && !empty($sccp_data["bc_header_text"]) ? stripslashes($sccp_data["bc_header_text"]) : __('You need to Enter right password', $this->plugin_name);
 
+					$bc_button_position = isset($sccp_data["sccp_bc_button_position"]) && $sccp_data["sccp_bc_button_position"] != '' ? $sccp_data["sccp_bc_button_position"] : 'next-to';
+
 			        if (!isset($_SESSION['ays_bc_user'])) {
 			        	$_SESSION['ays_bc_user'] = array();
+			        }
+
+			        if($bc_button_position == 'next-to'){
+			        	$bc_button_style = 'display:flex; justify-content:center;';
+			        }else{
+			        	$bc_button_style = 'display:block;';
 			        }
 
 					$con = do_shortcode('<div class="conblock_div" id="conblock_div_id">
@@ -385,9 +393,13 @@ class Secure_Copy_Content_Protection_Public {
 												<div class="conblock_icon">
 													<img src="'.SCCP_PUBLIC_URL.'/images/lock.png" class="ays_sccp_lock" alt="Lock">
 												</div>
-												<form action="" method="post" class="conblock_block_form">
-													<input type="password" required name="pass_form" placeholder="'.__('Password').'">
+												<form action="" method="post" class="conblock_block_form" style="'.$bc_button_style.'">
+													<div>
+														<input type="password" required name="pass_form" placeholder="'.__('Password').'">
+													</div>
+													<div>
 													<input type="submit" name="sub_form_'.$id.'" value="'.__("Submit").'">
+													</div>
 												</form>
 										</div>');
 					if(isset($_SESSION['ays_bc_user'][$id]) && $_SESSION['ays_bc_user'][$id] == true) {

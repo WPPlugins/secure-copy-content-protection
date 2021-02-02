@@ -51,6 +51,9 @@ $boxshadow_color = (isset($data["styles"]['boxshadow_color']) && $data["styles"]
 
 $bc_header_text = isset($data["options"]["bc_header_text"]) && !empty($data["options"]["bc_header_text"]) ? stripslashes($data["options"]["bc_header_text"]) : __('You need to Enter right password', $this->plugin_name);
 
+//Block Content Button Position
+$bc_button_position = (isset($data["options"]['sccp_bc_button_position']) && $data["options"]['sccp_bc_button_position'] != '') ? $data["options"]['sccp_bc_button_position'] : 'next-to';
+
 $subs_to_view_header_text = isset($data["options"]["subs_to_view_header_text"]) && !empty($data["options"]["subs_to_view_header_text"]) ? stripslashes($data["options"]["subs_to_view_header_text"]) : __('Subscribe', $this->plugin_name);
 
 $disable_js_msg = isset($data["options"]["disable_js_msg"]) && !empty($data["options"]["disable_js_msg"]) ? stripslashes($data["options"]["disable_js_msg"]) : __('Javascript not detected. Javascript required for this site to function. Please enable it in your browser settings and refresh this page.', $this->plugin_name);
@@ -1131,6 +1134,24 @@ $block_content_data = array_reverse($data['block_content_data']);
                                 wp_editor($content, $editor_id, $settings);
                                 ?>
                             </div>
+                        </div>
+                        <hr>
+                         <div class="copy_protection_container form-group row">
+                            <div class="col-sm-3">
+                                <label for="sccp_bc_button_position"><?= __("Block content button position", $this->plugin_name); ?></label>
+                                <a class="ays_help" data-toggle="tooltip"
+                                   title="<?= __('The button position for block content', $this->plugin_name) ?>">
+                                    <i class="ays_fa ays_fa_info_circle"></i>
+                                </a>
+                            </div>
+                            <div class="col-sm-3 sccp_bc_btn_position_select_div" >
+                                <select id="sccp_bc_button_position" name="sccp_bc_button_position" class="ays-text-input-short">
+                                    <option <?php echo ($bc_button_position == 'next-to') ? 'selected' : ''; ?> value="next-to"><?php echo __('Next to the input', $this->plugin_name); ?></option>
+                                    <option <?php echo ($bc_button_position == 'under') ? 'selected' : ''; ?> value="under"><?php echo __('Under the input', $this->plugin_name); ?></option>
+                                </select>
+                                
+                            </div>
+                            <div class="col-sm-6"></div>
                         </div>
 
                     </div>

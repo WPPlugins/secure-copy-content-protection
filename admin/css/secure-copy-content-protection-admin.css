@@ -1115,3 +1115,7 @@ div.fade:not(.show){
     display: flex;
     align-items: center;
 }
+
+.sccp_bc_btn_position_select_div{
+    text-align: center;
+}
