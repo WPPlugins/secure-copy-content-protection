@@ -142,6 +142,16 @@ class Secure_Copy_Content_Protection_Public {
 
 		$subs_to_view_header_text = isset($ays_sccp_data["subs_to_view_header_text"]) && !empty($ays_sccp_data["subs_to_view_header_text"]) ? stripslashes($ays_sccp_data["subs_to_view_header_text"]) : __('Subscribe', $this->plugin_name);
 
+		$sub_block_button_position = isset($ays_sccp_data["sccp_sub_block_button_position"]) && $ays_sccp_data["sccp_sub_block_button_position"] != '' ? $ays_sccp_data["sccp_sub_block_button_position"] : 'next-to';
+
+		if($sub_block_button_position == 'next-to'){
+			$sub_block_button_style = 'display:flex; justify-content:center;flex-wrap: nowrap;';
+			$sub_block_input_style = 'width:100%;';
+		}else{
+			$sub_block_button_style = 'display:block;';
+			$sub_block_input_style = '';
+		}
+
 		foreach ( $get_sub_res as $key => $blocsubscribe ) { 
                 $block_options = isset($blocsubscribe['options']) ? json_decode($blocsubscribe['options'], true) : array();
              
@@ -151,7 +161,7 @@ class Secure_Copy_Content_Protection_Public {
         $block_sub_name_field = '';
         if($enable_block_sub_name_field == "checked"){
         	$block_sub_name_field = '<div class="subscribe_form_email">
-				<input type="text" class="ays_sccp_sb_name ays_sccp_sb_field" name="ays_sb_name_field_'.$id.'" placeholder="'.__('Type your name').'">
+				<input type="text" class="ays_sccp_sb_name ays_sccp_sb_field" name="ays_sb_name_field_'.$id.'" placeholder="'.__('Type your name').'" style="'.$sub_block_input_style.'">
 			</div>';
         }            
 
@@ -166,10 +176,10 @@ class Secure_Copy_Content_Protection_Public {
 									<img src="'.SCCP_PUBLIC_URL.'/images/email.png" class="ays_sccp_lock_sub" alt="Lock">
 								</div>
 								<form action="" class="ays_sb_form" method="post">
-									<div class="subscribe_form">
+									<div class="subscribe_form" style="'.$sub_block_button_style.'">
 									'.$block_sub_name_field . '
 									<div class="subscribe_form_email">
-										<input type="email" class="ays_sccp_sb_email ays_sccp_sb_field" required name="ays_sb_email_form_'.$id.'" placeholder="'.__('Type your email address').'">
+										<input type="email" class="ays_sccp_sb_email ays_sccp_sb_field" required name="ays_sb_email_form_'.$id.'" placeholder="'.__('Type your email address').'" style="'.$sub_block_input_style.'">
 									</div>
 									<div class="subscribe_form_email">
 										<input type="submit" class="ays_sccp_sb_sbm ays_sccp_sb_field" name="subscribe_sub_'.$id.'" value="'.__('Subscribe').'">
