@@ -1119,3 +1119,11 @@ div.fade:not(.show){
 .sccp_bc_btn_position_select_div{
     text-align: center;
 }
+
+.coming-soon span {
+    font-size: 25px;
+    font-weight: 600;
+    background: -webkit-linear-gradient(19deg, #21D4FD 0%, #B721FF 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}

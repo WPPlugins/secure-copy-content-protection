@@ -313,8 +313,8 @@ class Secure_Copy_Content_Protection_Admin {
         );
         add_action("load-$hook_settings", array($this, 'screen_option_settings'));
 		add_submenu_page( $this->plugin_name,
-            __('Featured Plugins', $this->plugin_name),
-            __('Featured Plugins', $this->plugin_name),
+            __('Our Products', $this->plugin_name),
+            __('Our Products', $this->plugin_name),
             'manage_options',
             $this->plugin_name . '-featured-plugins',
             array($this, 'display_plugin_sccp_featured_plugins_page') 

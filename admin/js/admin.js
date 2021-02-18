@@ -5,6 +5,7 @@
         swal({
             html: "<h2>Do you want to upgrade to Pro version or permanently delete the plugin?</h2><ul><li>Upgrade: Your data will be saved for upgrade.</li><li>Uninstall: Your data will be deleted completely.</li></ul>",
             type: 'question',
+            showCloseButton: true,
             showCancelButton: true,
             allowOutsideClick: false,
             allowEscapeKey: false,
@@ -14,6 +15,11 @@
             confirmButtonText: 'Upgrade',
             cancelButtonText: 'Deactivate'
         }).then((result) => {
+
+            if( result.dismiss && result.dismiss == 'close' ){
+                return false;
+            }
+
             var upgrade_plugin = false;
             if (result.value) upgrade_plugin = true;
             var data = {action: 'deactivate_sccp_option_sccp', upgrade_plugin: upgrade_plugin};

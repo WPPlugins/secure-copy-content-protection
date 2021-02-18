@@ -4,7 +4,7 @@ Donate link: https://ays-pro.com/wordpress/secure-copy-content-protection
 Tags: content copy protection, content protection, copy protection, prevent copy, copyright
 Requires at least: 4.0
 Tested up to: 5.6.1
-Stable tag: 2.4.8
+Stable tag: 2.4.9
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -200,6 +200,11 @@ Yes, it is available in our [PRO](https://ays-pro.com/wordpress/secure-copy-cont
 
 
 == Changelog ==
+
+= 2.4.9 =
+* Added: Save button on the top of the Subscribe to view section
+* Fixed: Block content style issue in Astra theme
+* Changed: "Featured plugins" submenu to "Our products"
 
 = 2.4.8 =
 * Added: Button position option in the Subscribe to view

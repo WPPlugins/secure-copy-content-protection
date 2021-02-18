@@ -404,10 +404,10 @@ class Secure_Copy_Content_Protection_Public {
 													<img src="'.SCCP_PUBLIC_URL.'/images/lock.png" class="ays_sccp_lock" alt="Lock">
 												</div>
 												<form action="" method="post" class="conblock_block_form" style="'.$bc_button_style.'">
-													<div>
+													<div class="ays_sccp_bc_form_fields">
 														<input type="password" required name="pass_form" placeholder="'.__('Password').'">
 													</div>
-													<div>
+													<div class="ays_sccp_bc_form_fields">
 													<input type="submit" name="sub_form_'.$id.'" value="'.__("Submit").'">
 													</div>
 												</form>

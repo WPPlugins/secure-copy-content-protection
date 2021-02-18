@@ -14,8 +14,8 @@ div#conblock_div_id [placeholder]{
 
 .conblock_div input[type="submit"]{
     border:1px solid #c5c5c5;
-    margin-top: 5px;
     padding: 10px;     
+    height: 100%;  
 }
 
 .conblock_icon {
@@ -23,4 +23,9 @@ div#conblock_div_id [placeholder]{
     justify-content: center;
     align-items: center;
     height: 40px;
+}
+
+div.conblock_div .conblock_block_form div.ays_sccp_bc_form_fields{
+    margin-right: 10px;    
+    margin-top: 10px;
 }

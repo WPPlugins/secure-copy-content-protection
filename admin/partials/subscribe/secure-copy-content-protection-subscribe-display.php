@@ -21,6 +21,8 @@ $block_subscribe = array_reverse($data);
             <h1 class="wp-heading-inline">
                 <?php
                 echo __('Subscribe to view', $this->plugin_name);
+                 $other_attributes = array();
+                submit_button(__('Save changes', $this->plugin_name), 'primary ays-button', 'ays_submit', false, $other_attributes);
                 ?>
             </h1>
             <?php
