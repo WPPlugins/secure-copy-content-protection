@@ -1,45 +1,143 @@
-(function ($) {
-	String.prototype.isValidEmail = function () {
-        let reg = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
-        return reg.test(String(this).toLowerCase());
-    };
-    
-    $(document).find("form[class='ays_sb_form']").submit(function() {
-        $(this).submit(function() {
+(function( $ ) {
+    'use strict';
+    $(document).ready(function ($) {
+
+        var tooltip = $('<div id="ays_tooltip">').html('<p>You cannot copy content of this page</p>');
+        $('body').append(tooltip);
+
+        $('*').mousemove(function(e){
+
+            var cordinate_x = e.pageX;
+            var cordinate_y = e.pageY;
+
+            tooltip.css({'top':(cordinate_y - 27) + 'px'});
+            tooltip.css({'left':(cordinate_x + 5) + 'px'});
+        });
+        function show_tooltip() {
+            $('#ays_tooltip').css({'display':'block'});
+            setTimeout(function () {
+                $('#ays_tooltip').fadeOut(600);
+            },600);
+        }
+
+        $(window).keydown(function(event) {
+            // Opera 8.0+
+            var isOpera = (!!window.opr && !!opr.addons) || !!window.opera || navigator.userAgent.indexOf(' OPR/') >= 0;
+            // Firefox 1.0+
+            var isFirefox = typeof InstallTrigger !== 'undefined';
+            // Safari 3.0+ "[object HTMLElementConstructor]"
+            var isSafari = /constructor/i.test(window.HTMLElement) || (function (p) { return p.toString() === "[object SafariRemoteNotification]"; })(!window['safari'] || (typeof safari !== 'undefined' && safari.pushNotification));
+            // Internet Explorer 6-11
+            var isIE = /*@cc_on!@*/false || !!document.documentMode;
+            // Edge 20+
+            var isEdge = !isIE && !!window.StyleMedia;
+            // Chrome 1+
+            var isChrome = !!window.chrome && !!window.chrome.webstore;
+            // Blink engine detection
+            var isBlink = (isChrome || isOpera) && !!window.CSS;
+            // alert(isOpera+'+<br>+'+isFirefox+'+<br>+'+isIE+'+<br>+'+isChrome);
+            if(navigator.userAgent.indexOf('Windows') !== -1){
+                if(isChrome){
+                    if(((event.ctrlKey && event.shiftKey) && (event.keyCode === 73 || event.keyCode === 74 || event.keyCode === 67)) || event.keyCode === 123 || (event.ctrlKey && event.keyCode === 85) || (event.keyCode === 67 && event.ctrlKey)) {
+                        show_tooltip();
+                        return false;
+                    }
+                }
+
+                if(isFirefox){
+                    if(((event.ctrlKey && event.shiftKey) && (event.keyCode === 73 || event.keyCode === 74 || event.keyCode === 67 || event.keyCode === 75 || event.keyCode === 69)) || event.keyCode === 123 || event.keyCode === 118 || event.keyCode === 116 || (event.keyCode === 112 && event.shiftKey) || (event.keyCode === 115 && event.shiftKey) || (event.keyCode === 118 && event.shiftKey)|| (event.keyCode === 120 && event.shiftKey) || (event.keyCode === 85 && event.ctrlKey) || (event.keyCode === 67 && event.ctrlKey)) {
+                        show_tooltip();
+                        return false;
+                    }
+                }
+
+                if(isOpera){
+                    if(((event.ctrlKey && event.shiftKey) && (event.keyCode === 73 || event.keyCode === 74 || event.keyCode === 67 || event.keyCode === 88 || event.keyCode === 69)) || (event.ctrlKey && event.keyCode === 85) || (event.keyCode === 67 && event.ctrlKey)) {
+                        show_tooltip();
+                        return false;
+                    }
+                }
+
+                if(isIE){
+                    if(event.keyCode === 123 || (event.ctrlKey && event.keyCode === 85) || (event.keyCode === 123 && event.shiftKey) || (event.keyCode === 67 && event.ctrlKey)) {
+                        show_tooltip();
+                        return false;
+                    }
+                }
+
+            }else if(navigator.userAgent.indexOf('Linux') !== -1){
+                if(isChrome){
+                    if(((event.ctrlKey && event.shiftKey) && (event.keyCode === 73 || event.keyCode === 74 || event.keyCode === 67)) || event.keyCode === 123 || (event.ctrlKey && event.keyCode === 85) || (event.keyCode === 67 && event.ctrlKey)) {
+                        show_tooltip();
+                        return false;
+                    }
+                }
+
+                if(isFirefox){
+                    if(((event.ctrlKey && event.shiftKey) && (event.keyCode === 73 || event.keyCode === 74 || event.keyCode === 67 || event.keyCode === 75 || event.keyCode === 69)) || event.keyCode === 123 || event.keyCode === 118 || event.keyCode === 116 || (event.keyCode === 112 && event.shiftKey) || (event.keyCode === 115 && event.shiftKey) || (event.keyCode === 118 && event.shiftKey)|| (event.keyCode === 120 && event.shiftKey) || (event.keyCode === 85 && event.ctrlKey) || (event.keyCode === 67 && event.ctrlKey)) {
+                        show_tooltip();
+                        return false;
+                    }
+                }
+
+                if(isOpera){
+                    if(((event.ctrlKey && event.shiftKey) && (event.keyCode === 73 || event.keyCode === 74 || event.keyCode === 67 || event.keyCode === 88 || event.keyCode === 69)) || (event.ctrlKey && event.keyCode === 85) || (event.keyCode === 67 && event.ctrlKey)) {
+                        show_tooltip();
+                        return false;
+                    }
+                }
+
+                if(isIE){
+                    if(event.keyCode === 123 || (event.ctrlKey && event.keyCode === 85) || (event.keyCode === 123 && event.shiftKey) || (event.keyCode === 67 && event.ctrlKey)) {
+                        show_tooltip();
+                        return false;
+                    }
+                }
+            }else if(navigator.userAgent.indexOf('MacOS') !== -1){
+
+                if(isChrome){
+                    if((((event.keyCode === 91 || event.keyCode === 93) && event.keyCode === 18) && (event.keyCode === 73 || event.keyCode === 74 || event.keyCode === 67)) || event.keyCode === 123 || ((event.keyCode === 91 || event.keyCode === 93) && event.keyCode === 85) || (event.keyCode === 67 && event.ctrlKey)) {
+                        show_tooltip();
+                        return false;
+                    }
+                }
+
+                if(isFirefox){
+                    if((((event.keyCode === 91 || event.keyCode === 93) && event.keyCode === 18) && (event.keyCode === 73 || event.keyCode === 74 || event.keyCode === 67 || event.keyCode === 75 || event.keyCode === 69 || event.keyCode === 83)) || event.keyCode === 123 || event.keyCode === 118 || event.keyCode === 116 || (event.keyCode === 112 && event.keyCode === 16) || (event.keyCode === 115 && event.keyCode === 16) || (event.keyCode === 118 && event.keyCode === 16)|| (event.keyCode === 120 && event.keyCode === 16) || (((event.keyCode === 91 || event.keyCode === 93) && event.keyCode === 18)) && event.keyCode ===16 && event.keyCode ===73 || (event.keyCode === 67 && event.ctrlKey)) {
+                        show_tooltip();
+                        return false;
+                    }
+                }
+
+                // if(isOpera){
+                //     if(((event.keyCode === 16 && event.keyCode === 17) && (event.keyCode === 73 || event.keyCode === 74 || event.keyCode === 67 || event.keyCode === 88 || event.keyCode === 69)) || (event.keyCode === 17 && event.keyCode === 85)) {
+                //         show_tooltip();
+                //             return false;
+                //     }
+                // }
+
+                if(isSafari){
+                    if((((event.keyCode === 91 || event.keyCode === 93) && event.keyCode === 18) && event.keyCode === 73    ) || event.keyCode === 123 || ( event.keyCode === 17 && event.keyCode === 85) || (event.keyCode === 123 && event.keyCode === 17) || (event.keyCode === 67 && event.ctrlKey)) {
+                        show_tooltip();
+                        return false;
+                    }
+                }
+            }
+        });
+
+        $(window).on("contextmenu",function(e){
+            show_tooltip();
             return false;
         });
-        return true;
-    });
 
-    $(document).on('change', 'input.ays_sccp_sb_email', function () {
-    	var val = $(this).val();
-    	$(this).removeClass('ays_red_border');
-    	$(this).removeClass('ays_green_border');
-
-		var sub_inp = $(this).parent().find('input[type="submit"]');
-
-		var valid = val.isValidEmail();
-    	if (valid) {
-            $(this).addClass('ays_green_border').removeAttr('title');
-        }
-    	
-    });
-
-    $(document).on('click', 'input.ays_sccp_sb_sbm', function () {
-    	var val = $(this).parent().parent().find('input.ays_sccp_sb_email').val();
-    	var inp = $(this).parent().parent().find('input.ays_sccp_sb_email');
-    	inp.removeClass('ays_red_border');
-    	inp.removeClass('ays_green_border');
-		var valid = val.isValidEmail();
-    	if (!valid) {
-            inp.addClass('ays_red_border').attr('title', 'This field is not valid!');
-            inp.addClass('ays_poll_shake');
-            setTimeout(() => {                
-                inp.removeClass('ays_poll_shake');                
-            }, 1000);
+        $('*').on('copy',function(e) {
+            show_tooltip();
             return false;
-        } else {
-            inp.addClass('ays_green_border').removeAttr('title');
-        }
+        });
+        $('*').on('dragstart',function (e) {
+            show_tooltip();
+            return false;
+        });
     });
-})(jQuery);
+
+})( jQuery );

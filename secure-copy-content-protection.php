@@ -16,7 +16,7 @@
  * Plugin Name:       Secure Copy Content Protection
  * Plugin URI:        https://ays-pro.com/index.php/wordpress/secure-copy-content-protection/
  * Description:       Copy Protection plugin is activated it disables the right click, copy paste, content selection and copy shortcut keys
- * Version:           2.4.9
+ * Version:           1.0.0
  * Author:            Copy Content Protection Team
  * Author URI:        https://ays-pro.com/
  * License:           GPL-2.0+
@@ -26,7 +26,7 @@
  */
 
 // If this file is called directly, abort.
-if (!defined('WPINC')) {
+if ( ! defined( 'WPINC' ) ) {
 	die;
 }
 
@@ -35,58 +35,35 @@ if (!defined('WPINC')) {
  * Start at version 1.0.0 and use SemVer - https://semver.org
  * Rename this for your plugin and update it as you release new versions.
  */
-define('SCCP_NAME_VERSION', '2.4.9');
-define('SCCP_NAME', 'secure-copy-content-protection');
-if (!defined('SCCP_ADMIN_URL')) {
-	define('SCCP_ADMIN_URL', plugin_dir_url(__FILE__) . 'admin');
-}
-
-if (!defined('SCCP_PUBLIC_URL')) {
-	define('SCCP_PUBLIC_URL', plugin_dir_url(__FILE__) . 'public');
-}
+define( 'SCCP_NAME_VERSION', '1.0.0' );
 
 /**
  * The code that runs during plugin activation.
  * This action is documented in includes/class-secure-copy-content-protection-activator.php
  */
 function activate_secure_copy_content_protection() {
-	require_once plugin_dir_path(__FILE__) . 'includes/class-secure-copy-content-protection-activator.php';
+	require_once plugin_dir_path( __FILE__ ) . 'includes/class-secure-copy-content-protection-activator.php';
 	Secure_Copy_Content_Protection_Activator::activate();
 }
 
-/**
- * The code that runs after plugin activation.
- * This action is documented in includes/class-simple-google-maps-activator.php
- */
-function ays_sccp_activation_redirect_method( $plugin ) {
-	if ($plugin == plugin_basename(__FILE__)) {
-		exit(wp_redirect(admin_url('admin.php?page=secure-copy-content-protection')));
-	}
-}
-
-add_action('activated_plugin', 'ays_sccp_activation_redirect_method');
 /**
  * The code that runs during plugin deactivation.
  * This action is documented in includes/class-secure-copy-content-protection-deactivator.php
  */
 function deactivate_secure_copy_content_protection() {
-	require_once plugin_dir_path(__FILE__) . 'includes/class-secure-copy-content-protection-deactivator.php';
+	require_once plugin_dir_path( __FILE__ ) . 'includes/class-secure-copy-content-protection-deactivator.php';
 	Secure_Copy_Content_Protection_Deactivator::deactivate();
 }
 
-register_activation_hook(__FILE__, 'activate_secure_copy_content_protection');
-register_deactivation_hook(__FILE__, 'deactivate_secure_copy_content_protection');
-add_action('plugins_loaded', 'activate_secure_copy_content_protection');
+register_activation_hook( __FILE__, 'activate_secure_copy_content_protection' );
+register_deactivation_hook( __FILE__, 'deactivate_secure_copy_content_protection' );
+
 /**
  * The core plugin class that is used to define internationalization,
  * admin-specific hooks, and public-facing site hooks.
  */
-require plugin_dir_path(__FILE__) . 'includes/class-secure-copy-content-protection.php';
+require plugin_dir_path( __FILE__ ) . 'includes/class-secure-copy-content-protection.php';
 
-/**
- * Defining DB content
- */
-require plugin_dir_path(__FILE__) . 'db.php';
 /**
  * Begins execution of the plugin.
  *
@@ -96,92 +73,10 @@ require plugin_dir_path(__FILE__) . 'db.php';
  *
  * @since    1.0.0
  */
-
-function sccp_admin_notice() {
-	if (isset($_GET['page']) && strpos($_GET['page'], SCCP_NAME) !== false) {
-		?>
-        <div class="ays-notice-banner container-fluid">
-            <div class="navigation-bar">
-                <div id="navigation-container">
-                    <a class="logo-container" href="http://ays-pro.com/" target="_blank">
-                        <img class="logo" src="<?php echo SCCP_ADMIN_URL . '/images/ays_pro.png'; ?>" alt="AYS Pro logo"
-                             title="AYS Pro logo"/>
-                    </a>
-                    <ul id="menu">                        
-                        <li><a class="ays-btn" href="https://ays-pro.com/index.php/wordpress/secure-copy-content-protection" target="_blank">PRO</a></li>
-                        <li><a class="ays-btn" href="https://ays-pro.com/wordpress-copy-content-protection-user-manual" target="_blank">Documentation</a></li>
-                        <li><a class="ays-btn" href="https://wordpress.org/support/plugin/secure-copy-content-protection/reviews/" target="_blank">Rate Us</a></li>
-                        <li><a class="ays-btn" href="https://ays-demo.com/secure-copy-content-protection-free-demo/" target="_blank">Demo</a></li>
-                        <li><a class="ays-btn" href="https://wordpress.org/support/plugin/secure-copy-content-protection/" target="_blank">Support Forum</a></li>
-                        <li><a class="ays-btn" href="https://wordpress.org/support/plugin/secure-copy-content-protection/" target="_blank">Contact us</a></li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-		<?php
-        if(isset($_POST['ays_sccp_sale_btn'])){
-            update_option('ays_sccp_sale_notification', 1); 
-            update_option('ays_sccp_sale_date', current_time( 'mysql' ));
-        }
-
-        $ays_sccp_sale_date = get_option('ays_sccp_sale_date');
-        $current_date = current_time( 'mysql' );
-        $date_diff = strtotime($current_date) -  intval(strtotime($ays_sccp_sale_date)) ;
-        $val = 60*60*24*5;
-        $days_diff = $date_diff / $val;
-
-        if(intval($days_diff) > 0 ){
-            update_option('ays_sccp_sale_notification', 0); 
-        }
-
-        $ays_sccp_ishmar = intval(get_option('ays_sccp_sale_notification'));
-        
-        if($ays_sccp_ishmar == 0 ){
-            ays_sccp_sale_message($ays_sccp_ishmar);
-        }
-	}
-}
-
-function ays_sccp_sale_message($ishmar){
-        if($ishmar == 0 ){
-     ?>
-        <div class="notice notice-success is-dismissible ays_sccp_dicount_info" style="background-color: #7984eb29; border-color:#007cba;">
-             <div class="ays_sccp_dicount_month" style="display: flex;align-items: center;justify-content: space-between;">
-                <div>
-                <img src="<?php echo SCCP_ADMIN_URL . '/images/cyber_monday.png'; ?>" style="width: 60px;">
-                </div>
-                <div style="font-size:14px; padding-left: 12px;">
-                    <strong>
-                        <?php echo __( "Limited Time <span style='color:red;'>30%</span> Winter SALE on Pro plans!
-                        ",SCCP_NAME); ?> 
-                    </strong>
-                    <br>
-                    <strong style="font-size: 12px;">
-                        
-                            <?php echo __( "Here’s to a good 2021! Start your year off right with all the powerful tools you need for keeping the exceptional website and web content. Hurry! Ends on March 1. DON'T MISS OUT!",SCCP_NAME); ?>
-                      
-                    </strong>
-                    
-                     <form action="" method="POST">
-                                <button class="btn btn-link ays-button" name="ays_sccp_sale_btn" style="height: 32px; margin-left: 0;padding-left: 0">Dismiss ad</button>
-                            </form>
-                           
-                </div>
-                <a href="http://bit.ly/2XzGUov" class="button button-primary ays-button" id="ays-button-top" target="_blank" style="height: 32px; display: flex; align-items: center; font-weight: 500; " ><?php echo __('Buy Now !',SCCP_NAME)?></a>
-              
-            </div>
-            
-        </div>
-    <?php
-   
-    }
-}
-
 function run_secure_copy_content_protection() {
-	add_action('admin_notices', 'sccp_admin_notice');
+
 	$plugin = new Secure_Copy_Content_Protection();
 	$plugin->run();
 
 }
-
 run_secure_copy_content_protection();
